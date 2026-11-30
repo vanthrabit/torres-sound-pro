@@ -78,17 +78,15 @@
   .sheet-cap span{color:#ff6a1a}
   #splash{position:fixed;inset:0;z-index:2147483647;background:#09090B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);cursor:pointer;transition:opacity .6s ease,visibility .6s ease}
   #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-  #splash img{width:100vw;max-width:720px;height:auto;max-height:78vh;max-height:78dvh;object-fit:contain;animation:spIn .7s ease both;mix-blend-mode:lighten}
-  #splash .sp-by{font:500 12px Inter,Arial,sans-serif;letter-spacing:.42em;color:#a1a1aa;padding-left:.42em;margin-top:calc(-0.13 * min(100vw,720px));position:relative;opacity:0;animation:spBy .9s ease .45s forwards}
-  @keyframes spBy{from{opacity:0;transform:translateY(6px)}to{opacity:.85;transform:none}}
+  #splash img{display:block;width:100vw;max-width:900px;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain;animation:spIn .7s ease both;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 96%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 96%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect}
   #splash .sp-fallback{display:none;font:700 40px Rajdhani,Arial,sans-serif;letter-spacing:.08em;color:#fff;text-align:center}
   #splash .sp-fallback span{color:#ff6a1a}
   @keyframes spIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
   @keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(239,28,37,.55)}70%{box-shadow:0 0 0 16px rgba(239,28,37,0)}100%{box-shadow:0 0 0 0 rgba(239,28,37,0)}}
   @media print{#splash{display:none!important}}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:24px 12px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
   .modal.show{display:flex}
-  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2630;border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:92vw}
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2630;border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:92vw}
   .print-only{display:none}
   .sheet-img img{width:100%;display:block}
   .sheet-desc{font-size:12px;color:#4b5563;padding:4px 8px 0}
@@ -130,7 +128,6 @@
 <div id="splash" role="dialog" aria-label="Boas-vindas">
   <img src="capa.png" alt="Torres Sound PRO" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
   <div class="sp-fallback">TORRES SOUND <span>PRO</span></div>
-  <div class="sp-by">by Vanthrabit</div>
 </div>
 <script>
 (function(){ var sp=document.getElementById('splash'), done=false;
@@ -201,6 +198,10 @@
     <div class="card p-4 space-y-3">
       <div class="flex items-center gap-2"><span class="stepn">3</span><h2 class="font-disp text-lg font-bold">Geometria da caixa &amp; madeira</h2></div>
       <div>
+        <div class="lbl mb-1">Modo de dimensionamento</div>
+        <div class="seg" data-key="sizeMode"><button data-v="auto">Modo Automático (Recomendado)</button><button data-v="manual">Modo Manual (Avançado)</button></div>
+      </div>
+      <div>
         <div class="lbl mb-1">Formato</div>
         <div class="seg" data-key="shape"><button data-v="rect">Retangular padrão</button><button data-v="incl">Traseira inclinada</button></div>
       </div>
@@ -208,7 +209,16 @@
         <div class="lbl mb-1">Arquitetura</div>
         <div class="seg" data-key="arch"><button data-v="bass">Só graves/médios</button><button data-v="trio">Caixa Trio (corneta/ST)</button></div>
       </div>
-      <div class="grid grid-cols-3 gap-2">
+      <div id="maxBox" class="space-y-1.5">
+        <div class="lbl">Espaço Máximo Disponível na Mala (Opcional — Largura/Altura/Profundidade máx.)</div>
+        <div class="grid grid-cols-3 gap-2">
+          <label><div class="text-[11px] text-[var(--mut)] mb-1">Largura máx. (cm)</div><input id="maxW" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
+          <label><div class="text-[11px] text-[var(--mut)] mb-1">Altura máx. (cm)</div><input id="maxH" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
+          <label><div class="text-[11px] text-[var(--mut)] mb-1">Profund. máx. (cm)</div><input id="maxD" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
+        </div>
+        <div id="autoMsg"></div>
+      </div>
+      <div id="manualBox" class="grid grid-cols-3 gap-2">
         <label><div class="lbl mb-1">Largura (cm)</div><input id="W" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
         <label><div class="lbl mb-1">Altura (cm)</div><input id="H" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
         <label id="Dbox"><div class="lbl mb-1">Profund. (cm)</div><input id="D" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
@@ -427,7 +437,7 @@ const DUCTS={L:{name:'Régua em "L"',sub:'Labirinto · dobra 90°'},reto:{name:'
 
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let custom=(LS.get('tsp_custom',[])||[]).filter(c=>c&&c.id).map(c=>Object.assign({},c,{inch:lerNumero(c.inch)||12,fs:lerNumero(c.fs),vas:lerNumero(c.vas),qts:lerNumero(c.qts),xmax:lerNumero(c.xmax),cut:lerNumero(c.cut),mag:lerNumero(c.mag)}));
-const DEF_STATE={spkId:'eros-tb3k',n:1,chamber:'shared',style:'pancadao',fb:58,fbManual:false,shape:'rect',W:60,H:45,D:50,Db:55,Dt:38,arch:'bass',trioW:20,t:18,braces:true,duct:'L',slotAuto:true,slotW:6,roundN:2,roundD:4,triN:4,triA:8,view:'front',dmode:'3d',step3d:6};
+const DEF_STATE={spkId:'eros-tb3k',n:1,chamber:'shared',style:'pancadao',fb:58,fbManual:false,shape:'rect',W:60,H:45,D:50,Db:55,Dt:38,arch:'bass',trioW:20,t:18,braces:true,duct:'L',slotAuto:true,slotW:6,roundN:2,roundD:4,triN:4,triA:8,view:'front',dmode:'3d',step3d:6,sizeMode:'auto',maxW:'',maxH:'',maxD:''};
 let S=Object.assign({},DEF_STATE,LS.get('tsp_state',{}));
 if(S.step3d!=='all') S.step3d=Math.max(1,Math.min(6,+S.step3d||6));
 
@@ -468,11 +478,6 @@ function calc(s){
   const trioVol=trio?trioW*Hi*dAvg:0;
   const divVol=(trio?t*Hi*dAvg:0)+(divided?t*Hi*dAvg:0);
   const grossCh=Wch*Hi*dAvg, magCh=spk.mag*1000*spkCh;
-  const braceN=s.braces?(s.duct==='round'?4:2):0;
-  const braceCh=braceN*24.5*Hi;
-  const pre=grossCh-magCh-braceCh;
-  if(pre<=1000) return {err:'Volume disponível insuficiente depois de descontar ímã e reforços.'};
-
   // ---- definição do duto (por câmara)
   const P={type:s.duct,T:useT,minL:t};
   if(slotType){
@@ -489,6 +494,42 @@ function calc(s){
     const a=Math.max(2,num(s.triA)); P.a=a; P.nP=s.triN; P.A=P.nP*a*a/2; P.corr=0.732*2*Math.sqrt(a*a/2/Math.PI); P.maxL=P.straightMax=t+dMin-a;
   }
   P.maxL=Math.max(P.maxL,P.minL);
+
+  // ---- layout frontal
+  const lay={chambers:[],slots:[],spk:[],rounds:[],tris:[]};
+  const flange=spk.cut+3.5; const fitW=[];
+  for(let i=0;i<nCh;i++){
+    const x0=t+i*(Wch+t); lay.chambers.push({x0,w:Wch});
+    let free=[[x0,x0+Wch]];
+    if(slotType){
+      if(useT){ const xs=x0+Wch/2-P.w/2; lay.slots.push({xs,w:P.w,side:'T',ch:i}); free=[[x0,xs-t],[xs+P.w+t,x0+Wch]]; }
+      else { const side=(divided&&i===1)?'R':'L';
+        if(side==='L'){ lay.slots.push({xs:x0,w:P.w,side,ch:i}); free=[[x0+P.w+t,x0+Wch]]; }
+        else { const xs=x0+Wch-P.w; lay.slots.push({xs,w:P.w,side,ch:i}); free=[[x0,xs-t]]; } }
+    }
+    let yA=t,yB=t+Hi;
+    if(s.duct==='round'){ const rowH=P.d+0.6+2; yB=t+Hi-rowH;
+      for(let k=0;k<P.nP;k++){ lay.rounds.push({cx:x0+Wch*(k+0.5)/P.nP,cy:t+Hi-(P.d+0.6)/2-1,ch:i}); } }
+    if(s.duct==='tri'){ const corners=P.nP===4?['bl','br','tl','tr']:['bl','br']; corners.forEach(c=>lay.tris.push({x0,w:Wch,c})); }
+    const segs=[];
+    if(free.length===2){ segs.push(free[0],free[1]); }
+    else { const [a,b]=free[0]; for(let k=0;k<spkCh;k++) segs.push([a+(b-a)*k/spkCh,a+(b-a)*(k+1)/spkCh]); }
+    segs.slice(0,spkCh).forEach(sg=>{
+      const cx=(sg[0]+sg[1])/2, cy=(yA+yB)/2; lay.spk.push({cx,cy,ch:i});
+      fitW.push({w:sg[1]-sg[0],h:yB-yA});
+    });
+  }
+  // ---- quebra-cantos: só em cantos sem duto e que NÃO colidem com o furo/cesto do falante nem com tubos
+  lay.braces=[];
+  if(s.braces){ lay.chambers.forEach((ch,i)=>{ const xl=ch.x0, xr=ch.x0+ch.w, B=7; let cand;
+    if(s.duct==='round') cand=['fl','fr','bl','br']; else if(s.duct==='tri') cand=['bl','br']; else if(useT) cand=['fl','fr'];
+    else { const sd=lay.slots.find(x=>x.ch===i).side; cand=sd==='L'?['fr','br']:['fl','bl']; }
+    const obst=lay.spk.filter(q=>q.ch===i).map(q=>[q.cx-flange/2-0.5,q.cx+flange/2+0.5]).concat(lay.rounds.filter(q=>q.ch===i).map(q=>[q.cx-(P.d+0.6)/2-0.5,q.cx+(P.d+0.6)/2+0.5]));
+    cand.forEach(c=>{ if(c[0]==='f'){ const r=c==='fl'?[xl,xl+B]:[xr-B,xr]; if(obst.some(o=>o[0]<r[1]&&o[1]>r[0])) return; } lay.braces.push({ch:i,c}); }); }); }
+  const braceN=lay.braces.length/nCh;
+  const braceCh=braceN*24.5*Hi;
+  const pre=grossCh-magCh-braceCh;
+  if(pre<=1000) return {err:'Volume disponível insuficiente depois de descontar ímã e reforços.'};
 
   function geom(L){
     const g={disp:0,bent:false,pA:0,pB:0};
@@ -518,30 +559,6 @@ function calc(s){
   const Vnet=pre-g.disp;
   const fbReal=C/(2*Math.PI)*Math.sqrt(P.A/(Vnet*(Lact+P.corr)));
 
-  // ---- layout frontal
-  const lay={chambers:[],slots:[],spk:[],rounds:[],tris:[]};
-  const flange=spk.cut+3.5; const fitW=[];
-  for(let i=0;i<nCh;i++){
-    const x0=t+i*(Wch+t); lay.chambers.push({x0,w:Wch});
-    let free=[[x0,x0+Wch]];
-    if(slotType){
-      if(useT){ const xs=x0+Wch/2-P.w/2; lay.slots.push({xs,w:P.w,side:'T',ch:i}); free=[[x0,xs-t],[xs+P.w+t,x0+Wch]]; }
-      else { const side=(divided&&i===1)?'R':'L';
-        if(side==='L'){ lay.slots.push({xs:x0,w:P.w,side,ch:i}); free=[[x0+P.w+t,x0+Wch]]; }
-        else { const xs=x0+Wch-P.w; lay.slots.push({xs,w:P.w,side,ch:i}); free=[[x0,xs-t]]; } }
-    }
-    let yA=t,yB=t+Hi;
-    if(s.duct==='round'){ const rowH=P.d+0.6+2; yB=t+Hi-rowH;
-      for(let k=0;k<P.nP;k++){ lay.rounds.push({cx:x0+Wch*(k+0.5)/P.nP,cy:t+Hi-(P.d+0.6)/2-1,ch:i}); } }
-    if(s.duct==='tri'){ const corners=P.nP===4?['bl','br','tl','tr']:['bl','br']; corners.forEach(c=>lay.tris.push({x0,w:Wch,c})); }
-    const segs=[];
-    if(free.length===2){ segs.push(free[0],free[1]); }
-    else { const [a,b]=free[0]; for(let k=0;k<spkCh;k++) segs.push([a+(b-a)*k/spkCh,a+(b-a)*(k+1)/spkCh]); }
-    segs.slice(0,spkCh).forEach(sg=>{
-      const cx=(sg[0]+sg[1])/2, cy=(yA+yB)/2; lay.spk.push({cx,cy,ch:i});
-      fitW.push({w:sg[1]-sg[0],h:yB-yA});
-    });
-  }
   let triAreaFit=true;
   // ---- avisos
   const warns=[];
@@ -592,7 +609,7 @@ function calc(s){
   if(s.duct==='tri') add({name:'Duto triangular — tampa 45°',q:P.nP*nCh,a:Lact-t,b:P.a*Math.SQRT2+2*t,m2:P.nP*nCh*(Lact-t)*(P.a*Math.SQRT2+2*t)/1e4,obs:`Bordas chanfradas a 45° · cateto ${f1(P.a)} cm`});
   const extras=[];
   if(s.duct==='round') extras.push({name:`Tubo PVC Ø${s.roundD}" (int. ${f1(P.d)} cm)`,q:P.nP*nCh,a:Lact,b:null,obs:'Comprimento total, rente à frente'});
-  if(braceN) extras.push({name:'Quebra-canto triangular 7×7 (45°)',q:braceN*nCh,a:Hi,b:null,obs:'Sarrafo/sobras de MDF · vertical'});
+  if(lay.braces.length) extras.push({name:'Quebra-canto triangular 7×7 (45°)',q:lay.braces.length,a:Hi,b:null,obs:'Sarrafo/sobras de MDF · vertical'});
   const m2=parts.reduce((a,p)=>a+p.m2,0);
 
   return {baffles,spk,st,t,W,H,Db,Dt,incl,th,tn,cs,Wi,Hi,dBot,dTop,dAvg,dMin,trio,trioW,Wb,two,divided,nCh,Wch,spkCh,slotType,useT,fb,P,g,Lreq,Lact,Vnet,fbReal,grossAll,trioVol,divVol,magCh,braceN,braceCh,lay,warns,pct,sd,Vref,Fref,hpf,lpf,parts,extras,m2,flange};
@@ -650,11 +667,9 @@ function topView(R){
     s+=`<text x="${x0+trioW/2}" y="${t+dAvg/2}" class="s-lab" font-size="${fs*.8}" text-anchor="middle" transform="rotate(-90 ${x0+trioW/2} ${t+dAvg/2})">CÂMARA TRIO SELADA ${f1(R.trioVol/1000)} L</text>`; }
   if(R.divided){ s+=rect(t+R.Wch,t,t,dAvg,'s-wood'); }
   // quebra-cantos
-  if(R.braceN){ lay.chambers.forEach((ch,i)=>{ const xl=ch.x0,xr=ch.x0+ch.w,yf=t,yb=yB,a=7; let cs=[];
-      if(P.type==='round') cs=['fl','fr','bl','br']; else if(P.type==='tri') cs=['bl','br']; else if(useT) cs=['fl','fr'];
-      else { const side=lay.slots.find(x=>x.ch===i).side; cs=side==='L'?['fr','br']:['fl','bl']; }
-      cs.forEach(c=>{ let p; if(c==='fl')p=[[xl,yf],[xl+a,yf],[xl,yf+a]]; if(c==='fr')p=[[xr,yf],[xr-a,yf],[xr,yf+a]]; if(c==='bl')p=[[xl,yb],[xl+a,yb],[xl,yb-a]]; if(c==='br')p=[[xr,yb],[xr-a,yb],[xr,yb-a]];
-        s+=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" class="s-brace"/>`; }); }); }
+  (lay.braces||[]).forEach(bc=>{ const ch=lay.chambers[bc.ch], xl=ch.x0,xr=ch.x0+ch.w,yf=t,yb=yB,a=7, c=bc.c; let p;
+    if(c==='fl')p=[[xl,yf],[xl+a,yf],[xl,yf+a]]; if(c==='fr')p=[[xr,yf],[xr-a,yf],[xr,yf+a]]; if(c==='bl')p=[[xl,yb],[xl+a,yb],[xl,yb-a]]; if(c==='br')p=[[xr,yb],[xr-a,yb],[xr,yb-a]];
+    s+=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" class="s-brace"/>`; });
   // falantes (ilustrativo)
   lay.spk.forEach(p=>{ const c=spk.cut, dep=Math.min(c*0.45,dAvg-3), mw=c*0.5, md=c*0.14;
     s+=`<polygon points="${p.cx-c/2},${t} ${p.cx+c/2},${t} ${p.cx+mw/2},${t+dep-md} ${p.cx-mw/2},${t+dep-md}" class="s-spkHid"/>`;
@@ -777,14 +792,19 @@ function syncControls(){
   $('braces').checked=!!S.braces; $('slotAuto').checked=!!S.slotAuto; $('slotW').disabled=!!S.slotAuto; $('slotW').style.opacity=S.slotAuto?.5:1;
   $('chamberBox').style.display=S.n===2?'':'none';
   const incl=S.shape==='incl'; $('Dbox').style.display=incl?'none':''; $('DbBox').style.display=incl?'':'none'; $('DtBox').style.display=incl?'':'none';
+  { const auto=S.sizeMode!=='manual';
+    $('maxBox').style.display=auto?'':'none'; $('manualBox').style.display=auto?'none':'';
+    ['maxW','maxH','maxD'].forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=S[k]?fmtIn(S[k]):''; });
+    const m=S.autoMsg; $('autoMsg').innerHTML=auto&&m?`<div class="warn ${m.cls}" style="${m.cls==='ok'?'color:#86efac':''}">${m.txt}</div>`:'';
+    $('btnFitTS').style.display=auto?'none':''; }
   $('trioBox').style.display=S.arch==='trio'?'':'none';
   $('ductSlot').style.display=(S.duct==='L'||S.duct==='reto')?'':'none';
   $('ductRound').style.display=S.duct==='round'?'':'none';
   $('ductTri').style.display=S.duct==='tri'?'':'none';
   { const sp=getSpk(S.spkId), per=SLOTW[sp.inch]||5.5, m=(S.n===2&&S.chamber==='shared')?2:1;
     $('slotHint').textContent=`Recomendado p/ ${sp.inch}": ${String(per).replace('.',',')} cm por falante${m>1?` → ${String(per*m).replace('.',',')} cm (2 falantes na mesma câmara)`:''} — evita sopro/turbulência.`;
-    const vr=15*sp.vas*Math.pow(sp.qts,2.87), fr=0.42*sp.fs*Math.pow(sp.qts,-0.9);
-    $('tsTarget').textContent=`${Math.round(vr*S.n)} L líquidos${S.n>1?` (${Math.round(vr)} L × 2)`:''} · alinhamento QB3 (Fb ref. ${Math.round(fr)} Hz)`; }
+    const vr=idealVol(sp,S.style);
+    $('tsTarget').textContent=`${vr*S.n} L líquidos${S.n>1?` (${vr} L × 2)`:''} · ${STYLES[S.style].name} · T/S (QB3) ajustado à faixa de ${sp.inch}"`; }
   $('tNote').textContent=(S.duct==='L'&&S.n===2&&S.chamber==='shared')?'2 falantes em câmara única → duto central dividido em "T".':'';
   $('ductPerCh').textContent=(S.n===2&&S.chamber==='divided')?'Câmaras individuais: cada câmara recebe o seu próprio duto com estas configurações.':'';
   document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
@@ -823,7 +843,9 @@ function renderResults(){
     row('− Duto (ar interno + madeira/tubo)',f1(R.g.disp*R.nCh/1000)+' L','text-[var(--mut)]')+
     `<div class="border-t border-[var(--line)] mt-1 pt-1">${row('<b>Volume líquido livre</b>',`<b>${f1(netTot)} L</b>`)}</div>`+
     `<div class="text-[11px] text-[var(--mut)] mt-2">Interno: ${f1(R.Wi)} × ${f1(R.Hi)} × ${R.incl?`${f1(R.dBot)}→${f1(R.dTop)}`:f1(R.dAvg)} cm · Referência T/S (alinhamento QB3) para este falante: ≈ ${f0(R.Vref)} L e ${f0(R.Fref)} Hz por falante — guia, não regra.</div>`;
-  $('warns').innerHTML=R.warns.length?R.warns.map(w=>`<div class="warn ${w[0]}">${w[1]}</div>`).join(''):'<div class="warn ok">✓ Sem conflitos geométricos detetados.</div>';
+  let risk='';
+  if(S.sizeMode==='manual'){ const iv=idealVol(sp,S.style)*S.n; if(netTot>iv*1.35) risk=`<div class="warn red">⚠ Risco mecânico: o volume líquido (${f1(netTot)} L) está ${f0((netTot/iv-1)*100)}% acima do ideal para ${S.n}× ${esc(sp.brand)} ${esc(sp.model)} (${iv} L). Caixa grande demais deixa o cone sem controlo e aumenta o risco de exceder o Xmax.<div class="mt-2"><button id="btnFixVol" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-500 text-white">Corrigir para Volume Ideal</button></div></div>`; }
+  $('warns').innerHTML=risk+(R.warns.length?R.warns.map(w=>`<div class="warn ${w[0]}">${w[1]}</div>`).join(''):'<div class="warn ok">✓ Sem conflitos geométricos detetados.</div>');
   // views
   const V={front:frontView(R),top:topView(R),side:sideView(R)};
   $('views').innerHTML=S.view==='all'?V.front+V.top+V.side:V[S.view];
@@ -841,28 +863,66 @@ function renderResults(){
     <div>• Sintonia real é teórica — confirme com gerador de tom/medição de impedância antes de fechar a caixa.</div>`;
   $('printHead').textContent=`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}" · ${R.st.name} · ${f1(R.W)}×${f1(R.H)}×${R.incl?f1(R.Db)+'/'+f1(R.Dt):f1(R.Db)} cm · MDF ${S.t} mm · Duto ${DUCTS[S.duct].name} · Vol. líquido ${f1(netTot)} L · Fb ${f1(R.fbReal)} Hz`;
 }
-function renderAll(){ save(); renderSpk(); renderStyles(); renderDucts(); syncControls(); renderResults(); }
+function renderAll(){ if(S.sizeMode!=='manual'){ try{ autoSize(); }catch(e){ console.error(e); } } save(); renderSpk(); renderStyles(); renderDucts(); syncControls(); renderResults(); }
 
 /* eventos */
 document.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S[sg.dataset.key]=sg.dataset.num?+b.dataset.v:b.dataset.v; renderAll(); }));
-['W','H','D','Db','Dt','trioW','slotW','triA'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=num(e.target.value); save(); renderResults(); }));
+['W','H','D','Db','Dt','trioW','slotW','triA'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=num(e.target.value); if(S.sizeMode!=='manual'&&['trioW','slotW','triA'].includes(k)) renderAll(); else { save(); renderResults(); } }));
+['maxW','maxH','maxD'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=String(e.target.value).trim(); renderAll(); }));
 $('fb').addEventListener('input',e=>{ S.fb=num(e.target.value); S.fbManual=true; save(); renderResults(); });
 $('fbReset').onclick=()=>{ S.fbManual=false; refreshFb(); renderAll(); };
+/* ===================== DIMENSIONAMENTO INTELIGENTE ===================== */
+// Volume líquido ideal por falante: alinhamento T/S (QB3: 15·Vas·Qts^2,87) limitado a uma faixa prática por tamanho e ajustado ao estilo
+const VRANGE={8:[12,25],10:[20,35],12:[40,58],15:[68,90],18:[105,135]};
+const VSTYLE={sub:1.10,misto:1.0,pancadao:0.92,medio:0.75};
+function idealVol(sp,style){ const r=VRANGE[sp.inch]||VRANGE[12]; const vts=15*sp.vas*Math.pow(sp.qts,2.87);
+  return Math.round(clamp(clamp(vts,r[0],r[1])*(VSTYLE[style]||1),r[0]*0.65,r[1]*1.15)); }
+const netNow=()=>{ const R=calc(S); return R.err?null:R.Vnet*R.nCh/1000; };
+function solveDim(set,lo,hi,target){ // procura o menor valor que atinge o volume-alvo (volume cresce com a medida)
+  set(hi); const vh=netNow(); if(vh==null||vh<target) return false;
+  for(let i=0;i<34;i++){ const m=(lo+hi)/2; set(m); const v=netNow(); if(v==null||v<target) lo=m; else hi=m; }
+  set(Math.ceil(hi*2)/2); return true; }
+function autoSize(){
+  const sp=getSpk(S.spkId), t=S.t/10, n=S.n, trio=S.arch==='trio', divided=n===2&&S.chamber==='divided';
+  const per=idealVol(sp,S.style), target=per*n, fl=sp.cut+3.5;
+  const slot=(S.duct==='L'||S.duct==='reto'), useT=S.duct==='L'&&n===2&&!divided;
+  const sw=(SLOTW[sp.inch]||5.5)*(divided?1:n);
+  const lim=k=>{ const v=num(S['max'+k]); return v>0?v:Infinity; };
+  const MW=lim('W'),MH=lim('H'),MD=lim('D');
+  let H=Math.ceil(fl+5+2*t+(S.duct==='round'?ROUND_D[S.roundD]+3:0));
+  let W=Math.ceil(n*(fl+3)+(slot?(useT?sw+2*t+1:(divided?2:1)*(sw+t+1)):0)+2*t+(trio?num(S.trioW)+t:0)+(divided?t:0));
+  const H0=H,W0=W, notes=[];
+  if(H>MH){ H=MH; notes.push('altura reduzida para caber na mala'); }
+  if(W>MW){ W=MW; notes.push('largura limitada pela mala'); }
+  S.H=H; S.W=W;
+  const incl=S.shape==='incl';
+  const setD=d=>{ if(incl){ S.Db=d; S.Dt=Math.round(d*0.7*2)/2; } else S.D=d; };
+  const setW=w=>{ S.W=w; };
+  const dMax=Math.min(MD,150);
+  let ok=solveDim(setD,12,dMax,target);
+  if(!ok){ setD(dMax); if(W<Math.min(MW,250)){ ok=solveDim(setW,W,Math.min(MW,250),target); if(!ok) setW(Math.min(MW,250)); if(S.W>W) notes.push('largura aumentada para compensar'); } }
+  const v=netNow();
+  const D=incl?S.Db:S.D;
+  const malaTxt=[isFinite(MW)?f1(MW):null,isFinite(MH)?f1(MH):null,isFinite(MD)?f1(MD):null];
+  const hasMax=malaTxt.some(x=>x);
+  let cls='ok', txt;
+  if(H<fl+2*t){ cls='red'; txt=`⚠ O falante (aba ≈ ${f1(fl)} cm) não cabe na altura máxima de ${f1(MH)} cm.`; }
+  else if(v==null){ cls='red'; txt='⚠ Não foi possível dimensionar com estes limites.'; }
+  else if(!ok&&v<target*0.95){ cls=''; txt=`O espaço da mala limita a caixa a ${f1(S.W)} × ${f1(S.H)} × ${f1(D)} cm → ${f1(v)} L (ideal ${target} L). Vai funcionar, com um pouco menos de grave.`; }
+  else { txt=`✓ Caixa otimizada com ${f1(S.W)} × ${f1(S.H)} × ${f1(D)} cm (${f1(v)} L líquidos · ideal ${target} L)`+(hasMax?` — cabe perfeitamente ${isFinite(MW)&&MW>S.W?`nos ${f1(MW)} cm de largura`:'no espaço'} da tua mala`:'')+(notes.length?` · ${notes.join(', ')}`:'')+'.'; }
+  S.autoMsg={cls,txt};
+}
 function fitBoxToTS(){
-  const sp=getSpk(S.spkId); const target=15*sp.vas*Math.pow(sp.qts,2.87)*S.n;
+  const sp=getSpk(S.spkId); const target=idealVol(sp,S.style)*S.n;
   const incl=S.shape==='incl', diff=incl?num(S.Db)-num(S.Dt):0, orig=incl?S.Db:S.D, origT=S.Dt;
   const setD=d=>{ if(incl){ S.Db=d; S.Dt=d-diff; } else S.D=d; };
-  const vol=d=>{ setD(d); const R=calc(S); return R.err?null:R.Vnet*R.nCh/1000; };
-  let lo=10+Math.max(0,diff), hi=250;
-  const vhi=vol(hi), vlo=vol(lo);
-  const restore=()=>{ if(incl){ S.Db=orig; S.Dt=origT; } else S.D=orig; };
-  if(vhi==null||vhi<target){ restore(); toast(`Não dá para chegar a ${Math.round(target)} L só pela profundidade — aumente largura/altura.`); renderAll(); return; }
-  if(vlo!=null&&vlo>target){ restore(); toast(`Mesmo com a profundidade mínima passa de ${Math.round(target)} L — reduza largura/altura.`); renderAll(); return; }
-  for(let i=0;i<40;i++){ const m=(lo+hi)/2, v=vol(m); if(v==null||v<target) lo=m; else hi=m; }
-  setD(Math.round(hi*2)/2); renderAll();
-  const R=LAST; if(R&&!R.err) toast(`Profundidade ${incl?'inferior ':''}ajustada para ${f1(incl?S.Db:S.D)} cm → ${f1(R.Vnet*R.nCh/1000)} L líquidos (alvo ${f1(target)} L).`);
+  const ok=solveDim(setD,10+Math.max(0,diff),250,target);
+  if(!ok){ if(incl){ S.Db=orig; S.Dt=origT; } else S.D=orig; renderAll(); toast(`Não dá para chegar a ${target} L só pela profundidade — ajuste largura/altura.`); return; }
+  // se ficou maior do que o necessário mesmo no mínimo, avisa
+  renderAll(); const R=LAST; if(R&&!R.err) toast(`Profundidade ajustada para ${f1(incl?S.Db:S.D)} cm → ${f1(R.Vnet*R.nCh/1000)} L líquidos (ideal ${target} L).`);
 }
 $('btnFitTS').onclick=fitBoxToTS;
+$('warns').addEventListener('click',e=>{ if(e.target&&e.target.id==='btnFixVol') fitBoxToTS(); });
 $('braces').onchange=e=>{S.braces=e.target.checked;renderAll();};
 $('slotAuto').onchange=e=>{S.slotAuto=e.target.checked; if(!S.slotAuto&&LAST&&LAST.P&&LAST.P.w) S.slotW=LAST.P.w; renderAll();};
 $('viewTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.view=b.dataset.v; renderAll();});
@@ -1393,20 +1453,14 @@ if(THREE){
     }
     // PASSO 4 — quebra-cantos 7×7 verticais
     let braceRef=null;
-    if(R.braceN){
-      lay.chambers.forEach((ch,i)=>{
-        const xl=ch.x0, xr=ch.x0+ch.w, df=t, db=t+dMin; let cs2=[];
-        if(P.type==='round') cs2=['fl','fr','bl','br']; else if(P.type==='tri') cs2=['bl','br']; else if(R.useT) cs2=['fl','fr'];
-        else { const sd=lay.slots.find(x=>x.ch===i).side; cs2=sd==='L'?['fr','br']:['fl','bl']; }
-        cs2.forEach(c=>{
-          const C={fl:[xl,df,1,1],fr:[xr,df,-1,1],bl:[xl,db,1,-1],br:[xr,db,-1,-1]}[c];
-          const sh=new THREE.Shape(); sh.moveTo(C[0],C[1]); sh.lineTo(C[0]+7*C[2],C[1]); sh.lineTo(C[0],C[1]+7*C[3]); sh.closePath();
-          const gg=new THREE.ExtrudeGeometry(sh,{depth:Hi,bevelEnabled:false}); gg.rotateX(-Math.PI/2); gg.translate(0,t,0);
-          addSolid(gg,4,MAT2);
-          if(!braceRef) braceRef=V(C[0]+2.3*C[2],H-t,-(C[1]+2.3*C[3]));
-        });
-      });
-    }
+    (lay.braces||[]).forEach(bc=>{
+      const ch=lay.chambers[bc.ch], xl=ch.x0, xr=ch.x0+ch.w, df=t, db=t+dMin;
+      const C={fl:[xl,df,1,1],fr:[xr,df,-1,1],bl:[xl,db,1,-1],br:[xr,db,-1,-1]}[bc.c];
+      const sh=new THREE.Shape(); sh.moveTo(C[0],C[1]); sh.lineTo(C[0]+7*C[2],C[1]); sh.lineTo(C[0],C[1]+7*C[3]); sh.closePath();
+      const gg=new THREE.ExtrudeGeometry(sh,{depth:Hi,bevelEnabled:false}); gg.rotateX(-Math.PI/2); gg.translate(0,t,0);
+      addSolid(gg,4,MAT2);
+      if(!braceRef) braceRef=V(C[0]+2.3*C[2],H-t,-(C[1]+2.3*C[3]));
+    });
     // PASSO 5 — painel frontal com furos vazados
     const holes=[];
     lay.spk.forEach(p=>holes.push({type:'c',x:p.cx,y:H-p.cy,r:spk.cut/2,tag:'spk'}));
