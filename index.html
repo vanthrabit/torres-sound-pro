@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TORRES SOUND PRO</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Torres Sound PRO">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#09090B">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root{
+    --bg:#0a0c0f; --panel:#11151b; --panel2:#171c24; --line:#252c37; --txt:#e6e9ee; --mut:#8b95a5;
+    --acc:#ff6a1a; --acc2:#ffb020;
+    --wood:#3b2f22; --woodS:#c9a36a; --air:#0c141d; --duct:#ff6a1a; --spk:#e6e9ee; --dim:#6b7686; --trio:#8b5cf6; --baffle:#2a2219;
+  }
+  html,body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
+  body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .font-disp{font-family:Rajdhani,Inter,sans-serif;letter-spacing:.02em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .sub{background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+  .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+  .inp{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:14px}
+  .inp:focus{outline:none;border-color:var(--acc)}
+  .seg{display:flex;gap:4px;background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{flex:1;padding:7px 6px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mut);transition:.15s}
+  .seg button.on{background:var(--acc);color:#140800}
+  .stl{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;background:#0d1117;transition:.15s}
+  .stl.on{border-color:var(--acc);background:linear-gradient(160deg,#2a1406,#0d1117 70%);box-shadow:0 0 0 1px var(--acc) inset}
+  .spk{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#0d1117;cursor:pointer;transition:.15s}
+  .spk.on{border-color:var(--acc);background:#1d1209}
+  .stepn{width:24px;height:24px;border-radius:7px;background:var(--acc);color:#140800;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-family:Rajdhani;font-size:15px}
+  .kpi{background:#0d1117;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .kpi .v{font-family:Rajdhani;font-weight:700;font-size:28px;line-height:1;color:#fff}
+  .kpi .u{font-size:13px;color:var(--mut);margin-left:3px}
+  .warn{border-left:3px solid var(--acc2);background:#1b1508;padding:8px 10px;border-radius:6px;font-size:13px}
+  .warn.red{border-color:#ef4444;background:#1d0b0b}
+  .warn.ok{border-color:#22c55e;background:#0a1a10}
+  table.plan{width:100%;border-collapse:collapse;font-size:13px}
+  table.plan th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  table.plan td{padding:7px 6px;border-bottom:1px solid #1b212a;vertical-align:top}
+  table.plan td.n{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+  .tabs button{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut)}
+  .tabs button.on{background:#1f2630;color:#fff}
+  svg.draw{width:100%;height:auto;display:block}
+  svg.draw *{vector-effect:non-scaling-stroke}
+  .s-wood{fill:var(--wood);stroke:var(--woodS);stroke-width:1}
+  .s-baffle{fill:var(--baffle);stroke:var(--woodS);stroke-width:1}
+  .s-air{fill:var(--air);stroke:none}
+  .s-hole{fill:#05080b;stroke:var(--spk);stroke-width:1.4}
+  .s-flange{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:4 3}
+  .s-duct{fill:rgba(255,106,26,.16);stroke:var(--duct);stroke-width:1.4}
+  .s-ductHid{fill:rgba(255,106,26,.08);stroke:var(--duct);stroke-width:1.1;stroke-dasharray:5 3}
+  .s-path{fill:none;stroke:var(--acc2);stroke-width:1.6;stroke-dasharray:2 4}
+  .s-hid{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:5 4}
+  .s-spkHid{fill:rgba(230,233,238,.05);stroke:#cbd2dc;stroke-width:1;stroke-dasharray:4 3}
+  .s-trio{fill:rgba(139,92,246,.10);stroke:var(--trio);stroke-width:1.2;stroke-dasharray:6 4}
+  .s-trioH{fill:#05080b;stroke:#a78bfa;stroke-width:1.3}
+  .s-brace{fill:var(--woodS);stroke:none;opacity:.85}
+  .s-dim line{stroke:var(--dim);stroke-width:1}
+  .s-dim text,.s-txt{fill:#9aa5b5;font-family:'JetBrains Mono',monospace}
+  .s-lab{fill:#cfd6df;font-family:Rajdhani,sans-serif;font-weight:700}
+  .s-labA{fill:var(--acc2);font-family:Rajdhani,sans-serif;font-weight:700}
+  .stepb{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;background:#1f2630;color:var(--mut)}
+  .stepb.on{background:var(--acc);color:#140800}
+  #v3d canvas{display:block;touch-action:none;cursor:grab}
+  .sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .sheet-cell{border:1px solid #d1d5db;border-radius:8px;overflow:hidden;break-inside:avoid}
+    .sheet-cap{font:700 13px Rajdhani,Arial,sans-serif;padding:6px 8px;border-bottom:1px solid #e5e7eb;letter-spacing:.04em}
+  .sheet-cap span{color:#ff6a1a}
+  #splash{position:fixed;inset:0;z-index:2147483647;background:#09090B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);cursor:pointer;transition:opacity .6s ease,visibility .6s ease}
+  #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+  #splash img{width:100vw;max-width:720px;height:auto;max-height:78vh;max-height:78dvh;object-fit:contain;animation:spIn .7s ease both;mix-blend-mode:lighten}
+  #splash .sp-by{font:500 12px Inter,Arial,sans-serif;letter-spacing:.42em;color:#a1a1aa;padding-left:.42em;margin-top:calc(-0.13 * min(100vw,720px));position:relative;opacity:0;animation:spBy .9s ease .45s forwards}
+  @keyframes spBy{from{opacity:0;transform:translateY(6px)}to{opacity:.85;transform:none}}
+  #splash .sp-fallback{display:none;font:700 40px Rajdhani,Arial,sans-serif;letter-spacing:.08em;color:#fff;text-align:center}
+  #splash .sp-fallback span{color:#ff6a1a}
+  @keyframes spIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  @keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(239,28,37,.55)}70%{box-shadow:0 0 0 16px rgba(239,28,37,0)}100%{box-shadow:0 0 0 0 rgba(239,28,37,0)}}
+  @media print{#splash{display:none!important}}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:24px 12px}
+  .modal.show{display:flex}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2630;border:1px solid var(--line);padding:10px 14px;border-radius:10px;font-size:13px;z-index:60;display:none;max-width:92vw}
+  .print-only{display:none}
+  .sheet-img img{width:100%;display:block}
+  .sheet-desc{font-size:12px;color:#4b5563;padding:4px 8px 0}
+  @page{size:A4 portrait;margin:12mm}
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#bbb;--txt:#000;--mut:#444;--wood:#e8dcc8;--woodS:#6b4f2a;--air:#fff;--spk:#000;--dim:#555;--baffle:#d9c9ae}
+    html,body{background:#fff!important;color:#000}
+    .no-print{display:none!important}
+    .print-only{display:block}
+    .grid-print{display:block!important;padding:0!important}
+    .lg\:sticky{position:static!important}
+    .card{border:1px solid #bbb;margin-bottom:8px!important}
+    .kpi{border-color:#bbb;background:#fff}.kpi .v{color:#000;font-size:22px}
+    .kpi,.warn,.sub,table.plan tr,table.plan td{page-break-inside:avoid;break-inside:avoid}
+    table.plan{font-size:11px}
+    table.plan thead{display:table-header-group}
+    .s-dim text,.s-txt,.s-lab{fill:#222}
+    .s-hole{fill:#fff}
+    /* Página 1: resumo + plano de corte */
+    #planCard{break-after:page;page-break-after:always}
+    /* Páginas 2–7: um passo por página */
+    #drawCard{border:none!important;padding:0!important;margin:0!important;background:#fff!important}
+    #drawCard .draw-head,#v3dWrap,#pane2d,.sheet-head{display:none!important}
+    #pane3d{display:block!important}
+    #sheet{display:block!important;border:none!important;padding:0!important;background:#fff!important}
+    .sheet-grid{display:block!important}
+    .sheet-cell{display:block;border:none!important;border-radius:0;margin:0;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+    .sheet-cell:last-child{break-after:auto;page-break-after:auto}
+    .sheet-cap{font-size:22px!important;padding:0 0 4px!important;border-bottom:2px solid #111!important}
+    .sheet-desc{font-size:13px;color:#333;padding:6px 0 10px}
+    .sheet-img{height:520px;display:flex;align-items:center;justify-content:center}
+    .sheet-img img{width:auto!important;height:auto;max-width:100%;max-height:100%;object-fit:contain;margin:0 auto}
+    .sheet-foot{display:block!important;font-size:10px;color:#555;border-top:1px solid #ccc;padding-top:4px;margin-top:8px}
+    body.no3d #pane2d{display:block!important}
+  }
+</style>
+</head>
+<body class="min-h-screen">
+<div id="splash" role="dialog" aria-label="Boas-vindas">
+  <img src="capa.png" alt="Torres Sound PRO" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <div class="sp-fallback">TORRES SOUND <span>PRO</span></div>
+  <div class="sp-by">by Vanthrabit</div>
+</div>
+<script>
+(function(){ var sp=document.getElementById('splash'), done=false;
+  function close(){ if(done) return; done=true; sp.classList.add('hide'); setTimeout(function(){ sp.style.display='none'; },650); }
+  sp.addEventListener('click',close);
+  setTimeout(close,2500);
+})();
+</script>
+<header class="border-b border-[var(--line)] bg-[#0c0f13] no-print">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+    <svg width="34" height="34" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="8" fill="#ff6a1a"/><circle cx="20" cy="20" r="10" fill="#140800"/><circle cx="20" cy="20" r="5" fill="#ff6a1a"/><circle cx="20" cy="20" r="2" fill="#140800"/></svg>
+    <div class="leading-tight">
+      <div class="font-disp text-xl font-bold tracking-wider">TORRES SOUND <span class="text-[var(--acc)]">PRO</span></div>
+      <div class="text-[11px] text-[var(--mut)]">Projeto de caixas automotivas · Helmholtz · plano de corte</div>
+    </div>
+  </div>
+</header>
+<div class="print-only px-2 pt-2">
+  <div style="font-family:Rajdhani;font-size:22px;font-weight:700">TORRES SOUND PRO — Projeto de caixa</div>
+  <div id="printHead" style="font-size:12px;color:#444"></div>
+</div>
+
+<main class="max-w-7xl mx-auto px-3 sm:px-4 py-4 grid lg:grid-cols-12 gap-4 grid-print">
+  <!-- ============ CONTROLS ============ -->
+  <section class="lg:col-span-5 space-y-4 no-print">
+
+    <!-- 1 falantes -->
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2"><span class="stepn">1</span><h2 class="font-disp text-lg font-bold">Alto-falante</h2></div>
+        <button id="btnNew" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140] text-[var(--acc2)]">+ Cadastrar Novo Falante</button>
+      </div>
+      <div class="relative mb-2">
+        <input id="spkSearch" type="search" class="inp" style="font-family:Inter,sans-serif;padding-left:30px" placeholder="Pesquisar marca ou modelo (ex: tornado, 15, bicho)" autocomplete="off">
+        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--mut)] text-sm">⌕</span>
+      </div>
+      <select id="spkSel" class="inp" style="font-family:Inter,sans-serif"></select>
+      <div id="spkCount" class="text-[11px] text-[var(--mut)] mt-1"></div>
+      <div id="spkInfo" class="mt-2"></div>
+    </div>
+
+    <!-- 2 quantidade e estilo -->
+    <div class="card p-4 space-y-3">
+      <div class="flex items-center gap-2"><span class="stepn">2</span><h2 class="font-disp text-lg font-bold">Quantidade &amp; estilo de som</h2></div>
+      <div>
+        <div class="lbl mb-1">Quantidade</div>
+        <div class="seg" data-key="n" data-num="1"><button data-v="1">1 Falante</button><button data-v="2">2 Falantes</button></div>
+      </div>
+      <div id="chamberBox">
+        <div class="lbl mb-1">Câmara (2 falantes)</div>
+        <div class="seg" data-key="chamber"><button data-v="shared">Câmara única compartilhada</button><button data-v="divided">Individuais (divididas ao meio)</button></div>
+      </div>
+      <div>
+        <div class="lbl mb-1">Objetivo acústico</div>
+        <div id="styleBtns" class="grid grid-cols-2 gap-2"></div>
+      </div>
+      <div id="styleWarn"></div>
+      <div class="flex items-end gap-2">
+        <div class="flex-1">
+          <div class="lbl mb-1">Sintonia desejada (Hz) — ajuste fino</div>
+          <input id="fb" type="text" inputmode="decimal" step="any" autocomplete="off" min="20" max="140" class="inp">
+        </div>
+        <button id="fbReset" class="text-xs px-3 py-2 rounded-lg bg-[#1f2630] text-[var(--mut)] hover:text-white">↺ Sugerida</button>
+      </div>
+    </div>
+
+    <!-- 3 geometria -->
+    <div class="card p-4 space-y-3">
+      <div class="flex items-center gap-2"><span class="stepn">3</span><h2 class="font-disp text-lg font-bold">Geometria da caixa &amp; madeira</h2></div>
+      <div>
+        <div class="lbl mb-1">Formato</div>
+        <div class="seg" data-key="shape"><button data-v="rect">Retangular padrão</button><button data-v="incl">Traseira inclinada</button></div>
+      </div>
+      <div>
+        <div class="lbl mb-1">Arquitetura</div>
+        <div class="seg" data-key="arch"><button data-v="bass">Só graves/médios</button><button data-v="trio">Caixa Trio (corneta/ST)</button></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <label><div class="lbl mb-1">Largura (cm)</div><input id="W" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label><div class="lbl mb-1">Altura (cm)</div><input id="H" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="Dbox"><div class="lbl mb-1">Profund. (cm)</div><input id="D" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="DbBox"><div class="lbl mb-1">Prof. inferior</div><input id="Db" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="DtBox"><div class="lbl mb-1">Prof. superior</div><input id="Dt" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+      </div>
+      <div id="trioBox" class="grid grid-cols-2 gap-2">
+        <label><div class="lbl mb-1">Largura interna câmara trio (cm)</div><input id="trioW" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <div class="text-xs text-[var(--mut)] self-end pb-1">Câmara selada lateral (direita) para corneta + super tweeters.</div>
+      </div>
+      <div>
+        <div class="lbl mb-1">Espessura do MDF</div>
+        <div class="seg" data-key="t" data-num="1"><button data-v="15">15 mm</button><button data-v="16">16 mm</button><button data-v="18">18 mm</button><button data-v="20">20 mm</button></div>
+      </div>
+      <label class="flex items-center gap-2 text-sm cursor-pointer select-none">
+        <input id="braces" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> Quebra-cantos internos a 45° (7×7 cm, verticais)
+      </label>
+      <div class="sub p-3 flex items-center justify-between gap-3 flex-wrap">
+        <div class="text-xs"><div class="lbl">Volume ideal do falante (T/S)</div><div id="tsTarget" class="mono text-[var(--acc2)] mt-0.5"></div></div>
+        <button id="btnFitTS" class="text-xs font-bold px-3 py-2 rounded-lg bg-[var(--acc)] text-[#140800]">Ajustar Caixa ao Volume Ideal (T/S)</button>
+      </div>
+    </div>
+
+    <!-- 4 duto -->
+    <div class="card p-4 space-y-3">
+      <div class="flex items-center gap-2"><span class="stepn">4</span><h2 class="font-disp text-lg font-bold">Tipo de duto</h2></div>
+      <div class="grid grid-cols-2 gap-2" id="ductBtns"></div>
+      <div id="ductSlot" class="space-y-2">
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 text-sm cursor-pointer"><input id="slotAuto" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> Largura automática</label>
+          <input id="slotW" type="text" inputmode="decimal" step="any" autocomplete="off" min="1" class="inp !w-28" title="Largura da abertura do duto (cm)">
+          <span class="text-xs text-[var(--mut)]">cm de abertura</span>
+        </div>
+        <div id="slotHint" class="text-xs text-[var(--mut)]"></div>
+        <div id="tNote" class="text-xs text-[var(--acc2)]"></div>
+      </div>
+      <div id="ductRound" class="grid grid-cols-2 gap-2">
+        <div><div class="lbl mb-1">Quantidade de tubos</div><div class="seg" data-key="roundN" data-num="1"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+        <div><div class="lbl mb-1">Diâmetro</div><div class="seg" data-key="roundD" data-num="1"><button data-v="3">3"</button><button data-v="4">4"</button><button data-v="6">6"</button></div></div>
+      </div>
+      <div id="ductTri" class="grid grid-cols-2 gap-2">
+        <div><div class="lbl mb-1">Cantos</div><div class="seg" data-key="triN" data-num="1"><button data-v="2">2 cantos</button><button data-v="4">4 cantos</button></div></div>
+        <label><div class="lbl mb-1">Cateto (cm)</div><input id="triA" type="text" inputmode="decimal" step="any" autocomplete="off" min="3" class="inp"></label>
+      </div>
+      <div id="ductPerCh" class="text-xs text-[var(--mut)]"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="lg:col-span-7 space-y-4">
+    <div class="space-y-4">
+      <div class="card p-4" id="resultsCard">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-disp text-lg font-bold">Resultados em tempo real</h2>
+          <span id="spkTag" class="text-xs mono text-[var(--mut)]"></span>
+        </div>
+        <div id="err"></div>
+        <div id="kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div id="dsp" class="mt-3"></div>
+        <details class="mt-3 sub p-3" open>
+          <summary class="cursor-pointer text-sm font-semibold">Balanço de volume</summary>
+          <div id="breakdown" class="mt-2"></div>
+        </details>
+        <div id="warns" class="mt-3 space-y-2"></div>
+      </div>
+
+      </div>
+    <div class="card p-4" id="drawCard">
+        <div class="flex items-center justify-between mb-3 flex-wrap gap-2 draw-head">
+          <h2 class="font-disp text-lg font-bold">Desenhos técnicos</h2>
+          <div class="tabs flex gap-1 no-print" id="dmodeTabs"><button data-v="3d">3D Montagem</button><button data-v="2d">Vistas 2D</button></div>
+        </div>
+        <div id="pane3d">
+          <div class="flex flex-wrap gap-1.5 mb-2 no-print" id="stepBtns"></div>
+          <div id="stepCap" class="text-sm mb-2 no-print"></div>
+          <div id="v3dWrap" class="relative rounded-xl overflow-hidden" style="background:#fff;border:1px solid #d1d5db">
+            <div id="v3d" style="height:min(80vw,500px)"></div>
+            <div id="v3dMsg" class="absolute inset-0 items-center justify-center text-center text-sm p-6" style="display:flex;color:#4b5563">A carregar o motor 3D…</div>
+            <button id="v3dReset" class="absolute top-2 right-2 text-xs font-semibold px-2.5 py-1.5 rounded-lg no-print" style="background:#fff;border:1px solid #d1d5db;color:#111">↺ Vista 3/4</button>
+            <div class="absolute bottom-2 left-2 text-[11px] no-print" style="color:#6b7280">Arraste para rodar · pinça/roda para zoom</div>
+          </div>
+          <div id="sheet" class="hidden rounded-xl p-3" style="background:#fff;border:1px solid #d1d5db;color:#111"></div>
+        </div>
+        <div id="pane2d" class="hidden">
+          <div class="tabs flex gap-1 no-print mb-2" id="viewTabs">
+            <button data-v="front">Frontal</button><button data-v="top">Superior (corte)</button><button data-v="side">Lateral</button><button data-v="all">Todas</button>
+          </div>
+          <div id="views" class="space-y-4"></div>
+          <div class="text-[11px] text-[var(--mut)] mt-2">Cotas em cm. Perfil do cesto/ímã é ilustrativo. Furos da corneta/ST são indicativos — marcar com o driver real.</div>
+        </div>
+    </div>
+
+    <div class="card p-4" id="planCard">
+      <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+        <h2 class="font-disp text-lg font-bold">Plano de corte</h2>
+        <div class="flex gap-2 no-print">
+          <button id="btnCopy" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140]">Copiar plano</button>
+          <button id="btnPrint" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--acc)] text-[#140800]">Baixar Projeto PDF (7 Páginas)</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto"><table class="plan" id="plan"></table></div>
+      <div id="planFoot" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      <div id="planNotes" class="mt-3 text-xs text-[var(--mut)] space-y-1"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 mt-4 pt-5 border-t border-[var(--line)] text-center text-[11.5px] leading-relaxed text-[var(--mut)] space-y-2.5" style="padding-bottom:calc(28px + env(safe-area-inset-bottom))">
+  <p>🔒 <b class="text-[#c7ced8]">Privacidade:</b> Todos os teus projetos e altifalantes cadastrados ficam guardados exclusivamente na memória do teu telemóvel. Não recolhemos nem vendemos dados pessoais.</p>
+  <p>⚠️ <b class="text-[#c7ced8]">Aviso Técnico:</b> Os cálculos acústicos e planos de corte são estimativas de apoio. Confira sempre as medidas antes do corte e respeite os limites mecânicos do equipamento.</p>
+  <p>✉️ <b class="text-[#c7ced8]">Contacto &amp; Parcerias:</b> <a href="mailto:contact@vanthrabit.com" class="text-[var(--acc2)] underline underline-offset-2">contact@vanthrabit.com</a></p>
+  <p class="pt-1 text-[11px]">© 2026 Torres Sound PRO · by <span class="font-semibold text-[#c7ced8]">Vanthrabit</span>. Todos os direitos reservados.</p>
+</footer>
+
+<!-- Modal cadastro -->
+<div class="modal" id="modal">
+  <div class="card p-5 w-full max-w-lg">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-disp text-xl font-bold">Cadastrar novo falante</h3>
+      <button id="mClose" class="text-[var(--mut)] text-xl leading-none px-2">×</button>
+    </div>
+    <form id="fNew" class="grid grid-cols-2 gap-3">
+      <label><div class="lbl mb-1">Marca</div><input name="brand" class="inp" required></label>
+      <label><div class="lbl mb-1">Modelo</div><input name="model" class="inp" required></label>
+      <label><div class="lbl mb-1">Polegadas</div>
+        <select name="inch" class="inp"><option>8</option><option>10</option><option selected>12</option><option>15</option><option>18</option></select></label>
+      <label><div class="lbl mb-1">Furo de corte (cm)</div><input name="cut" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Volume do ímã (L)</div><input name="mag" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Fs (Hz)</div><input name="fs" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Vas (L)</div><input name="vas" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Qts</div><input name="qts" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Xmax (mm)</div><input name="xmax" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <div class="col-span-2 text-xs text-[var(--mut)]">Use os parâmetros Thiele-Small da folha de dados do fabricante. O volume do ímã é o volume que o motor/cesto ocupa dentro da caixa.</div>
+      <div id="fErr" class="col-span-2 text-xs text-red-400"></div>
+      <div class="col-span-2 flex justify-end gap-2">
+        <button type="button" id="mCancel" class="px-4 py-2 rounded-lg bg-[#1f2630] text-sm">Cancelar</button>
+        <button class="px-4 py-2 rounded-lg bg-[var(--acc)] text-[#140800] text-sm font-bold">Salvar falante</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DADOS ===================== */
+const BRANDS=['JBL / Selenium','Pioneer','Eros','Taramps / 7Driver','Beyma','Bomber','Ground Zero'];
+// st: 'ok' = parâmetros de fonte (manual/ficha/base de dados) · 'user' = valores fornecidos pelo utilizador, não confirmados · 'pend' = sem dados T/S
+// campos null (xmax/cut/mag) são preenchidos por estimativa pelo tamanho e marcados em est[]
+const RAW_SPK=[
+ // JBL / Selenium
+ {id:'jbl-t2200',brand:'JBL / Selenium',model:'Tornado 2200 (1100W)',inch:15,fs:41,vas:76,qts:0.44,xmax:11,cut:34.6,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'jbl-t2200-18',brand:'JBL / Selenium',model:'Tornado 2200 (1100W)',inch:18,fs:41,vas:126.3,qts:0.55,xmax:8,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (18SW3A)'},
+ {id:'jbl-15swt3000',brand:'JBL / Selenium',model:'Tornado 3000 / 15SWT3000 (1500W)',inch:15,fs:41,vas:76.3,qts:0.44,xmax:11,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'jbl-vulcano38',brand:'JBL / Selenium',model:'Vulcano 3.8 (1900W)',inch:15,fs:53.4,vas:43.9,qts:0.52,xmax:11,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (15SWV3.8)'},
+ {id:'jbl-vulcano38-18',brand:'JBL / Selenium',model:'Vulcano 3.8 (1900W)',inch:18,fs:47.4,vas:100.1,qts:0.5,xmax:11,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (18SWV3.8)'},
+ {id:'jbl-mb2',brand:'JBL / Selenium',model:'MB 2.0 Médio-grave',inch:12,fs:68,vas:35,qts:0.51,xmax:4.5,cut:28.0,mag:2.5,st:'user',src:''},
+ // Pioneer
+ {id:'pio-a30s4',brand:'Pioneer',model:'TS-A30S4 (400W)',inch:12,fs:32.1,vas:56.1,qts:0.7,xmax:8.25,cut:28.1,mag:1.31,st:'ok',src:'Pioneer EU / LoudspeakerDatabase'},
+ {id:'pio-a300d4',brand:'Pioneer',model:'TS-A300D4 (500W)',inch:12,fs:25,vas:87.1,qts:0.69,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'pio-w300pro',brand:'Pioneer',model:'TS-W300PRO (600W)',inch:12,fs:42,vas:40,qts:0.52,xmax:9.0,cut:28.0,mag:3.2,st:'user',src:''},
+ {id:'pio-w3060br',brand:'Pioneer',model:'TS-W3060BR (350W)',inch:12,fs:35,vas:52,qts:0.68,xmax:8.5,cut:28.1,mag:2.8,st:'user',src:''},
+ {id:'pio-w310s4',brand:'Pioneer',model:'TS-W310S4',inch:12,fs:35,vas:35.4,qts:0.63,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'pio-w310d4',brand:'Pioneer',model:'TS-W310D4',inch:12,fs:37,vas:37.4,qts:0.77,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'pio-w311s4',brand:'Pioneer',model:'TS-W311S4',inch:12,fs:42,vas:37.5,qts:0.79,xmax:null,cut:28.3,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'pio-w311d4',brand:'Pioneer',model:'TS-W311D4',inch:12,fs:43,vas:32.7,qts:1.05,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'pio-w304r',brand:'Pioneer',model:'TS-W304R',inch:12,fs:28.6,vas:77.9,qts:0.7,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ // Eros
+ {id:'eros-tb3k',brand:'Eros',model:'Target Bass 3.0K (1500W)',inch:15,fs:41,vas:71,qts:0.31,xmax:8.5,cut:35.0,mag:4.5,st:'user',src:''},
+ {id:'eros-tb3k-18',brand:'Eros',model:'Target Bass 3.0K (1500W)',inch:18,fs:38,vas:125,qts:0.34,xmax:9.0,cut:42.0,mag:6.5,st:'user',src:''},
+ {id:'eros-sds27',brand:'Eros',model:'SDS 2.7K (1350W)',inch:15,fs:43.8,vas:82,qts:0.32,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'eros-e712',brand:'Eros',model:'E-712 Médio-grave',inch:12,fs:62,vas:38,qts:0.48,xmax:5.0,cut:28.3,mag:2.5,st:'user',src:''},
+ {id:'eros-hammer47',brand:'Eros',model:'Hammer 4.7K',inch:12,fs:54,vas:32,qts:0.36,xmax:7.5,cut:28.5,mag:3.5,st:'user',src:''},
+ {id:'eros-e12-h72',brand:'Eros',model:'E-12 Hammer 7.2K',inch:12,fs:82.8,vas:7.8,qts:0.43,xmax:null,cut:null,mag:null,st:'user',src:''},
+ {id:'eros-e15-h52',brand:'Eros',model:'E-15 Hammer 5.2K',inch:15,fs:55.6,vas:53.4,qts:0.42,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (versão 2 Ω)'},
+ // Taramps / 7Driver
+ {id:'tar-1k2-8',brand:'Taramps / 7Driver',model:'Bass 1200 / 1K2',inch:8,fs:37.7,vas:18.74,qts:0.41,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (7Driver 1K2 8 D2)'},
+ {id:'tar-bass500',brand:'Taramps / 7Driver',model:'Bass 500',inch:12,fs:32.2,vas:70.5,qts:0.79,xmax:10.5,cut:null,mag:1.9,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-bass3k',brand:'Taramps / 7Driver',model:'Bass 3K',inch:15,fs:40,vas:74,qts:0.41,xmax:11.0,cut:35.0,mag:4.5,st:'user',src:''},
+ {id:'tar-mh380',brand:'Taramps / 7Driver',model:'MH 380',inch:8,fs:73,vas:13.0,qts:0.29,xmax:4.5,cut:null,mag:1.5,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-mh420',brand:'Taramps / 7Driver',model:'MH 420',inch:10,fs:55.8,vas:39.7,qts:0.21,xmax:5.0,cut:null,mag:1.5,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-mb620',brand:'Taramps / 7Driver',model:'MB 620',inch:12,fs:58.6,vas:43.5,qts:0.31,xmax:8.5,cut:null,mag:3.7,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-mb1k8',brand:'Taramps / 7Driver',model:'MB 1K8',inch:12,fs:65.9,vas:31.2,qts:0.41,xmax:8.5,cut:null,mag:4.0,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-sl1k6-15',brand:'Taramps / 7Driver',model:'SL 1K6 (800W)',inch:15,fs:41.0,vas:93.3,qts:0.52,xmax:11.5,cut:null,mag:6.0,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-sl1k6-18',brand:'Taramps / 7Driver',model:'SL 1K6 (800W)',inch:18,fs:37.1,vas:183.5,qts:0.61,xmax:11.5,cut:null,mag:11.6,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-sl3k1-15',brand:'Taramps / 7Driver',model:'SL 3K1',inch:15,fs:40,vas:116.6,qts:0.33,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite'},
+ {id:'tar-tb3k7-15',brand:'Taramps / 7Driver',model:'Thunder Bass 3K7 (1200W)',inch:15,fs:41.6,vas:68.1,qts:0.32,xmax:12.6,cut:null,mag:7.5,st:'ok',src:'Manual oficial Taramps'},
+ {id:'tar-tb3k7-18',brand:'Taramps / 7Driver',model:'Thunder Bass 3K7 (1200W)',inch:18,fs:44.3,vas:130.2,qts:0.38,xmax:11.5,cut:null,mag:10.7,st:'ok',src:'Manual oficial Taramps'},
+ // Beyma
+ {id:'bey-12g40',brand:'Beyma',model:'12G40 (500W AES)',inch:12,fs:44,vas:81,qts:0.3,xmax:7.0,cut:27.8,mag:null,st:'user',src:''},
+ {id:'bey-15p80nd',brand:'Beyma',model:'15P80Nd (800W)',inch:15,fs:39,vas:184,qts:0.21,xmax:7.5,cut:35.2,mag:3.3,st:'ok',src:'Beyma / LoudspeakerDatabase'},
+ {id:'bey-18p1000fe',brand:'Beyma',model:'18P1000Fe (1000W)',inch:18,fs:33,vas:230,qts:0.32,xmax:8.0,cut:41.5,mag:null,st:'ok',src:'Beyma (V2)'},
+ {id:'bey-12mi100',brand:'Beyma',model:'12MI100 Médio-grave',inch:12,fs:58,vas:64,qts:0.22,xmax:2.0,cut:null,mag:2.9,st:'ok',src:'Beyma / LoudspeakerDatabase'},
+ // Bomber
+ {id:'bom-bp12-600',brand:'Bomber',model:'Bicho Papão 600W',inch:12,fs:34.3,vas:72,qts:0.52,xmax:10.0,cut:28.2,mag:3.0,st:'user',src:''},
+ {id:'bom-bp12-800',brand:'Bomber',model:'Bicho Papão 800W',inch:12,fs:37,vas:31.5,qts:0.5,xmax:null,cut:null,mag:null,st:'ok',src:'Manual oficial Bomber'},
+ {id:'bom-bp15-800',brand:'Bomber',model:'Bicho Papão 800W',inch:15,fs:33,vas:110,qts:0.5,xmax:11.0,cut:34.8,mag:4.2,st:'user',src:''},
+ {id:'bom-bp4000-15',brand:'Bomber',model:'Bicho Papão 4000 (2000W)',inch:15,fs:37,vas:72,qts:0.46,xmax:null,cut:null,mag:null,st:'ok',src:'SpeakerBox Lite (SWBP15-2000)'},
+ // Ground Zero
+ {id:'gz-gzrw12',brand:'Ground Zero',model:'GZRW 12',inch:12,fs:35,vas:42,qts:0.52,xmax:14,cut:28.5,mag:3.5,st:'user',src:''},
+];
+const EST={cut:{8:18.5,10:23.3,12:28.2,15:35.0,18:41.8},mag:{8:1.0,10:1.6,12:2.5,15:4.5,18:6.5},xmax:{8:5,10:7,12:8,15:9,18:9}};
+const ALL_DEFAULT=RAW_SPK.map(s=>{ const o=Object.assign({},s,{est:[]}); if(o.st!=='pend'){ ['cut','mag','xmax'].forEach(k=>{ if(o[k]==null){ o[k]=EST[k][o.inch]; o.est.push(k); } }); } return o; });
+const DEFAULT_SPK=ALL_DEFAULT.filter(s=>s.st!=='pend');
+const STYLES={
+ sub:{name:'Subgrave Profundo',icon:'◉',min:34,max:42,k:0.85,areaF:0.22,hpfK:0.72,lpf:80},
+ misto:{name:'Grave Misto',icon:'◎',min:45,max:52,k:1.05,areaF:0.26,hpfK:0.75,lpf:100},
+ pancadao:{name:'Pancadão / Trio',icon:'✹',min:55,max:62,k:1.25,areaF:0.30,hpfK:0.80,lpf:125},
+ medio:{name:'Médio-Grave / Voz',icon:'♪',min:72,max:90,k:1.30,areaF:0.32,hpfK:0.85,lpf:400},
+};
+const SD={8:220,10:330,12:480,15:810,18:1150};       // área efetiva do cone aprox. (cm²)
+const SLOTW={8:3.5,10:4.5,12:5.5,15:7.5,18:9.5};             // abertura recomendada do duto régua por falante (cm)
+const ROUND_D={3:7.5,4:10.0,6:15.0};                  // diâmetro interno do tubo (cm)
+const C=34400;                                        // velocidade do som (cm/s)
+const DUCTS={L:{name:'Régua em "L"',sub:'Labirinto · dobra 90°'},reto:{name:'Régua reto',sub:'Sem dobra'},round:{name:'Redondo',sub:'Tubos PVC'},tri:{name:'Triangular',sub:'Nos cantos'}};
+
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=(LS.get('tsp_custom',[])||[]).filter(c=>c&&c.id).map(c=>Object.assign({},c,{inch:lerNumero(c.inch)||12,fs:lerNumero(c.fs),vas:lerNumero(c.vas),qts:lerNumero(c.qts),xmax:lerNumero(c.xmax),cut:lerNumero(c.cut),mag:lerNumero(c.mag)}));
+const DEF_STATE={spkId:'eros-tb3k',n:1,chamber:'shared',style:'pancadao',fb:58,fbManual:false,shape:'rect',W:60,H:45,D:50,Db:55,Dt:38,arch:'bass',trioW:20,t:18,braces:true,duct:'L',slotAuto:true,slotW:6,roundN:2,roundD:4,triN:4,triA:8,view:'front',dmode:'3d',step3d:6};
+let S=Object.assign({},DEF_STATE,LS.get('tsp_state',{}));
+if(S.step3d!=='all') S.step3d=Math.max(1,Math.min(6,+S.step3d||6));
+
+const $=id=>document.getElementById(id);
+// Lê números com vírgula ou ponto ("8,5", "0.7", " 12 ") — teclado decimal do iPhone em PT usa vírgula
+function lerNumero(val){ const n=parseFloat(String(val==null?'':val).trim().replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; }
+const num=lerNumero;
+const fmtIn=v=>String(v).replace('.',',');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f1=x=>(Math.round(x*10)/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f0=x=>Math.round(x).toLocaleString('pt-BR');
+custom.forEach(c=>{ if(DEFAULT_SPK.some(d=>d.id===c.id)) c.id='c'+c.id; });
+const allSpk=()=>DEFAULT_SPK.concat(custom);
+const getSpk=id=>allSpk().find(s=>s.id===id)||DEFAULT_SPK[0];
+const suggestFb=(fs,st)=>Math.round(clamp(fs*st.k,st.min,st.max));
+
+/* ===================== CÁLCULO ===================== */
+function calc(s){
+  const spk=getSpk(s.spkId), st=STYLES[s.style];
+  const t=s.t/10, W=num(s.W), H=num(s.H), incl=s.shape==='incl';
+  const Db=incl?num(s.Db):num(s.D), Dt=incl?num(s.Dt):num(s.D);
+  if(W<=0||H<=0||Db<=0||Dt<=0) return {err:'Preencha todas as medidas externas.'};
+  const th=Math.atan((Db-Dt)/H), tn=Math.tan(th), cs=Math.cos(th);
+  const Wi=W-2*t, Hi=H-2*t;
+  const dBot=Db-t*tn-t-t/cs, dTop=Dt+t*tn-t-t/cs;     // profundidade interna na base e no topo
+  const dAvg=(dBot+dTop)/2, dMin=Math.min(dBot,dTop);
+  const trio=s.arch==='trio', trioW=trio?num(s.trioW):0;
+  const Wb=Wi-(trio?trioW+t:0);
+  const two=s.n===2, divided=two&&s.chamber==='divided';
+  const nCh=divided?2:1, Wch=divided?(Wb-t)/2:Wb, spkCh=divided?1:s.n;
+  const slotType=s.duct==='L'||s.duct==='reto';
+  const useT=s.duct==='L'&&two&&!divided;
+  const fb=Math.max(15,num(s.fb));
+  const sd=SD[spk.inch]||480;
+  if(Wi<=5||Hi<=5||dMin<=5||Wch<=5) return {err:'Medidas internas inválidas — a caixa ficou pequena demais para a espessura/câmaras escolhidas.'};
+
+  const grossAll=Wi*Hi*dAvg;
+  const trioVol=trio?trioW*Hi*dAvg:0;
+  const divVol=(trio?t*Hi*dAvg:0)+(divided?t*Hi*dAvg:0);
+  const grossCh=Wch*Hi*dAvg, magCh=spk.mag*1000*spkCh;
+  const braceN=s.braces?(s.duct==='round'?4:2):0;
+  const braceCh=braceN*24.5*Hi;
+  const pre=grossCh-magCh-braceCh;
+  if(pre<=1000) return {err:'Volume disponível insuficiente depois de descontar ímã e reforços.'};
+
+  // ---- definição do duto (por câmara)
+  const P={type:s.duct,T:useT,minL:t};
+  if(slotType){
+    P.wRec=(SLOTW[spk.inch]||5.5)*spkCh;
+    P.w=s.slotAuto?P.wRec:Math.max(1,num(s.slotW));
+    P.A=P.w*Hi; P.nP=1; P.corr=0.732*2*Math.sqrt(P.A/Math.PI);
+    P.straightMax=t+dMin-P.w;
+    if(useT){ P.bentMin=t+dMin+P.w/4+t; P.maxL=t+dMin+P.w/4+(Wch/2-P.w); }
+    else if(s.duct==='L'){ P.bentMin=t+dMin+t; P.maxL=t+dMin+(Wch-2*P.w); }
+    else { P.maxL=P.straightMax; }
+  } else if(s.duct==='round'){
+    const d=ROUND_D[s.roundD]; P.d=d; P.nP=s.roundN; P.A=P.nP*Math.PI*d*d/4; P.corr=0.732*d; P.maxL=P.straightMax=t+dMin-d;
+  } else {
+    const a=Math.max(2,num(s.triA)); P.a=a; P.nP=s.triN; P.A=P.nP*a*a/2; P.corr=0.732*2*Math.sqrt(a*a/2/Math.PI); P.maxL=P.straightMax=t+dMin-a;
+  }
+  P.maxL=Math.max(P.maxL,P.minL);
+
+  function geom(L){
+    const g={disp:0,bent:false,pA:0,pB:0};
+    const Lin=Math.max(0,L-t);
+    if(slotType){
+      const w=P.w;
+      if(s.duct==='reto'||L<=P.straightMax+1e-9){ g.pA=L; g.disp=P.A*Lin+(useT?2:1)*t*Hi*Lin; }
+      else if(useT){ g.bent=true; g.pA=dMin-w/2; g.pB=Math.max(t,L-t-dMin-w/4); g.disp=P.A*Lin+2*t*Hi*(g.pA-t)+2*t*Hi*g.pB; }
+      else { g.bent=true; g.pA=dMin-w; g.pB=Math.max(t,L-t-dMin); g.disp=P.A*Lin+t*Hi*(g.pA-t)+t*Hi*g.pB; }
+    } else if(s.duct==='round'){ g.disp=P.nP*Math.PI*Math.pow((P.d+0.6)/2,2)*Lin; }
+    else { g.disp=P.nP*(P.a*P.a/2+P.a*Math.SQRT2*t)*Lin; }
+    return g;
+  }
+  const Lfor=V=>C*C*P.A/(4*Math.PI*Math.PI*fb*fb*V)-P.corr;
+  let L=30,ok=true;
+  const Lcap=P.maxL*3+150;
+  for(let i=0;i<150;i++){ const V=pre-geom(L).disp; if(V<=0){ok=false;break;} L=Math.min(Lcap,L+0.5*(Lfor(V)-L)); if(L>=Lcap){ok=false;break;} }
+  if(pre-geom(P.maxL).disp<=0) return {err:'O duto ocupa todo o volume — reduza a área do duto ou aumente a caixa.'};
+  const Lreq=(ok&&isFinite(L))?L:Infinity;
+  function fitL(x){
+    x=Math.max(P.minL,x);
+    if(P.bentMin&&x>P.straightMax&&x<P.bentMin) x=(x-P.straightMax<P.bentMin-x)?P.straightMax:P.bentMin;
+    return Math.min(x,P.maxL);
+  }
+  let Lact=Math.round(fitL(Lreq)*2)/2; if(Lact>P.maxL) Lact=Math.floor(P.maxL*2)/2; Lact=Math.max(Lact,P.minL);
+  const g=geom(Lact);
+  const Vnet=pre-g.disp;
+  const fbReal=C/(2*Math.PI)*Math.sqrt(P.A/(Vnet*(Lact+P.corr)));
+
+  // ---- layout frontal
+  const lay={chambers:[],slots:[],spk:[],rounds:[],tris:[]};
+  const flange=spk.cut+3.5; const fitW=[];
+  for(let i=0;i<nCh;i++){
+    const x0=t+i*(Wch+t); lay.chambers.push({x0,w:Wch});
+    let free=[[x0,x0+Wch]];
+    if(slotType){
+      if(useT){ const xs=x0+Wch/2-P.w/2; lay.slots.push({xs,w:P.w,side:'T',ch:i}); free=[[x0,xs-t],[xs+P.w+t,x0+Wch]]; }
+      else { const side=(divided&&i===1)?'R':'L';
+        if(side==='L'){ lay.slots.push({xs:x0,w:P.w,side,ch:i}); free=[[x0+P.w+t,x0+Wch]]; }
+        else { const xs=x0+Wch-P.w; lay.slots.push({xs,w:P.w,side,ch:i}); free=[[x0,xs-t]]; } }
+    }
+    let yA=t,yB=t+Hi;
+    if(s.duct==='round'){ const rowH=P.d+0.6+2; yB=t+Hi-rowH;
+      for(let k=0;k<P.nP;k++){ lay.rounds.push({cx:x0+Wch*(k+0.5)/P.nP,cy:t+Hi-(P.d+0.6)/2-1,ch:i}); } }
+    if(s.duct==='tri'){ const corners=P.nP===4?['bl','br','tl','tr']:['bl','br']; corners.forEach(c=>lay.tris.push({x0,w:Wch,c})); }
+    const segs=[];
+    if(free.length===2){ segs.push(free[0],free[1]); }
+    else { const [a,b]=free[0]; for(let k=0;k<spkCh;k++) segs.push([a+(b-a)*k/spkCh,a+(b-a)*(k+1)/spkCh]); }
+    segs.slice(0,spkCh).forEach(sg=>{
+      const cx=(sg[0]+sg[1])/2, cy=(yA+yB)/2; lay.spk.push({cx,cy,ch:i});
+      fitW.push({w:sg[1]-sg[0],h:yB-yA});
+    });
+  }
+  let triAreaFit=true;
+  // ---- avisos
+  const warns=[];
+  if(s.style==='sub'&&spk.fs>50) warns.push(['red',`⚠ Proteção: o ${spk.brand} ${spk.model} tem Fs de ${spk.fs} Hz (acima de 50 Hz). Sintonia de subgrave abaixo da Fs deixa o cone sem controlo — use subsônico (HPF) obrigatório, potência moderada, ou escolha "Grave Misto".`]);
+  if(fbReal<0.8*spk.fs) warns.push(['',`Sintonia real (${f1(fbReal)} Hz) bem abaixo da Fs (${spk.fs} Hz): excursão alta abaixo de Fb (Xmax ${spk.xmax} mm). Não dispense o HPF.`]);
+  if(Lreq>P.maxL+0.5){
+    const tip=s.duct==='reto'?'Troque para duto em "L" ou a':'A';
+    warns.push(['red',`O duto precisaria de ${isFinite(Lreq)?f1(Lreq)+' cm':'um comprimento impossível (o próprio duto consome o volume)'}, mas só cabem ${f1(P.maxL)} cm. A sintonia real sobe para ${f1(fbReal)} Hz. ${tip}umente a profundidade/largura ou reduza a área do duto.`]);
+  }
+  if(Lact<10) warns.push(['red',`⚠ Duto curto: ${f1(Lact)} cm (menos de 10 cm). A caixa está com litragem excessiva para ${f1(fb)} Hz com esta área de duto${Lreq<P.minL?' (o cálculo pedia até menos que a espessura do MDF)':''}. Reduza a profundidade/largura da caixa — ou use "Ajustar Caixa ao Volume Ideal (T/S)".`]);
+  if(Lact>P.straightMax+0.01&&P.bentMin&&Math.abs(Lact-Lreq)>0.6&&Lreq<=P.maxL) warns.push(['',`Comprimento ajustado de ${f1(Lreq)} para ${f1(Lact)} cm para a dobra caber fisicamente.`]);
+  fitW.forEach((f,i)=>{ if(f.w<flange||f.h<flange) warns.push(['red',`Falante ${i+1}: a aba (≈${f1(flange)} cm) não cabe no espaço livre do painel (${f1(f.w)} × ${f1(f.h)} cm). Aumente largura/altura ou mude o duto.`]); });
+  const pct=P.A/(sd*spkCh)*100;
+  if(pct<15) warns.push(['',`Área do duto = ${f0(pct)}% da área do cone (Sd ≈ ${sd} cm²/falante). Abaixo de ~15% há risco de ruído de ar (chiado) em alta potência.`]);
+  if(spk.qts>0.6) warns.push(['',`Qts ${spk.qts} é alto para caixa dutada: rende melhor em volumes grandes e sintonias baixas, ou em caixa selada. Confirme com teste.`]);
+  if(s.style==='medio'&&spk.xmax<6&&fbReal<60) warns.push(['','Falante de médio (Xmax curto) com sintonia baixa: risco de bater a bobina.']);
+  if(incl&&slotType) warns.push(['','Caixa inclinada: o comprimento do duto foi calculado pela profundidade interna menor. Confirme a sintonia com gerador de tom depois de montada.']);
+  if(useT) warns.push(['','2 falantes em câmara única: duto central em "T" (divide-se em dois ramos de metade da largura junto ao fundo).']);
+
+  // ---- referência T/S
+  const Vref=15*spk.vas*Math.pow(spk.qts,2.87), Fref=0.42*spk.fs*Math.pow(spk.qts,-0.9);
+
+  // ---- DSP
+  const hpf=Math.max(18,Math.round(fbReal*st.hpfK));
+  let lpf=st.lpf; if(s.style==='medio'&&trio) lpf=1000;
+
+  // ---- plano de corte
+  const parts=[]; const add=(o)=>parts.push(o);
+  const r1=x=>Math.round(x*10)/10;
+  add({name:'Lateral',q:2,a:H,b:Db,bTxt:incl?`${f1(Db)} base / ${f1(Dt)} topo`:null,m2:2*H*(Db+Dt)/2/1e4,obs:incl?`Trapézio · traseira a ${f1(Math.abs(th*180/Math.PI))}° da vertical`:'Peça inteira (altura total)'});
+  const baseD=Math.max(Db,Db-t*tn), topD=Math.max(Dt,Dt+t*tn);
+  add({name:'Base',q:1,a:W-2*t,b:baseD,m2:(W-2*t)*baseD/1e4,obs:incl?`Entre laterais · chanfro traseiro ${f1(Math.abs(th*180/Math.PI))}° (face menor ${f1(Math.min(Db,Db-t*tn))})`:'Entre laterais'});
+  add({name:'Tampo (teto)',q:1,a:W-2*t,b:topD,m2:(W-2*t)*topD/1e4,obs:incl?`Entre laterais · chanfro traseiro ${f1(Math.abs(th*180/Math.PI))}° (face menor ${f1(Math.min(Dt,Dt+t*tn))})`:'Entre laterais'});
+  // frente (descontando aberturas do duto régua)
+  const opens=lay.slots.map(sl=>sl.side==='L'?[sl.xs,sl.xs+sl.w+t]:sl.side==='R'?[sl.xs-t,sl.xs+sl.w]:[sl.xs-t,sl.xs+sl.w+t]).sort((a,b)=>a[0]-b[0]);
+  const baffles=[]; let cur=t;
+  opens.forEach(o=>{ if(o[0]-cur>0.05) baffles.push([cur,o[0]]); cur=Math.max(cur,o[1]); });
+  if(W-t-cur>0.05) baffles.push([cur,W-t]);
+  baffles.forEach((bf,i)=>add({name:baffles.length>1?`Frente (painel dos falantes) ${i+1}/${baffles.length}`:'Frente (painel dos falantes)',q:1,a:bf[1]-bf[0],b:H-2*t,m2:(bf[1]-bf[0])*(H-2*t)/1e4,obs:'Entre base e tampo'+(slotType?' · já descontada a abertura do duto':'')+(s.duct==='tri'?` · cortar triângulos ${f1(P.a)}×${f1(P.a)} nos cantos do duto`:'')+(s.duct==='round'?` · furos Ø ${f1(P.d+0.6)} p/ tubos`:'')}));
+  add({name:'Fundo (traseira)',q:1,a:W-2*t,b:Hi/cs,m2:(W-2*t)*Hi/cs/1e4,obs:incl?`Entre base e tampo · pontas chanfradas ${f1(Math.abs(th*180/Math.PI))}°`:'Entre base e tampo'});
+  if(trio) add({name:'Divisória câmara Trio',q:1,a:Hi,b:dBot,bTxt:incl?`${f1(dBot)} base / ${f1(dTop)} topo`:null,m2:Hi*dAvg/1e4,obs:`Câmara selada ${f1(trioW)} cm interna · vedar com cola PU`});
+  if(divided) add({name:'Divisória central',q:1,a:Hi,b:dBot,bTxt:incl?`${f1(dBot)} base / ${f1(dTop)} topo`:null,m2:Hi*dAvg/1e4,obs:'Separa as 2 câmaras · totalmente vedada'});
+  if(slotType){
+    const qa=nCh*(useT?2:1);
+    add({name:'Duto — parede lateral',q:qa,a:Hi,b:g.pA,m2:qa*Hi*g.pA/1e4,obs:`Do rosto da frente para trás · abertura ${f1(P.w)} cm`});
+    if(g.bent) add({name:'Duto — parede do fundo (dobra 90°)',q:qa,a:Hi/cs,b:g.pB,m2:qa*Hi/cs*g.pB/1e4,obs:`Paralela ao fundo, a ${f1(useT?P.w/2:P.w)} cm dele${useT?' · ramo do "T"':''}`});
+  }
+  if(s.duct==='tri') add({name:'Duto triangular — tampa 45°',q:P.nP*nCh,a:Lact-t,b:P.a*Math.SQRT2+2*t,m2:P.nP*nCh*(Lact-t)*(P.a*Math.SQRT2+2*t)/1e4,obs:`Bordas chanfradas a 45° · cateto ${f1(P.a)} cm`});
+  const extras=[];
+  if(s.duct==='round') extras.push({name:`Tubo PVC Ø${s.roundD}" (int. ${f1(P.d)} cm)`,q:P.nP*nCh,a:Lact,b:null,obs:'Comprimento total, rente à frente'});
+  if(braceN) extras.push({name:'Quebra-canto triangular 7×7 (45°)',q:braceN*nCh,a:Hi,b:null,obs:'Sarrafo/sobras de MDF · vertical'});
+  const m2=parts.reduce((a,p)=>a+p.m2,0);
+
+  return {baffles,spk,st,t,W,H,Db,Dt,incl,th,tn,cs,Wi,Hi,dBot,dTop,dAvg,dMin,trio,trioW,Wb,two,divided,nCh,Wch,spkCh,slotType,useT,fb,P,g,Lreq,Lact,Vnet,fbReal,grossAll,trioVol,divVol,magCh,braceN,braceCh,lay,warns,pct,sd,Vref,Fref,hpf,lpf,parts,extras,m2,flange};
+}
+
+/* ===================== SVG ===================== */
+function dimH(x1,x2,y,txt,fs,above=true){const o=above?-fs*0.45:fs*1.1;return `<g class="s-dim"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y-fs*.35}" x2="${x1}" y2="${y+fs*.35}"/><line x1="${x2}" y1="${y-fs*.35}" x2="${x2}" y2="${y+fs*.35}"/><text x="${(x1+x2)/2}" y="${y+o}" text-anchor="middle" font-size="${fs}">${txt}</text></g>`}
+function dimV(y1,y2,x,txt,fs,left=true){const o=left?-fs*0.45:fs*1.1;const cy=(y1+y2)/2;return `<g class="s-dim"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x-fs*.35}" y1="${y1}" x2="${x+fs*.35}" y2="${y1}"/><line x1="${x-fs*.35}" y1="${y2}" x2="${x+fs*.35}" y2="${y2}"/><text x="${x+o}" y="${cy}" text-anchor="middle" font-size="${fs}" transform="rotate(-90 ${x+o} ${cy})">${txt}</text></g>`}
+const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" class="${c}"/>`;
+const svg=(minx,miny,w,h,inner,title)=>`<div><div class="text-xs font-semibold text-[var(--mut)] mb-1 uppercase tracking-wider">${title}</div><svg class="draw" viewBox="${minx} ${miny} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${inner}</svg></div>`;
+
+function frontView(R){
+  const {W,H,t,Hi,lay,P,spk,trio,trioW,Wb}=R; const fs=Math.max(W,H)/34; let s='';
+  s+=rect(0,0,W,H,'s-wood');
+  s+=rect(t,t,W-2*t,Hi,'s-baffle');
+  // aberturas régua
+  lay.slots.forEach(sl=>{ s+=rect(sl.xs,t,sl.w,Hi,'s-air'); s+=rect(sl.xs,t,sl.w,Hi,'s-duct');
+    const px=sl.side==='L'?[sl.xs+sl.w]:sl.side==='R'?[sl.xs-t]:[sl.xs-t,sl.xs+sl.w];
+    px.forEach(x=>s+=rect(x,t,t,Hi,'s-wood'));
+    s+=`<text x="${sl.xs+sl.w/2}" y="${t+Hi/2}" class="s-labA" font-size="${fs*.9}" text-anchor="middle" transform="rotate(-90 ${sl.xs+sl.w/2} ${t+Hi/2})">DUTO ${f1(sl.w)} cm</text>`; });
+  // divisórias ocultas
+  if(R.divided){const x=t+R.Wch; s+=`<line x1="${x+t/2}" y1="${t}" x2="${x+t/2}" y2="${t+Hi}" class="s-hid"/>`;}
+  if(trio){ const x0=t+Wb+t; s+=`<line x1="${x0-t/2}" y1="${t}" x2="${x0-t/2}" y2="${t+Hi}" class="s-hid"/>`; s+=rect(x0,t,trioW,Hi,'s-trio');
+    const hw=trioW*0.8,hh=Math.min(Hi*0.32,trioW*0.6); s+=rect(x0+(trioW-hw)/2,t+Hi*0.1,hw,hh,'s-trioH');
+    s+=`<text x="${x0+trioW/2}" y="${t+Hi*0.1+hh/2+fs*.35}" class="s-lab" font-size="${fs*.8}" text-anchor="middle">CORNETA</text>`;
+    const rr=Math.min(4.5,trioW*0.2); [0.62,0.84].forEach(k=>{ s+=`<circle cx="${x0+trioW/2}" cy="${t+Hi*k}" r="${rr}" class="s-trioH"/><text x="${x0+trioW/2}" y="${t+Hi*k+fs*.3}" class="s-lab" font-size="${fs*.6}" text-anchor="middle">ST</text>`; }); }
+  // tubos
+  lay.rounds.forEach(r=>{ s+=`<circle cx="${r.cx}" cy="${r.cy}" r="${(P.d+0.6)/2}" class="s-duct"/><circle cx="${r.cx}" cy="${r.cy}" r="${P.d/2}" class="s-air"/>`; });
+  // triangulares
+  lay.tris.forEach(tr=>{ const a=P.a, xl=tr.x0, xr=tr.x0+tr.w, yt=t, yb=t+Hi; let pts;
+    if(tr.c==='bl')pts=[[xl,yb],[xl+a,yb],[xl,yb-a]]; if(tr.c==='br')pts=[[xr,yb],[xr-a,yb],[xr,yb-a]];
+    if(tr.c==='tl')pts=[[xl,yt],[xl+a,yt],[xl,yt+a]]; if(tr.c==='tr')pts=[[xr,yt],[xr-a,yt],[xr,yt+a]];
+    s+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" class="s-duct"/>`; });
+  // falantes
+  lay.spk.forEach((p,i)=>{ s+=`<circle cx="${p.cx}" cy="${p.cy}" r="${R.flange/2}" class="s-flange"/><circle cx="${p.cx}" cy="${p.cy}" r="${spk.cut/2}" class="s-hole"/>`;
+    s+=`<circle cx="${p.cx}" cy="${p.cy}" r="${spk.cut*0.12}" fill="none" stroke="#3a4250"/>`;
+    s+=`<line x1="${p.cx-spk.cut/2}" y1="${p.cy}" x2="${p.cx+spk.cut/2}" y2="${p.cy}" class="s-hid"/>`;
+    s+=`<text x="${p.cx}" y="${p.cy-fs*.5}" class="s-lab" font-size="${fs}" text-anchor="middle">Ø ${f1(spk.cut)}</text>`;
+    s+=`<text x="${p.cx}" y="${p.cy+fs*1.4}" class="s-txt" font-size="${fs*.7}" text-anchor="middle">cx ${f1(p.cx)} · cy ${f1(p.cy)}</text>`; });
+  s+=dimH(0,W,H+fs*1.8,`${f1(W)} cm`,fs,false);
+  s+=dimV(0,H,W+fs*1.8,`${f1(H)} cm`,fs,false);
+  s+=dimH(t,W-t,-fs*1,`interno ${f1(R.Wi)}`,fs*.8);
+  const p=fs*4; return svg(-p*0.5,-p*0.7,W+p*1.4,H+p*1.5,s,'Vista frontal');
+}
+
+function topView(R){
+  const {W,t,Hi,lay,P,g,spk,trio,trioW,Wb,dAvg,dMin,Lact,useT}=R; const Dm=(R.Db+R.Dt)/2; const fs=Math.max(W,Dm)/34; let s='';
+  const yB=t+dAvg; // face interna do fundo (meia altura)
+  s+=rect(0,0,W,Dm,'s-wood'); s+=rect(t,t,R.Wi,dAvg,'s-air');
+  if(R.incl){ s+=`<line x1="0" y1="${R.Db}" x2="${W}" y2="${R.Db}" class="s-hid"/><line x1="0" y1="${R.Dt}" x2="${W}" y2="${R.Dt}" class="s-hid"/>`;
+    s+=`<text x="${W+fs*.3}" y="${R.Db+fs*.3}" class="s-txt" font-size="${fs*.7}">base ${f1(R.Db)}</text><text x="${W+fs*.3}" y="${R.Dt+fs*.3}" class="s-txt" font-size="${fs*.7}">topo ${f1(R.Dt)}</text>`; }
+  // abertura do duto na frente
+  lay.slots.forEach(sl=>{ s+=rect(sl.xs,0,sl.w,t,'s-air'); });
+  if(trio){ const x0=t+Wb+t; s+=rect(x0-t,t,t,dAvg,'s-wood'); s+=rect(x0,t,trioW,dAvg,'s-trio');
+    s+=`<text x="${x0+trioW/2}" y="${t+dAvg/2}" class="s-lab" font-size="${fs*.8}" text-anchor="middle" transform="rotate(-90 ${x0+trioW/2} ${t+dAvg/2})">CÂMARA TRIO SELADA ${f1(R.trioVol/1000)} L</text>`; }
+  if(R.divided){ s+=rect(t+R.Wch,t,t,dAvg,'s-wood'); }
+  // quebra-cantos
+  if(R.braceN){ lay.chambers.forEach((ch,i)=>{ const xl=ch.x0,xr=ch.x0+ch.w,yf=t,yb=yB,a=7; let cs=[];
+      if(P.type==='round') cs=['fl','fr','bl','br']; else if(P.type==='tri') cs=['bl','br']; else if(useT) cs=['fl','fr'];
+      else { const side=lay.slots.find(x=>x.ch===i).side; cs=side==='L'?['fr','br']:['fl','bl']; }
+      cs.forEach(c=>{ let p; if(c==='fl')p=[[xl,yf],[xl+a,yf],[xl,yf+a]]; if(c==='fr')p=[[xr,yf],[xr-a,yf],[xr,yf+a]]; if(c==='bl')p=[[xl,yb],[xl+a,yb],[xl,yb-a]]; if(c==='br')p=[[xr,yb],[xr-a,yb],[xr,yb-a]];
+        s+=`<polygon points="${p.map(q=>q.join(',')).join(' ')}" class="s-brace"/>`; }); }); }
+  // falantes (ilustrativo)
+  lay.spk.forEach(p=>{ const c=spk.cut, dep=Math.min(c*0.45,dAvg-3), mw=c*0.5, md=c*0.14;
+    s+=`<polygon points="${p.cx-c/2},${t} ${p.cx+c/2},${t} ${p.cx+mw/2},${t+dep-md} ${p.cx-mw/2},${t+dep-md}" class="s-spkHid"/>`;
+    s+=rect(p.cx-mw/2,t+dep-md,mw,md,'s-spkHid'); });
+  // dutos
+  if(R.slotType){ lay.slots.forEach(sl=>{ const w=sl.w;
+    if(sl.side==='T'){ const c=sl.xs+w/2;
+      if(!g.bent){ s+=rect(sl.xs-t,0,t,g.pA,'s-wood')+rect(sl.xs+w,0,t,g.pA,'s-wood'); s+=`<polyline points="${c},0 ${c},${g.pA}" class="s-path"/>`; }
+      else { const yP=dMin-w/2; s+=rect(sl.xs-t,0,t,yP,'s-wood')+rect(sl.xs+w,0,t,yP,'s-wood');
+        s+=rect(sl.xs+w,yP,g.pB,t,'s-wood')+rect(sl.xs-g.pB,yP,g.pB,t,'s-wood');
+        const yc=t+dMin-w/4; s+=`<polyline points="${c},0 ${c},${yc} ${sl.xs+w+g.pB},${yc}" class="s-path"/><polyline points="${c},${yc} ${sl.xs-g.pB},${yc}" class="s-path"/>`; }
+    } else if(sl.side==='L'){
+      if(!g.bent){ s+=rect(sl.xs+w,0,t,g.pA,'s-wood'); s+=`<polyline points="${sl.xs+w/2},0 ${sl.xs+w/2},${g.pA}" class="s-path"/>`; }
+      else { s+=rect(sl.xs+w,0,t,g.pA,'s-wood'); s+=rect(sl.xs+w,g.pA,g.pB,t,'s-wood'); const yc=t+dMin-w/2;
+        s+=`<polyline points="${sl.xs+w/2},0 ${sl.xs+w/2},${yc} ${sl.xs+w+g.pB},${yc}" class="s-path"/>`; }
+    } else {
+      if(!g.bent){ s+=rect(sl.xs-t,0,t,g.pA,'s-wood'); s+=`<polyline points="${sl.xs+w/2},0 ${sl.xs+w/2},${g.pA}" class="s-path"/>`; }
+      else { s+=rect(sl.xs-t,0,t,g.pA,'s-wood'); s+=rect(sl.xs-g.pB,g.pA,g.pB,t,'s-wood'); const yc=t+dMin-w/2;
+        s+=`<polyline points="${sl.xs+w/2},0 ${sl.xs+w/2},${yc} ${sl.xs-g.pB},${yc}" class="s-path"/>`; }
+    } }); }
+  if(P.type==='round') lay.rounds.forEach(r=>{ const D=P.d+0.6; s+=rect(r.cx-D/2,0,D,Lact,'s-ductHid'); });
+  if(P.type==='tri') lay.chambers.forEach(ch=>{ s+=rect(ch.x0,0,P.a,Lact,'s-ductHid')+rect(ch.x0+ch.w-P.a,0,P.a,Lact,'s-ductHid'); });
+  s+=`<text x="${W/2}" y="${-fs*0.6}" class="s-lab" font-size="${fs}" text-anchor="middle">▲ FRENTE</text>`;
+  s+=dimH(0,W,Dm+fs*1.8,`${f1(W)} cm`,fs,false);
+  s+=dimV(0,Dm,-fs*1.4,`${f1(Dm)} ${R.incl?'(meia altura)':'cm'}`,fs);
+  s+=dimV(t,t+dAvg,W+fs*(R.incl?5.2:1.6),`int. ${f1(dAvg)}`,fs*.8,false);
+  s+=`<text x="${W/2}" y="${Dm+fs*4.1}" class="s-labA" font-size="${fs*.85}" text-anchor="middle">Duto: ${f1(Lact)} cm de percurso${g.bent?' (com dobra 90°)':''}</text>`;
+  const p=fs*4; return svg(-p*0.75,-p*0.6,W+p*(R.incl?2.6:1.5),Dm+p*1.7,s,'Vista superior — corte a meia altura');
+}
+
+function sideView(R){
+  const {H,t,Db,Dt,dBot,dTop,lay,P,g,spk,Lact,th}=R; const D=Math.max(Db,Dt); const fs=Math.max(D,H)/30; let s='';
+  s+=`<polygon points="0,0 ${Dt},0 ${Db},${H} 0,${H}" class="s-wood"/>`;
+  s+=`<polygon points="${t},${t} ${t+dTop},${t} ${t+dBot},${H-t} ${t},${H-t}" class="s-air"/>`;
+  if(R.slotType){ s+=rect(0,t,g.pA,H-2*t,'s-ductHid'); if(g.bent){ const x=t+R.dMin-(R.useT?P.w/2:P.w); s+=`<line x1="${x}" y1="${t}" x2="${x+(dBot-dTop)}" y2="${H-t}" class="s-hid" style="stroke:var(--duct)"/>`; } }
+  if(P.type==='round'){ const ys=[...new Set(lay.rounds.map(r=>r.cy))]; ys.forEach(cy=>{ const Dd=P.d+0.6; s+=rect(0,cy-Dd/2,Lact,Dd,'s-ductHid'); }); }
+  if(P.type==='tri'){ s+=rect(0,H-t-P.a,Lact,P.a,'s-ductHid'); if(P.nP===4) s+=rect(0,t,Lact,P.a,'s-ductHid'); }
+  const cys=[...new Set(lay.spk.map(p=>Math.round(p.cy*10)/10))];
+  cys.forEach(cy=>{ const c=spk.cut, dep=Math.min(c*0.45,Math.min(dBot,dTop)-3), mw=c*0.5, md=c*0.14;
+    s+=`<polygon points="${t},${cy-c/2} ${t},${cy+c/2} ${t+dep-md},${cy+mw/2} ${t+dep-md},${cy-mw/2}" class="s-spkHid"/>`;
+    s+=rect(t+dep-md,cy-mw/2,md,mw,'s-spkHid'); s+=rect(0,cy-c/2,t,c,'s-air'); });
+  if(R.incl){ const deg=Math.abs(th*180/Math.PI); s+=`<text x="${(Db+Dt)/2+fs*0.6}" y="${H/2}" class="s-labA" font-size="${fs}">${f1(deg)}°</text>`; }
+  s+=`<text x="${-fs*0.4}" y="${-fs*0.9}" class="s-lab" font-size="${fs*.9}">◀ FRENTE</text>`;
+  s+=dimH(0,Dt,-fs*0.3,`${f1(Dt)}`,fs);
+  s+=dimH(0,Db,H+fs*1.8,`${f1(Db)} cm`,fs,false);
+  s+=dimV(0,H,-fs*1.4,`${f1(H)} cm`,fs);
+  const p=fs*4; return svg(-p*0.8,-p*0.6,D+p*1.5,H+p*1.4,s,'Vista lateral'+(R.incl?' — traseira inclinada':''));
+}
+
+/* ===================== UI ===================== */
+const STEP_T=[
+ ['Base no chão','Coloque a base sobre a bancada. Cotas de largura e profundidade.'],
+ ['Fundo + laterais','Cole o fundo sobre a base e encaixe as duas laterais. Cotada a altura interna.'],
+ ['Duto e divisórias','Monte as paredes internas do duto (régua, tubos ou triângulos) e as divisórias.'],
+ ['Quebra-cantos 45°','Cole os reforços triangulares 7×7 cm nas arestas internas.'],
+ ['Painel frontal','Painel dos falantes com os furos vazados e o recorte do duto.'],
+ ['Tampo — caixa fechada','Feche com o tampo. Medidas externas totais e cortes de DSP.'],
+];
+window.STEP_T=STEP_T;
+function renderStepBtns(){
+  const el=$('stepBtns'); el.innerHTML='';
+  [1,2,3,4,5,6,'all'].forEach(v=>{ const b=document.createElement('button'); b.className='stepb'+(String(S.step3d)===String(v)?' on':'');
+    b.textContent=v==='all'?'Ver Todos os Passos (Folha PDF)':'Passo '+v; b.dataset.v=v; el.appendChild(b); });
+}
+function save(){LS.set('tsp_state',S)}
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function spkMatch(s,q){ if(!q) return true; const t=norm(`${s.brand} ${s.model} ${s.inch}" ${s.inch}pol`); return norm(q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)); }
+function optLabel(s){ return `${esc(s.model)} ${s.inch}"`+(s.st==='pend'?' — sem dados T/S':s.st==='user'?' ⚠':''); }
+function renderSpk(){
+  const sel=$('spkSel'), q=($('spkSearch')||{}).value||''; let o='', n=0, nPend=0;
+  const cur=getSpk(S.spkId);
+  const curVisible=spkMatch(cur,q);
+  if(!curVisible) o+=`<optgroup label="Selecionado"><option value="${cur.id}">${esc(cur.brand)} ${optLabel(cur)}</option></optgroup>`;
+  BRANDS.forEach(b=>{ const ms=ALL_DEFAULT.filter(s=>s.brand===b&&spkMatch(s,q)); if(!ms.length) return;
+    o+=`<optgroup label="${esc(b)}">`+ms.map(s=>{ if(s.st==='pend'){ nPend++; return `<option value="${s.id}" disabled>${optLabel(s)}</option>`; } n++; return `<option value="${s.id}">${optLabel(s)}</option>`; }).join('')+'</optgroup>'; });
+  const cs=custom.filter(s=>spkMatch(s,q));
+  if(cs.length){ n+=cs.length; o+='<optgroup label="★ Meus falantes">'+cs.map(s=>`<option value="${s.id}">${esc(s.brand)} ${esc(s.model)} ${s.inch}"</option>`).join('')+'</optgroup>'; }
+  sel.innerHTML=o; sel.value=cur.id;
+  $('spkCount').textContent=q?`${n} modelo(s) encontrado(s)${nPend?` · ${nPend} sem dados T/S`:''}${!n&&!nPend?' — tente outra palavra':''}`:`${DEFAULT_SPK.length} modelos no catálogo · ${custom.length} teu(s)`;
+  const sp=cur, isC=custom.some(c=>c.id===sp.id), est=sp.est||[];
+  const e=k=>est.includes(k)?'≈ ':'';
+  const badge=isC?'<span class="text-[11px] text-[var(--acc2)]">★ cadastrado por ti</span>'
+    :sp.st==='ok'?`<span class="text-[11px] text-green-400">✓ Fonte: ${esc(sp.src)}</span>`
+    :'<span class="text-[11px] text-yellow-400">⚠ Valores não confirmados em fonte oficial — confere no manual</span>';
+  $('spkInfo').innerHTML=`<div class="spk on cursor-default"><div class="flex items-start justify-between gap-2"><div><div class="text-sm font-bold">${esc(sp.brand)} ${esc(sp.model)} ${sp.inch}"</div>
+    <div class="text-[11px] text-[var(--mut)]">furo ${e('cut')}${f1(sp.cut)} cm · volume deslocado ${e('mag')}${f1(sp.mag)} L</div></div>
+    ${isC?`<button data-del="${sp.id}" class="text-xs px-2 py-1 rounded-md bg-[#2a1515] text-red-300">Excluir</button>`:'<span class="text-[10px] text-[var(--mut)] mono">padrão</span>'}</div>
+    <div class="mono text-[12px] mt-1 text-[#c7ced8]">Fs ${fmtIn(sp.fs)} Hz · Vas ${fmtIn(sp.vas)} L · Qts ${fmtIn(sp.qts)} · Xmax ${e('xmax')}${fmtIn(sp.xmax)} mm</div>
+    <div class="mt-1">${badge}</div>${est.length?`<div class="text-[11px] text-[var(--mut)] mt-0.5">≈ ${est.map(k=>({cut:'furo',mag:'volume deslocado',xmax:'Xmax'}[k])).join(', ')} estimado(s) pelo tamanho — mede/confere antes de cortar.</div>`:''}</div>`;
+}
+$('spkSearch').addEventListener('input',()=>renderSpk());
+$('spkSel').addEventListener('change',e=>{ S.spkId=e.target.value; S.slotAuto=true; refreshFb(); renderAll(); });
+$('spkInfo').addEventListener('click',e=>{ const id=e.target.dataset&&e.target.dataset.del; if(!id) return;
+  custom=custom.filter(c=>c.id!==id); LS.set('tsp_custom',custom); if(S.spkId===id) S.spkId=DEFAULT_SPK[0].id; refreshFb(); renderAll(); toast('Falante excluído.'); });
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function refreshFb(){ if(!S.fbManual){ S.fb=suggestFb(getSpk(S.spkId).fs,STYLES[S.style]); } }
+function renderStyles(){
+  const sp=getSpk(S.spkId); const el=$('styleBtns'); el.innerHTML='';
+  Object.entries(STYLES).forEach(([k,st])=>{
+    const b=document.createElement('button'); b.className='stl'+(S.style===k?' on':'');
+    b.innerHTML=`<div class="flex items-center justify-between"><span class="font-disp font-bold text-[15px]">${st.icon} ${st.name}</span></div>
+      <div class="text-[11px] text-[var(--mut)]">${st.min}–${st.max} Hz</div>
+      <div class="mono text-sm mt-1 text-[var(--acc2)]">→ ${suggestFb(sp.fs,st)} Hz</div>`;
+    b.onclick=()=>{S.style=k;S.fbManual=false;refreshFb();renderAll();};
+    el.appendChild(b);
+  });
+  const w=$('styleWarn');
+  w.innerHTML=(S.style==='sub'&&sp.fs>50)?`<div class="warn red">⚠ Aviso de proteção: Fs de ${sp.fs} Hz é alta para subgrave profundo. Use subsônico (HPF) e cuidado com a potência.</div>`:'';
+}
+function renderDucts(){
+  const el=$('ductBtns'); el.innerHTML='';
+  Object.entries(DUCTS).forEach(([k,d])=>{ const b=document.createElement('button'); b.className='stl'+(S.duct===k?' on':'');
+    b.innerHTML=`<div class="font-disp font-bold">${d.name}</div><div class="text-[11px] text-[var(--mut)]">${d.sub}</div>`;
+    b.onclick=()=>{S.duct=k;renderAll();}; el.appendChild(b); });
+}
+function syncControls(){
+  document.querySelectorAll('.seg').forEach(sg=>{ const k=sg.dataset.key; sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[k])===b.dataset.v)); });
+  ['W','H','D','Db','Dt','trioW','slotW','triA'].forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=fmtIn(S[k]); });
+  if(document.activeElement!==$('fb')) $('fb').value=fmtIn(S.fb);
+  $('braces').checked=!!S.braces; $('slotAuto').checked=!!S.slotAuto; $('slotW').disabled=!!S.slotAuto; $('slotW').style.opacity=S.slotAuto?.5:1;
+  $('chamberBox').style.display=S.n===2?'':'none';
+  const incl=S.shape==='incl'; $('Dbox').style.display=incl?'none':''; $('DbBox').style.display=incl?'':'none'; $('DtBox').style.display=incl?'':'none';
+  $('trioBox').style.display=S.arch==='trio'?'':'none';
+  $('ductSlot').style.display=(S.duct==='L'||S.duct==='reto')?'':'none';
+  $('ductRound').style.display=S.duct==='round'?'':'none';
+  $('ductTri').style.display=S.duct==='tri'?'':'none';
+  { const sp=getSpk(S.spkId), per=SLOTW[sp.inch]||5.5, m=(S.n===2&&S.chamber==='shared')?2:1;
+    $('slotHint').textContent=`Recomendado p/ ${sp.inch}": ${String(per).replace('.',',')} cm por falante${m>1?` → ${String(per*m).replace('.',',')} cm (2 falantes na mesma câmara)`:''} — evita sopro/turbulência.`;
+    const vr=15*sp.vas*Math.pow(sp.qts,2.87), fr=0.42*sp.fs*Math.pow(sp.qts,-0.9);
+    $('tsTarget').textContent=`${Math.round(vr*S.n)} L líquidos${S.n>1?` (${Math.round(vr)} L × 2)`:''} · alinhamento QB3 (Fb ref. ${Math.round(fr)} Hz)`; }
+  $('tNote').textContent=(S.duct==='L'&&S.n===2&&S.chamber==='shared')?'2 falantes em câmara única → duto central dividido em "T".':'';
+  $('ductPerCh').textContent=(S.n===2&&S.chamber==='divided')?'Câmaras individuais: cada câmara recebe o seu próprio duto com estas configurações.':'';
+  document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
+  document.querySelectorAll('#dmodeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.dmode));
+  $('pane3d').classList.toggle('hidden',S.dmode!=='3d'); $('pane2d').classList.toggle('hidden',S.dmode!=='2d');
+  renderStepBtns();
+  const all=S.step3d==='all';
+  $('v3dWrap').classList.toggle('hidden',all); $('sheet').classList.toggle('hidden',!all);
+  $('stepCap').innerHTML=all?'<span class="text-[var(--mut)]">Folha com os 6 passos — pronta para imprimir / salvar PDF.</span>':`<b class="text-[var(--acc2)]">Passo ${S.step3d} — ${STEP_T[S.step3d-1][0]}.</b> <span class="text-[var(--mut)]">${STEP_T[S.step3d-1][1]}</span>`;
+}
+function kpi(label,v,u,sub){return `<div class="kpi"><div class="lbl">${label}</div><div class="mt-1"><span class="v">${v}</span><span class="u">${u}</span></div>${sub?`<div class="text-[11px] text-[var(--mut)] mt-1">${sub}</div>`:''}</div>`}
+let LAST=null;
+function renderResults(){
+  const R=calc(S); LAST=R;
+  $('err').innerHTML=R.err?`<div class="warn red mb-2">${R.err}</div>`:'';
+  if(R.err){ ['kpis','dsp','breakdown','warns','views','plan','planFoot','planNotes'].forEach(i=>$(i).innerHTML=''); return; }
+  const sp=R.spk; $('spkTag').textContent=`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}"`;
+  const netTot=R.Vnet*R.nCh/1000, per=R.Vnet/R.spkCh/1000;
+  const dev=R.fbReal-R.fb;
+  $('kpis').innerHTML=
+    kpi('Volume líquido',f1(netTot),'L',`${f1(per)} L por falante`)+
+    kpi('Sintonia real',f1(R.fbReal),'Hz',Math.abs(dev)<0.6?'✓ igual à desejada':`desejada ${f1(R.fb)} Hz (${dev>0?'+':''}${f1(dev)})`)+
+    kpi('Comprimento duto',f1(R.Lact),'cm',`${R.g.bent?'com dobra 90° · ':''}área ${f0(R.P.A)} cm²${R.nCh>1?' /câmara':''}`)+
+    kpi('Área duto / cone',f0(R.pct),'%',`Sd ≈ ${R.sd} cm²/falante`);
+  const trioDsp=R.trio?`<div class="sub p-2"><div class="lbl">Corneta (driver)</div><div class="mono text-sm">HPF 1.000 Hz</div></div><div class="sub p-2"><div class="lbl">Super tweeter</div><div class="mono text-sm">HPF 5.000 Hz</div></div>`:'';
+  $('dsp').innerHTML=`<div class="lbl mb-1">Cortes DSP sugeridos · Butterworth 24 dB/8ª (ponto de partida)</div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="sub p-2"><div class="lbl">HPF (subsônico)</div><div class="mono text-lg text-[var(--acc2)]">${R.hpf} Hz</div></div>
+    <div class="sub p-2"><div class="lbl">LPF ${R.st.name.split(' ')[0]}</div><div class="mono text-lg text-[var(--acc2)]">${f0(R.lpf)} Hz</div></div>${trioDsp}</div>`;
+  const row=(a,b,c='')=>`<div class="flex justify-between text-sm py-0.5 ${c}"><span>${a}</span><span class="mono">${b}</span></div>`;
+  $('breakdown').innerHTML=
+    row('Volume interno bruto (caixa toda)',f1(R.grossAll/1000)+' L')+
+    (R.trio?row('− Câmara trio selada',f1(R.trioVol/1000)+' L','text-[var(--mut)]'):'')+
+    (R.divVol?row('− Divisórias (madeira)',f1(R.divVol/1000)+' L','text-[var(--mut)]'):'')+
+    row(`− Ímã/motor (${S.n}× ${f1(sp.mag)} L)`,f1(R.magCh*R.nCh/1000)+' L','text-[var(--mut)]')+
+    (R.braceN?row(`− Quebra-cantos (${R.braceN*R.nCh}×)`,f1(R.braceCh*R.nCh/1000)+' L','text-[var(--mut)]'):'')+
+    row('− Duto (ar interno + madeira/tubo)',f1(R.g.disp*R.nCh/1000)+' L','text-[var(--mut)]')+
+    `<div class="border-t border-[var(--line)] mt-1 pt-1">${row('<b>Volume líquido livre</b>',`<b>${f1(netTot)} L</b>`)}</div>`+
+    `<div class="text-[11px] text-[var(--mut)] mt-2">Interno: ${f1(R.Wi)} × ${f1(R.Hi)} × ${R.incl?`${f1(R.dBot)}→${f1(R.dTop)}`:f1(R.dAvg)} cm · Referência T/S (alinhamento QB3) para este falante: ≈ ${f0(R.Vref)} L e ${f0(R.Fref)} Hz por falante — guia, não regra.</div>`;
+  $('warns').innerHTML=R.warns.length?R.warns.map(w=>`<div class="warn ${w[0]}">${w[1]}</div>`).join(''):'<div class="warn ok">✓ Sem conflitos geométricos detetados.</div>';
+  // views
+  const V={front:frontView(R),top:topView(R),side:sideView(R)};
+  $('views').innerHTML=S.view==='all'?V.front+V.top+V.side:V[S.view];
+  window.__R=R; window.__S=S; if(window.TS3D) window.TS3D.update(R,S);
+  // plan
+  let h=`<thead><tr><th>Peça</th><th>Qtd</th><th>A (cm)</th><th>B (cm)</th><th class="hidden sm:table-cell">Obs.</th></tr></thead><tbody>`;
+  R.parts.forEach(p=>{ h+=`<tr><td class="font-semibold">${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)] font-normal">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${f1(p.a)}</td><td class="n">${p.bTxt||f1(p.b)}</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
+  R.extras.forEach(p=>{ h+=`<tr class="opacity-80"><td>${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)]">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${f1(p.a)}</td><td class="n">—</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
+  $('plan').innerHTML=h+'</tbody>';
+  const m2p=R.m2*1.15, sheet=2.75*1.85;
+  $('planFoot').innerHTML=kpi('Área MDF líquida',R.m2.toFixed(2).replace('.',','),'m²')+kpi('Com +15% perda',m2p.toFixed(2).replace('.',','),'m²',`MDF ${S.t} mm`)+kpi('Chapas 2,75×1,85',(m2p/sheet).toFixed(2).replace('.',','),'',`≈ ${Math.ceil(m2p/sheet*2)/2} chapa(s) (sem otimizar encaixe)`);
+  $('planNotes').innerHTML=`<div>• Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Medidas já descontam a espessura de ${S.t} mm.</div>
+    <div>• Todas as juntas com cola + parafuso e vedação (cola PU/silicone). Câmara trio e divisórias têm de ficar herméticas.</div>
+    ${R.incl?'<div>• Chanfros: base, tampo e fundo levam bordas a '+f1(Math.abs(R.th*180/Math.PI))+'° para acompanhar a inclinação. A cota B indica a face maior.</div>':''}
+    <div>• Sintonia real é teórica — confirme com gerador de tom/medição de impedância antes de fechar a caixa.</div>`;
+  $('printHead').textContent=`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}" · ${R.st.name} · ${f1(R.W)}×${f1(R.H)}×${R.incl?f1(R.Db)+'/'+f1(R.Dt):f1(R.Db)} cm · MDF ${S.t} mm · Duto ${DUCTS[S.duct].name} · Vol. líquido ${f1(netTot)} L · Fb ${f1(R.fbReal)} Hz`;
+}
+function renderAll(){ save(); renderSpk(); renderStyles(); renderDucts(); syncControls(); renderResults(); }
+
+/* eventos */
+document.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S[sg.dataset.key]=sg.dataset.num?+b.dataset.v:b.dataset.v; renderAll(); }));
+['W','H','D','Db','Dt','trioW','slotW','triA'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=num(e.target.value); save(); renderResults(); }));
+$('fb').addEventListener('input',e=>{ S.fb=num(e.target.value); S.fbManual=true; save(); renderResults(); });
+$('fbReset').onclick=()=>{ S.fbManual=false; refreshFb(); renderAll(); };
+function fitBoxToTS(){
+  const sp=getSpk(S.spkId); const target=15*sp.vas*Math.pow(sp.qts,2.87)*S.n;
+  const incl=S.shape==='incl', diff=incl?num(S.Db)-num(S.Dt):0, orig=incl?S.Db:S.D, origT=S.Dt;
+  const setD=d=>{ if(incl){ S.Db=d; S.Dt=d-diff; } else S.D=d; };
+  const vol=d=>{ setD(d); const R=calc(S); return R.err?null:R.Vnet*R.nCh/1000; };
+  let lo=10+Math.max(0,diff), hi=250;
+  const vhi=vol(hi), vlo=vol(lo);
+  const restore=()=>{ if(incl){ S.Db=orig; S.Dt=origT; } else S.D=orig; };
+  if(vhi==null||vhi<target){ restore(); toast(`Não dá para chegar a ${Math.round(target)} L só pela profundidade — aumente largura/altura.`); renderAll(); return; }
+  if(vlo!=null&&vlo>target){ restore(); toast(`Mesmo com a profundidade mínima passa de ${Math.round(target)} L — reduza largura/altura.`); renderAll(); return; }
+  for(let i=0;i<40;i++){ const m=(lo+hi)/2, v=vol(m); if(v==null||v<target) lo=m; else hi=m; }
+  setD(Math.round(hi*2)/2); renderAll();
+  const R=LAST; if(R&&!R.err) toast(`Profundidade ${incl?'inferior ':''}ajustada para ${f1(incl?S.Db:S.D)} cm → ${f1(R.Vnet*R.nCh/1000)} L líquidos (alvo ${f1(target)} L).`);
+}
+$('btnFitTS').onclick=fitBoxToTS;
+$('braces').onchange=e=>{S.braces=e.target.checked;renderAll();};
+$('slotAuto').onchange=e=>{S.slotAuto=e.target.checked; if(!S.slotAuto&&LAST&&LAST.P&&LAST.P.w) S.slotW=LAST.P.w; renderAll();};
+$('viewTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.view=b.dataset.v; renderAll();});
+$('dmodeTabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.dmode=b.dataset.v; save(); syncControls(); if(window.TS3D) window.TS3D.setStep(S.step3d);});
+$('stepBtns').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; S.step3d=b.dataset.v==='all'?'all':+b.dataset.v; save(); syncControls(); if(window.TS3D) window.TS3D.setStep(S.step3d);});
+$('v3dReset').onclick=()=>{ if(window.TS3D) window.TS3D.reset(); };
+// modal
+const modal=$('modal');
+$('btnNew').onclick=()=>{ modal.classList.add('show'); $('fErr').textContent=''; };
+$('mClose').onclick=$('mCancel').onclick=()=>modal.classList.remove('show');
+$('fNew').addEventListener('submit',e=>{ e.preventDefault(); const fd=new FormData(e.target); const o={};
+  ['brand','model'].forEach(k=>o[k]=String(fd.get(k)||'').trim());
+  ['inch','cut','mag','fs','vas','qts','xmax'].forEach(k=>o[k]=num(fd.get(k)));
+  if(!o.brand||!o.model){ $('fErr').textContent='Preencha marca e modelo.'; return; }
+  if(['cut','mag','fs','vas','qts','xmax'].some(k=>!(o[k]>0))){ $('fErr').textContent='Todos os parâmetros devem ser maiores que zero.'; return; }
+  if(o.qts>2||o.fs>300||o.cut>60){ $('fErr').textContent='Valores fora do esperado — confira Qts, Fs e furo.'; return; }
+  o.id='c'+Date.now(); custom.push(o); LS.set('tsp_custom',custom); S.spkId=o.id; S.fbManual=false; refreshFb();
+  modal.classList.remove('show'); e.target.reset(); renderAll(); toast('Falante salvo neste navegador.'); });
+// print / copy
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',4500); }
+function prepPrint(){
+  const pc=$('planCard'), dc=$('drawCard'); if(pc&&dc&&pc.nextElementSibling!==dc) dc.parentNode.insertBefore(pc,dc);
+  const ok3d=window.TS3D&&!window.TS3D.failed; document.body.classList.toggle('no3d',!ok3d);
+  if(ok3d) window.TS3D.sheet(); else { S.view='all'; renderResults(); }
+}
+function unprepPrint(){ const pc=$('planCard'), dc=$('drawCard'); if(pc&&dc&&dc.nextElementSibling!==pc) pc.parentNode.insertBefore(dc,pc); }
+window.addEventListener('beforeprint',prepPrint);
+window.addEventListener('afterprint',unprepPrint);
+/* ===================== PDF (jsPDF) ===================== */
+const PDF_MAP={'→':'->','≈':'~','⚠':'!','✓':'','✹':'','◉':'','◎':'','♪':'','≥':'>=','≤':'<=','−':'-','↺':'','—':'-','–':'-','“':'"','”':'"','‘':"'",'’':"'",'•':'·','…':'...'};
+function pdfTxt(s){ return String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/[→≈⚠✓✹◉◎♪≥≤−↺—–“”‘’•…]/g,c=>PDF_MAP[c]).replace(/[^\x00-\xFF]/g,'').replace(/\s+/g,' ').trim(); }
+async function buildPDF(){
+  const R=LAST; if(!R||R.err){ toast('Corrija os erros do projeto antes de exportar.'); return; }
+  const J=window.jspdf&&window.jspdf.jsPDF; if(!J){ toast('A biblioteca jsPDF não carregou — verifique a ligação e recarregue.'); return; }
+  if(!window.TS3D||window.TS3D.failed){ toast('Motor 3D indisponível — não dá para gerar as imagens dos passos.'); return; }
+  const btn=$('btnPrint'), old=btn.textContent; btn.disabled=true; btn.textContent='A gerar PDF…';
+  try{
+    await new Promise(r=>setTimeout(r,40));
+    const imgs=window.TS3D.stepImages(1500,1700);
+    if(!imgs||imgs.length!==6) throw new Error('não foi possível renderizar os passos 3D');
+    const doc=new J({orientation:'portrait',unit:'mm',format:'a4'});
+    const M=12, PW=210, CW=186, sp=R.spk;
+    const net=R.Vnet*R.nCh/1000, per=R.Vnet/R.spkCh/1000;
+    const dimsTxt=`${f1(R.W)} × ${f1(R.H)} × ${R.incl?f1(R.Db)+' (base) / '+f1(R.Dt)+' (topo)':f1(R.Db)} cm`;
+    const T=(x,y,s,o)=>doc.text(pdfTxt(s),x,y,o);
+    const font=(sz,b,c)=>{ doc.setFontSize(sz); doc.setFont('helvetica',b?'bold':'normal'); doc.setTextColor(...(c||[20,20,20])); };
+    const header=(title,sub)=>{ doc.setFillColor(17,21,27); doc.rect(0,0,PW,22,'F');
+      font(19,true,[255,106,26]); T(M,11.5,'TORRES SOUND PRO');
+      font(9,false,[210,214,220]); T(M,17.5,sub); T(PW-M,17.5,new Date().toLocaleDateString('pt-PT'),{align:'right'});
+      if(title){ font(9,true,[255,176,32]); T(PW-M,11.5,title,{align:'right'}); } };
+    // ---------- PÁGINA 1
+    header('RESUMO & PLANO DE CORTE','Projeto de caixa automotiva');
+    let y=31;
+    font(11,true); T(M,y,`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}"  ·  ${R.st.name}`); y+=5.5;
+    font(9,false,[60,60,60]);
+    const l2=doc.splitTextToSize(pdfTxt(`Caixa ${dimsTxt} (externo) · MDF ${S.t} mm · ${R.incl?'traseira inclinada':'retangular'} · ${R.trio?'Caixa Trio':'só graves/médios'} · ${R.divided?'2 câmaras individuais':S.n===2?'câmara única':'1 câmara'} · Duto ${DUCTS[S.duct].name}`),CW);
+    doc.text(l2,M,y); y+=l2.length*4.2+3;
+    const kp=[['VOLUME LÍQUIDO',`${f1(net)} L`,`${f1(per)} L por falante`],['SINTONIA REAL',`${f1(R.fbReal)} Hz`,`desejada ${f1(R.fb)} Hz`],['COMPRIMENTO DO DUTO',`${f1(R.Lact)} cm`,`área ${f0(R.P.A)} cm²${R.g.bent?' · dobra 90°':''}`],['DSP (24 dB/8ª)',`HPF ${R.hpf} Hz`,`LPF ${f0(R.lpf)} Hz · Butterworth`]];
+    const bw=(CW-3*4)/4;
+    kp.forEach((k,i)=>{ const x=M+i*(bw+4); doc.setDrawColor(200); doc.setFillColor(246,247,249); doc.roundedRect(x,y,bw,22,2,2,'FD');
+      doc.setFillColor(255,106,26); doc.rect(x,y,1.2,22,'F');
+      font(6.8,true,[110,110,110]); T(x+3.5,y+5,k[0]); font(14.5,true,[17,17,17]); T(x+3.5,y+13,k[1]); font(7,false,[90,90,90]); T(x+3.5,y+18.5,k[2]); });
+    y+=27;
+    if(R.trio){ font(8.5,false,[60,60,60]); T(M,y,'Trio: Corneta HPF 1000 Hz · Super tweeter HPF 5000 Hz (pontos de partida)'); y+=5; }
+    // balanço (esq) e avisos (dir)
+    const yb=y; font(10,true); T(M,y,'Balanço de volume'); y+=5;
+    const bl=[['Interno bruto (caixa toda)',R.grossAll]];
+    if(R.trio) bl.push(['- Câmara trio selada',R.trioVol]);
+    if(R.divVol) bl.push(['- Divisórias',R.divVol]);
+    bl.push([`- Ímã/motor (${S.n}×)`,R.magCh*R.nCh]);
+    if(R.braceN) bl.push(['- Quebra-cantos',R.braceCh*R.nCh]);
+    bl.push(['- Duto (ar + madeira/tubo)',R.g.disp*R.nCh]);
+    font(8.5,false,[40,40,40]);
+    bl.forEach(b=>{ T(M,y,b[0]); T(M+86,y,f1(b[1]/1000)+' L',{align:'right'}); y+=4.3; });
+    doc.setDrawColor(150); doc.line(M,y-2.6,M+86,y-2.6); font(9,true); T(M,y+1,'Volume líquido livre'); T(M+86,y+1,f1(net)+' L',{align:'right'}); y+=6;
+    font(7.5,false,[90,90,90]); T(M,y,`Interno ${f1(R.Wi)} × ${f1(R.Hi)} × ${R.incl?f1(R.dBot)+'->'+f1(R.dTop):f1(R.dAvg)} cm · Ref. T/S (QB3): ~${f0(R.Vref)} L/falante`); y+=4;
+    let ya=yb; const ax=M+96, aw=CW-96;
+    font(10,true); T(ax,ya,'Avisos'); ya+=5;
+    const ws=R.warns.length?R.warns:[['ok','Sem conflitos geométricos detetados.']];
+    ws.slice(0,6).forEach(w=>{ const ls=doc.splitTextToSize(pdfTxt(w[1]),aw-4); font(7.6,false,[40,40,40]);
+      doc.setFillColor(...(w[0]==='red'?[239,68,68]:w[0]==='ok'?[34,197,94]:[245,176,32])); doc.rect(ax,ya-2.6,1,ls.length*3.4,'F');
+      doc.text(ls,ax+2.5,ya); ya+=ls.length*3.4+1.8; });
+    y=Math.max(y,ya)+4;
+    // tabela do plano de corte
+    font(12,true); T(M,y,'Plano de corte'); font(8,false,[90,90,90]); T(PW-M,y,`medidas em cm · já descontada a espessura do MDF ${S.t} mm`,{align:'right'}); y+=3;
+    const cols=[{k:'Peça',x:M,w:58},{k:'Qtd',x:M+58,w:10},{k:'A',x:M+68,w:16},{k:'B',x:M+84,w:30},{k:'Observações',x:M+114,w:72}];
+    const thead=()=>{ doc.setFillColor(31,38,48); doc.rect(M,y,CW,6.5,'F'); font(7.5,true,[255,255,255]); cols.forEach(c=>T(c.x+1.5,y+4.4,c.k)); y+=6.5; };
+    thead();
+    const rows=R.parts.map(p=>[p.name,String(p.q),f1(p.a),p.bTxt||f1(p.b),p.obs]).concat(R.extras.map(p=>[p.name,String(p.q),f1(p.a),'—',p.obs]));
+    rows.forEach((r,i)=>{
+      font(7.6,false,[25,25,25]);
+      const cells=r.map((v,j)=>doc.splitTextToSize(pdfTxt(v),cols[j].w-3));
+      const hh=Math.max(...cells.map(c=>c.length))*3.3+2.6;
+      if(y+hh>284){ doc.addPage(); y=14; thead(); font(7.6,false,[25,25,25]); }
+      if(i%2===0){ doc.setFillColor(245,246,248); doc.rect(M,y,CW,hh,'F'); }
+      cells.forEach((c,j)=>{ font(7.6,j===0,[25,25,25]); doc.text(c,cols[j].x+1.5,y+3.6); });
+      doc.setDrawColor(225); doc.line(M,y+hh,M+CW,y+hh); y+=hh;
+    });
+    const m2p=R.m2*1.15, sheet=2.75*1.85;
+    if(y+12>286){ doc.addPage(); y=16; }
+    y+=6; font(9,true);
+    T(M,y,`Área MDF: ${R.m2.toFixed(2).replace('.',',')} m²   ·   com +15% de perda: ${m2p.toFixed(2).replace('.',',')} m²   ·   chapas 2,75×1,85: ~${(Math.ceil(m2p/sheet*2)/2).toString().replace('.',',')}`);
+    y+=5; font(7.5,false,[90,90,90]);
+    doc.text(doc.splitTextToSize('Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Juntas coladas, parafusadas e vedadas. Sintonia teórica — confirme com gerador de tom antes de fechar a caixa.',CW),M,y);
+    // ---------- PÁGINAS DOS PASSOS
+    const IW=180, IH=IW*1700/1500;
+    imgs.forEach((u,i)=>{
+      doc.addPage();
+      doc.setFillColor(17,21,27); doc.rect(0,0,PW,22,'F');
+      font(18,true,[255,106,26]); const pt=`PASSO ${i+1}`; T(M,14,pt); const tw=doc.getTextWidth(pt);
+      font(18,true,[255,255,255]); T(M+tw,14,` — ${STEP_T[i][0].toUpperCase()}`);
+      font(9,false,[210,214,220]); T(PW-M,14,`${i+1}/6`,{align:'right'});
+      let yy=29; font(10,false,[30,30,30]); T(M,yy,STEP_T[i][1]); yy+=5.5;
+      font(8.5,false,[90,90,90]);
+      const info=doc.splitTextToSize(pdfTxt(`Caixa ${dimsTxt} · interno ${f1(R.Wi)} × ${f1(R.Hi)} × ${f1(R.dAvg)} cm · MDF ${S.t} mm · ${f1(net)} L · Fb ${f1(R.fbReal)} Hz · duto ${f1(R.Lact)} cm`),CW);
+      doc.text(info,M,yy); yy+=info.length*3.8+2;
+      const top=yy, avail=287-top, h=Math.min(IH,avail), w=h*1500/1700, x=(PW-w)/2, y0=top+(avail-h)/2;
+      doc.addImage(u,'PNG',x,y0,w,h,undefined,'FAST');
+      doc.setDrawColor(210); doc.rect(x,y0,w,h);
+    });
+    const n=doc.getNumberOfPages();
+    for(let i=1;i<=n;i++){ doc.setPage(i); font(7,false,[140,140,140]); T(M,292,`Torres Sound PRO · by Vanthrabit  —  ${sp.brand} ${sp.model} · ${dimsTxt}`); T(PW-M,292,`página ${i}/${n}`,{align:'right'}); }
+    const blob=doc.output('blob');
+    let dl=null;
+    try{ dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null; }catch(e){ dl=null; }
+    if(!dl){ // fora do claude.ai (ex.: Netlify): download direto do navegador
+      try{ doc.save('TorresSound-Projeto.pdf'); toast(`PDF pronto ✓ (${n} páginas)`); }
+      catch(e){ toast('Este navegador bloqueou o download do PDF.'); }
+      return; }
+    try{ await dl.save({filename:'TorresSound-Projeto.pdf',data:blob}); toast(`PDF pronto ✓ (${n} páginas)`); }
+    catch(e){ const c=e&&e.code; toast(c==='declined'?'Download cancelado.':c==='rate_limited'?'Já existe um pedido de download aberto — tente de novo.':'Não foi possível salvar o PDF ('+(c||'erro')+').'); }
+  }catch(e){ console.error(e); toast('Erro ao gerar o PDF: '+(e&&e.message||e)); }
+  finally{ btn.disabled=false; btn.textContent=old; }
+}
+$('btnPrint').onclick=buildPDF;
+$('btnCopy').onclick=async()=>{ if(!LAST||LAST.err) return; const R=LAST;
+  let txt=`TORRES SOUND PRO — Plano de corte\n${$('printHead').textContent}\n\n`;
+  R.parts.forEach(p=>txt+=`${p.q}× ${p.name}: ${f1(p.a)} × ${p.bTxt||f1(p.b)} cm — ${p.obs}\n`);
+  R.extras.forEach(p=>txt+=`${p.q}× ${p.name}: ${f1(p.a)} cm — ${p.obs}\n`);
+  txt+=`\nÁrea MDF: ${R.m2.toFixed(2)} m² (+15%: ${(R.m2*1.15).toFixed(2)} m²)\nDSP: HPF ${R.hpf} Hz / LPF ${R.lpf} Hz (Butterworth 24 dB/8ª)\n`;
+  try{ await navigator.clipboard.writeText(txt); toast('Plano copiado ✓'); }catch(e){ toast('Não foi possível copiar neste visualizador.'); } };
+
+refreshFb(); renderAll();
+</script>
+<script type="module">
+/* ============ TORRES SOUND PRO — renderizador 3D estilo manual de marcenaria ============ */
+const msgEl=document.getElementById('v3dMsg');
+const msg=t=>{ msgEl.textContent=t||''; msgEl.style.display=t?'flex':'none'; };
+let THREE=null, OrbitControls=null;
+try{
+  THREE=await import('three');
+  ({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
+}catch(e){
+  THREE=null;
+  msg('Não foi possível carregar o motor 3D (Three.js). Use a aba "Vistas 2D".');
+  window.TS3D={failed:true,update(){},setStep(){},reset(){}};
+}
+
+if(THREE){
+  const host=document.getElementById('v3d');
+  const sheetEl=document.getElementById('sheet');
+  let renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  }catch(e){
+    msg('Este dispositivo não suporta WebGL. Use a aba "Vistas 2D".');
+    window.TS3D={failed:true,update(){},setStep(){},reset(){}};
+  }
+  if(renderer){
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+  const camera=new THREE.PerspectiveCamera(30,1,1,10000);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=false; controls.rotateSpeed=0.8;
+  controls.addEventListener('change',()=>render());
+
+  // Iluminação suave tipo SketchUp: topo claro, frente média, lateral mais escura
+  scene.add(new THREE.AmbientLight(0xffffff,1.45));
+  const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(0.55,1.25,0.85); scene.add(key);
+  const fill=new THREE.DirectionalLight(0xffffff,0.45); fill.position.set(-1,0.35,0.4); scene.add(fill);
+
+  const MAT2=new THREE.MeshLambertMaterial({color:0xCBD5E1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const MAT=new THREE.MeshLambertMaterial({color:0xE5E7EB,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const EDGE=new THREE.LineBasicMaterial({color:0x111111});
+  const DIMM=new THREE.LineBasicMaterial({color:0x4B5563,depthTest:false,transparent:true});
+  const ARM=new THREE.MeshBasicMaterial({color:0x374151,depthTest:false,transparent:true});
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const fmt=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' cm';
+  const fmt1=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+  let sheetDirty=true, SS={}, model=null, R=null, step=6, U=1, fitted=false, timer=null, built=false;
+
+  function render(){ renderer.render(scene,camera); }
+  function size(){
+    const w=host.clientWidth, h=host.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false); renderer.domElement.style.width='100%'; renderer.domElement.style.height='100%';
+    camera.aspect=w/h; camera.updateProjectionMatrix(); if(built&&R&&!R.err) fit(fitted); render();
+  }
+  new ResizeObserver(size).observe(host);
+
+  /* ---------- primitivas ---------- */
+  function addSolid(geom,stp,mat){
+    const g=new THREE.Group();
+    g.add(new THREE.Mesh(geom,mat||MAT));
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom,20),EDGE));
+    g.userData.step=stp; model.add(g); return g;
+  }
+  function box(x0,x1,y0,y1,z0,z1,stp,mat){
+    const gx=Math.abs(x1-x0), gy=Math.abs(y1-y0), gz=Math.abs(z1-z0);
+    if(gx<0.01||gy<0.01||gz<0.01) return null;
+    const g=new THREE.BoxGeometry(gx,gy,gz); g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); return addSolid(g,stp,mat);
+  }
+  // Perfil lateral (a = profundidade a partir da face frontal, b = altura) extrudido na largura (x)
+  const M_SIDE=new THREE.Matrix4().set(0,0,1,0, 0,1,0,0, -1,0,0,0, 0,0,0,1);
+  function prof(pts,x0,w,stp){
+    if(w<0.01) return null;
+    const sh=new THREE.Shape(); pts.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
+    const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false}); g.applyMatrix4(M_SIDE); g.translate(x0,0,0);
+    return addSolid(g,stp);
+  }
+  function seg(a,b){ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),DIMM); l.renderOrder=14; return l; }
+  function arrow(tip,dir){
+    const h=U*1.9, r=U*0.6; const g=new THREE.ConeGeometry(r,h,16); g.translate(0,-h/2,0);
+    const m=new THREE.Mesh(g,ARM); m.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize()); m.position.copy(tip); m.renderOrder=15; return m;
+  }
+  function label(text,pos,opt={}){
+    const lines=String(text).split('\n'); const fs=46, pad=16, lh=fs*1.25;
+    const c=document.createElement('canvas'); const x=c.getContext('2d');
+    const font=(b)=>`${b?700:600} ${fs}px Inter, Arial, sans-serif`;
+    x.font=font(true);
+    const w=Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width))+pad*2), h=Math.ceil(lh*lines.length+pad*1.2);
+    c.width=w; c.height=h;
+    x.fillStyle='#ffffff'; x.fillRect(0,0,w,h);
+    x.strokeStyle=opt.border||'#9CA3AF'; x.lineWidth=3; x.strokeRect(1.5,1.5,w-3,h-3);
+    x.textBaseline='middle';
+    lines.forEach((l,i)=>{ x.font=font(i===0||!opt.firstBold); x.fillStyle=(opt.firstBold&&i===0)?'#c2410c':'#111111'; x.fillText(l,pad,pad*0.6+lh*(i+0.5)); });
+    const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+    const k=U*2*(opt.h||1.55)/lh; sp.scale.set(w*k,h*k,1); sp.position.copy(pos); sp.renderOrder=20;
+    if(opt.cx!=null) sp.center.set(opt.cx,opt.cy??0.5);
+    return sp;
+  }
+  // Cota linear com linhas de extensão e setas
+  function dim(p1,p2,off,text,stp){
+    const G=new THREE.Group(); G.userData.dim=stp;
+    const n=off.clone().normalize(); const gap=n.clone().multiplyScalar(U*0.4), over=n.clone().multiplyScalar(U*1.6);
+    const a=p1.clone().add(off), b=p2.clone().add(off);
+    G.add(seg(p1.clone().add(gap),a.clone().add(over)), seg(p2.clone().add(gap),b.clone().add(over)), seg(a,b));
+    const d=b.clone().sub(a); G.add(arrow(a,d.clone().negate()), arrow(b,d));
+    G.add(label(text,a.clone().add(b).multiplyScalar(0.5).add(n.clone().multiplyScalar(U*2.6))));
+    model.add(G); return G;
+  }
+  // Linha de chamada com seta a apontar para a peça
+  function leader(target,at,text,stp,opt){
+    const G=new THREE.Group(); G.userData.dim=stp;
+    G.add(seg(at,target)); G.add(arrow(target,target.clone().sub(at)));
+    G.add(label(text,at,opt)); model.add(G); return G;
+  }
+  function dispose(o){ o.traverse(c=>{ if(c.geometry) c.geometry.dispose(); if(c.material&&c.material.map){ c.material.map.dispose(); c.material.dispose(); } }); }
+
+  /* ---------- painel frontal com furos reais ---------- */
+  function frontPiece(xa,xb,holes,tris,a){
+    const t=R.t, H=R.H, near=(p,q)=>Math.abs(p-q)<0.02;
+    const has=(c,x)=>tris.some(q=>q.c===c&&near(q.cx,x));
+    const P=[];
+    // borda inferior (esq → dir)
+    if(!has('bl',xa)) P.push([xa,t]);
+    tris.filter(q=>q.c[0]==='b'&&q.cx>=xa-0.02&&q.cx<=xb+0.02).sort((p,q)=>(p.c==='bl'?p.cx:p.cx-a)-(q.c==='bl'?q.cx:q.cx-a)).forEach(q=>{
+      if(q.c==='bl'){ if(!near(q.cx,xa)) P.push([q.cx,t]); P.push([q.cx,t+a],[q.cx+a,t]); }
+      else { P.push([q.cx-a,t],[q.cx,t+a]); if(!near(q.cx,xb)) P.push([q.cx,t]); }
+    });
+    if(!has('br',xb)) P.push([xb,t]);
+    // borda superior (dir → esq)
+    if(!has('tr',xb)) P.push([xb,H-t]);
+    tris.filter(q=>q.c[0]==='t'&&q.cx>=xa-0.02&&q.cx<=xb+0.02).sort((p,q)=>(q.c==='tr'?q.cx:q.cx+a)-(p.c==='tr'?p.cx:p.cx+a)).forEach(q=>{
+      if(q.c==='tr'){ if(!near(q.cx,xb)) P.push([q.cx,H-t]); P.push([q.cx,H-t-a],[q.cx-a,H-t]); }
+      else { P.push([q.cx+a,H-t],[q.cx,H-t-a]); if(!near(q.cx,xa)) P.push([q.cx,H-t]); }
+    });
+    if(!has('tl',xa)) P.push([xa,H-t]);
+    const Q=P.filter((p,i)=>{ const n=P[(i+1)%P.length]; return !(near(p[0],n[0])&&near(p[1],n[1])); });
+    const sh=new THREE.Shape(); Q.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));
+    const m=0.25, inside=(x0,x1,y0,y1)=>x0>xa+m&&x1<xb-m&&y0>t+m&&y1<H-t-m;
+    const used=[];
+    const overlaps=bb=>used.some(u=>bb[0]<u[1]&&bb[1]>u[0]&&bb[2]<u[3]&&bb[3]>u[2]);
+    holes.forEach(hl=>{
+      let bb;
+      if(hl.type==='c') bb=[hl.x-hl.r,hl.x+hl.r,hl.y-hl.r,hl.y+hl.r]; else bb=[hl.x,hl.x+hl.w,hl.y,hl.y+hl.h];
+      if(!inside(...bb)||overlaps(bb)) return;
+      used.push(bb);
+      const p=new THREE.Path();
+      if(hl.type==='c') p.absarc(hl.x,hl.y,hl.r,0,Math.PI*2,true);
+      else { p.moveTo(hl.x,hl.y); p.lineTo(hl.x,hl.y+hl.h); p.lineTo(hl.x+hl.w,hl.y+hl.h); p.lineTo(hl.x+hl.w,hl.y); p.closePath(); }
+      sh.holes.push(p);
+    });
+    const g=new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false,curveSegments:56}); g.translate(0,0,-t);
+    return addSolid(g,5);
+  }
+
+  /* ---------- construção do modelo ---------- */
+  function build(){
+    if(model){ scene.remove(model); dispose(model); }
+    model=new THREE.Group(); scene.add(model);
+    const {W,H,t,Hi,Db,Dt,dBot,dTop,dMin,tn,cs,lay,P,g,Lact,trio,trioW,Wb,spk,Wch}=R;
+    const D=Math.max(Db,Dt); U=Math.max(W,H,D)/42;
+
+    // PASSO 1 — base
+    prof([[0,0],[Db,0],[Db-t*tn,t],[0,t]],t,W-2*t,1);
+    // PASSO 2 — fundo + laterais
+    prof([[t+dBot,t],[t+dBot+t/cs,t],[t+dTop+t/cs,H-t],[t+dTop,H-t]],t,W-2*t,2);
+    const sideP=[[0,0],[Db,0],[Dt,H],[0,H]];
+    prof(sideP,0,t,2); prof(sideP,W-t,t,2);
+    // PASSO 3 — divisórias e duto
+    const inner=[[t,t],[t+dBot,t],[t+dTop,H-t],[t,H-t]];
+    if(trio) prof(inner,t+Wb,t,3);
+    if(R.divided) prof(inner,t+Wch,t,3);
+    let ductRef=null;
+    if(R.slotType){
+      lay.slots.forEach((sl,i)=>{
+        const w=sl.w, zA=-g.pA, zB=-(g.pA+t);
+        if(sl.side==='L'){ box(sl.xs+w,sl.xs+w+t,t,H-t,0,zA,3,MAT2); if(g.bent) box(sl.xs+w,sl.xs+w+g.pB,t,H-t,zA,zB,3,MAT2); if(i===0) ductRef={x:sl.xs+w+t/2}; }
+        else if(sl.side==='R'){ box(sl.xs-t,sl.xs,t,H-t,0,zA,3,MAT2); if(g.bent) box(sl.xs-g.pB,sl.xs,t,H-t,zA,zB,3,MAT2); if(i===0) ductRef={x:sl.xs-t/2}; }
+        else { box(sl.xs-t,sl.xs,t,H-t,0,zA,3,MAT2); box(sl.xs+w,sl.xs+w+t,t,H-t,0,zA,3,MAT2);
+          if(g.bent){ box(sl.xs+w,sl.xs+w+g.pB,t,H-t,zA,zB,3,MAT2); box(sl.xs-g.pB,sl.xs,t,H-t,zA,zB,3,MAT2); } ductRef={x:sl.xs+w+t/2}; }
+      });
+    }
+    if(P.type==='round'){
+      lay.rounds.forEach(r=>{
+        const ro=(P.d+0.6)/2, ri=P.d/2, y=H-r.cy;
+        const sh=new THREE.Shape(); sh.absarc(r.cx,y,ro,0,Math.PI*2,false);
+        const hp=new THREE.Path(); hp.absarc(r.cx,y,ri,0,Math.PI*2,true); sh.holes.push(hp);
+        const gg=new THREE.ExtrudeGeometry(sh,{depth:Lact,bevelEnabled:false,curveSegments:40}); gg.translate(0,0,-Lact);
+        addSolid(gg,3,MAT2);
+      });
+    }
+    const triList=[];
+    if(P.type==='tri'){
+      const a=P.a;
+      lay.tris.forEach(q=>{
+        const xl=q.x0, xr=q.x0+q.w;
+        const C={bl:[xl,t,1,1],br:[xr,t,-1,1],tl:[xl,H-t,1,-1],tr:[xr,H-t,-1,-1]}[q.c];
+        triList.push({c:q.c,cx:C[0]});
+        const u=V(C[2],0,0), v=V(0,C[3],0), cp=V(C[0],C[1],0);
+        const mid=cp.clone().add(u.clone().add(v).multiplyScalar(a/2));
+        const n=u.clone().add(v).normalize(); const ctr=mid.clone().add(n.multiplyScalar(t/2));
+        const dir=v.clone().sub(u); const ang=Math.atan2(dir.y,dir.x);
+        const len=Math.max(0.5,Lact-t);
+        const gg=new THREE.BoxGeometry(a*Math.SQRT2+t*0.6,t,len); gg.rotateZ(ang); gg.translate(ctr.x,ctr.y,-(t+len/2));
+        addSolid(gg,3,MAT2);
+      });
+    }
+    // PASSO 4 — quebra-cantos 7×7 verticais
+    let braceRef=null;
+    if(R.braceN){
+      lay.chambers.forEach((ch,i)=>{
+        const xl=ch.x0, xr=ch.x0+ch.w, df=t, db=t+dMin; let cs2=[];
+        if(P.type==='round') cs2=['fl','fr','bl','br']; else if(P.type==='tri') cs2=['bl','br']; else if(R.useT) cs2=['fl','fr'];
+        else { const sd=lay.slots.find(x=>x.ch===i).side; cs2=sd==='L'?['fr','br']:['fl','bl']; }
+        cs2.forEach(c=>{
+          const C={fl:[xl,df,1,1],fr:[xr,df,-1,1],bl:[xl,db,1,-1],br:[xr,db,-1,-1]}[c];
+          const sh=new THREE.Shape(); sh.moveTo(C[0],C[1]); sh.lineTo(C[0]+7*C[2],C[1]); sh.lineTo(C[0],C[1]+7*C[3]); sh.closePath();
+          const gg=new THREE.ExtrudeGeometry(sh,{depth:Hi,bevelEnabled:false}); gg.rotateX(-Math.PI/2); gg.translate(0,t,0);
+          addSolid(gg,4,MAT2);
+          if(!braceRef) braceRef=V(C[0]+2.3*C[2],H-t,-(C[1]+2.3*C[3]));
+        });
+      });
+    }
+    // PASSO 5 — painel frontal com furos vazados
+    const holes=[];
+    lay.spk.forEach(p=>holes.push({type:'c',x:p.cx,y:H-p.cy,r:spk.cut/2,tag:'spk'}));
+    if(P.type==='round') lay.rounds.forEach(r=>holes.push({type:'c',x:r.cx,y:H-r.cy,r:(P.d+0.6)/2,tag:'tube'}));
+    let horn=null, sts=[];
+    if(trio){
+      const x0=t+Wb+t, hw=trioW*0.8, hh=Math.min(Hi*0.32,trioW*0.6), rr=Math.min(4.5,trioW*0.2);
+      horn={type:'r',x:x0+(trioW-hw)/2,y:H-(t+Hi*0.1+hh),w:hw,h:hh}; holes.push(horn);
+      [0.62,0.84].forEach(k=>{ const s={type:'c',x:x0+trioW/2,y:H-(t+Hi*k),r:rr}; sts.push(s); holes.push(s); });
+    }
+    (R.baffles||[[t,W-t]]).forEach(bf=>frontPiece(bf[0],bf[1],holes,triList,P.a||0));
+    // PASSO 6 — tampo
+    prof([[0,H-t],[Dt+t*tn,H-t],[Dt,H],[0,H]],t,W-2*t,6);
+
+    /* ----- cotas por passo ----- */
+    const baseD=Math.max(Db,Db-t*tn);
+    dim(V(t,0,0),V(W-t,0,0),V(0,0,U*4),fmt(W-2*t),1);
+    dim(V(W-t,0,0),V(W-t,0,-baseD),V(U*4,0,0),fmt(baseD),1);
+    leader(V(W/2,t,-baseD*0.55),V(W/2,t+U*6,-baseD*0.55),'BASE  MDF '+Math.round(t*10)+' mm',1);
+
+    dim(V(0,t,0),V(0,H-t,0),V(-U*4,0,0),'alt. interna '+fmt(Hi),2);
+    dim(V(W,H,0),V(W,H,-Dt),V(U*4,0,0),fmt(Dt),2);
+    if(R.incl) dim(V(W,0,0),V(W,0,-Db),V(U*4,0,0),fmt(Db),2);
+    leader(V(W/2,H*0.55,-(t+(dBot+dTop)/2+t/cs*0.5)),V(W/2,H+U*3,-(t+(dBot+dTop)/2)),'FUNDO  '+fmt(W-2*t)+' × '+fmt(Hi/cs),2);
+
+    if(R.slotType&&ductRef){
+      dim(V(ductRef.x,H-t,0),V(ductRef.x,H-t,-g.pA),V(0,U*4,0),(g.bent?'perna 1: ':'parede: ')+fmt(g.pA),3);
+      if(g.bent){ const sl=lay.slots[0], w=sl.w, zB=-(g.pA+t), off=V(0,U*4,-U*3);
+        if(sl.side==='L') dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,'perna 2: '+fmt(g.pB),3);
+        else if(sl.side==='R') dim(V(sl.xs-g.pB,H-t,zB),V(sl.xs,H-t,zB),off,'perna 2: '+fmt(g.pB),3);
+        else dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,'ramo "T": '+fmt(g.pB)+' (×2)',3); }
+      leader(V(ductRef.x,H*0.5,-g.pA*0.5),V(ductRef.x+U*9,H+U*6,U*4),`DUTO ${R.useT?'"T"':SS.duct==='L'?'"L"':'RETO'}\npercurso ${fmt(Lact)}\nabertura ${fmt(P.w)}`,3,{firstBold:true});
+    } else if(P.type==='round'&&lay.rounds.length){
+      const r=lay.rounds[0], ro=(P.d+0.6)/2;
+      leader(V(r.cx,H-r.cy+ro,-Lact*0.5),V(r.cx-U*6,H+U*4,U*3),`${lay.rounds.length}× TUBO Ø${SS.roundD}"\ncomprimento ${fmt(Lact)}`,3,{firstBold:true});
+    } else if(P.type==='tri'&&lay.tris.length){
+      leader(V(lay.tris[0].x0+P.a*0.6,t+P.a*0.6,-Lact*0.5),V(-U*8,H*0.35,U*5),`DUTO TRIANGULAR\ncateto ${fmt(P.a)}\ncomprimento ${fmt(Lact)}`,3,{firstBold:true});
+    }
+    if(trio) leader(V(t+Wb+t/2,H*0.7,-(t+dMin*0.5)),V(W+U*7,H*0.85,U*2),'DIVISÓRIA TRIO\ncâmara selada '+fmt1(R.trioVol/1000)+' L',3,{firstBold:true});
+    if(R.divided) leader(V(t+Wch+t/2,H*0.75,-(t+dMin*0.6)),V(t+Wch,H+U*4,-(dMin*0.9)),'DIVISÓRIA CENTRAL',3);
+
+    if(braceRef) leader(braceRef,braceRef.clone().add(V(U*5,U*5,U*3)),'QUEBRA-CANTO 7×7 cm · 45°',4);
+
+    lay.spk.forEach((p,i)=>{ const r=spk.cut/2, k=Math.SQRT1_2, y=H-p.cy;
+      leader(V(p.cx+r*k,y+r*k,0),V(p.cx+r+U*3,y+r+U*3.5,U*4),'DIÂ '+fmt(spk.cut),5); });
+    if(horn) leader(V(horn.x+horn.w,horn.y+horn.h,0),V(horn.x+horn.w+U*4,horn.y+horn.h+U*3,U*4),'CORNETA\n(medir pelo driver)',5,{firstBold:true});
+    if(sts.length) leader(V(sts[1].x+sts[1].r,sts[1].y,0),V(sts[1].x+sts[1].r+U*5,sts[1].y-U*2,U*4),'SUPER TWEETER\nDIÂ '+fmt(sts[1].r*2),5,{firstBold:true});
+    if(R.slotType) lay.slots.forEach((sl,i)=>{ if(i>0&&!R.divided) return; dim(V(sl.xs,0,0),V(sl.xs+sl.w,0,0),V(0,-U*3.5,U*1),fmt(sl.w),5); });
+    if(P.type==='round'&&lay.rounds.length){ const r=lay.rounds[lay.rounds.length-1], ro=(P.d+0.6)/2;
+      leader(V(r.cx+ro*0.7,H-r.cy-ro*0.7,0),V(r.cx+ro+U*3,-U*3,U*4),'furo tubo DIÂ '+fmt(ro*2),5); }
+
+    dim(V(0,0,0),V(W,0,0),V(0,-U*4.5,0),fmt(W),6);
+    dim(V(W,0,0),V(W,H,0),V(U*4.5,0,0),fmt(H),6);
+    dim(V(0,H,0),V(0,H,-Dt),V(-U*4.5,0,0),fmt(Dt),6);
+    if(R.incl){ dim(V(W,0,0),V(W,0,-Db),V(0,-U*4.5,0),fmt(Db),6);
+      leader(V(W,H*0.5,-(Db+Dt)/2),V(W+U*8,H*0.25,-(Db+Dt)/2),'traseira '+fmt1(Math.abs(R.th*180/Math.PI))+'°',6); }
+    let dsp=`DSP · Butterworth 24 dB/8ª\nHPF  ${R.hpf} Hz\nLPF  ${Math.round(R.lpf)} Hz`;
+    if(trio) dsp+=`\nCorneta  HPF 1000 Hz\nST  HPF 5000 Hz`;
+    dsp+=`\nFb ${fmt1(R.fbReal)} Hz · ${fmt1(R.Vnet*R.nCh/1000)} L`;
+    const G=new THREE.Group(); G.userData.dim=6; G.add(label(dsp,V(W+U*9,H*0.9,-D*0.25),{firstBold:true,border:'#ff6a1a',h:1.45,cx:0,cy:1})); model.add(G);
+
+    model.position.set(-W/2,-H/2,D/2);
+    sheetDirty=true; built=true; msg('');
+  }
+
+  function vis(s){
+    model.children.forEach(o=>{
+      if(o.userData.step!=null) o.visible=o.userData.step<=s;
+      if(o.userData.dim!=null) o.visible=o.userData.dim===s;
+    });
+  }
+  const DEF_DIR=V(1,0.82,1.35).normalize();
+  function fit(keepDir,aspect,zoomOut){
+    const D=Math.max(R.Db,R.Dt); const r=0.5*Math.hypot(R.W,R.H,D)+15*U;
+    const asp=aspect||camera.aspect||1.3;
+    const vf=THREE.MathUtils.degToRad(camera.fov); const hf=2*Math.atan(Math.tan(vf/2)*asp);
+    const dist=r/Math.sin(Math.min(vf,hf)/2)*0.92*(zoomOut||1);
+    const dir=(keepDir&&fitted)?camera.position.clone().sub(controls.target).normalize():DEF_DIR.clone();
+    controls.target.set(0,-U*0.5,0);
+    camera.position.copy(dir.multiplyScalar(dist)).add(controls.target);
+    camera.near=dist/60; camera.far=dist*20; camera.updateProjectionMatrix(); controls.update();
+    fitted=true;
+  }
+
+  // Renderiza os 6 passos num tamanho fixo e devolve PNGs (preserveDrawingBuffer:true + toDataURL logo após o render)
+  function renderSteps(W2,H2,pr2){
+    const w0=renderer.domElement.width/renderer.getPixelRatio(), h0=renderer.domElement.height/renderer.getPixelRatio();
+    const pos=camera.position.clone(), tgt=controls.target.clone(), asp=camera.aspect, pr=renderer.getPixelRatio();
+    renderer.setPixelRatio(pr2); renderer.setSize(W2,H2,false); camera.aspect=W2/H2; camera.updateProjectionMatrix();
+    const wasFitted=fitted; fitted=false;
+    const imgs=[];
+    try{ for(let s=1;s<=6;s++){ vis(s); fit(false,camera.aspect,s===6?1.12:1); render(); imgs.push(renderer.domElement.toDataURL('image/png')); } }
+    finally{
+      fitted=wasFitted; renderer.setPixelRatio(pr); if(w0&&h0) renderer.setSize(w0,h0,false);
+      camera.aspect=asp; camera.position.copy(pos); controls.target.copy(tgt); camera.updateProjectionMatrix(); controls.update();
+      vis(typeof step==='number'?step:6); render();
+    }
+    return imgs;
+  }
+  function makeSheet(){
+    const imgs=renderSteps(1000,760,2);
+    sheetDirty=false;
+    const T=window.STEP_T||[];
+    const head=(document.getElementById('printHead')||{}).textContent||'';
+    sheetEl.innerHTML=`<div class="sheet-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+      <div><div style="font:700 18px Rajdhani,Arial;letter-spacing:.05em">TORRES SOUND PRO — SEQUÊNCIA DE MONTAGEM</div>
+      <div style="font-size:11px;color:#4b5563">${head}</div></div></div>
+      <div class="sheet-grid">${imgs.map((u,i)=>`<div class="sheet-cell"><div class="sheet-cap"><span>PASSO ${i+1}</span> — ${(T[i]||[''])[0].toUpperCase()}</div><div class="sheet-desc">${(T[i]||['',''])[1]}</div><div class="sheet-img"><img src="${u}" alt="Passo ${i+1}"></div><div class="sheet-foot" style="display:none">TORRES SOUND PRO · ${head} · Passo ${i+1}/6</div></div>`).join('')}</div>`;
+  }
+
+  function apply(){
+    if(!R) return;
+    build();
+    if(!fitted) fit(false); else fit(true);
+    if(step==='all'){ makeSheet(); } else { vis(step); render(); }
+  }
+
+  window.TS3D={
+    failed:false,
+    update(r,s){
+      R=r; if(s){ SS=s; step=s.step3d; }
+      if(!R||R.err){ if(model){ scene.remove(model); dispose(model); model=null; } render(); msg(R&&R.err?R.err:''); return; }
+      clearTimeout(timer);
+      if(!built){ apply(); } else timer=setTimeout(apply,140);
+    },
+    setStep(s,sync){
+      step=s; if(!R||!model) return;
+      if(s==='all'){ makeSheet(); } else { size(); vis(s); render(); }
+    },
+    reset(){ if(!R) return; fitted=false; fit(false); render(); },
+    sheet(){ if(R&&model&&!R.err&&(sheetDirty||!sheetEl.querySelector('img'))) makeSheet(); },
+    stepImages(w,h){ if(!R||!model||R.err) return null; return renderSteps(w,h,1); }
+  };
+  if(window.__R) window.TS3D.update(window.__R,window.__S);
+  else msg('');
+  }
+}
+</script>
+
+</body>
+</html>
