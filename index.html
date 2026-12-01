@@ -139,14 +139,18 @@
 <header class="border-b border-[var(--line)] bg-[#0c0f13] no-print">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
     <img src="icon.png" alt="Torres Sound PRO" class="w-11 h-11 rounded-xl object-cover shadow-md border border-white/10">
-    <div class="leading-tight">
+    <div class="leading-tight min-w-0">
       <div class="font-disp text-xl font-bold tracking-wider">TORRES SOUND <span class="text-[var(--acc)]">PRO</span></div>
-      <div class="text-[11px] text-[var(--mut)]">Projeto de caixas automotivas · Helmholtz · plano de corte</div>
+      <div class="text-[11px] text-[var(--mut)]"><span data-i="s1">Projeto de caixas automotivas · Helmholtz · plano de corte</span></div>
+    </div>
+    <div class="ml-auto flex items-center gap-1.5 shrink-0">
+      <select id="langSel" aria-label="Idioma / Language" class="text-xs font-bold rounded-lg bg-[#1f2630] text-white border border-[var(--line)] px-2 py-1.5"><option value="pt">🇧🇷 PT</option><option value="en">🇺🇸 EN</option><option value="es">🇪🇸 ES</option></select>
+      <button id="unitBtn" class="text-[11px] font-semibold rounded-lg bg-[#1f2630] text-[var(--acc2)] border border-[var(--line)] px-2 py-1.5 leading-tight whitespace-nowrap">Métrico (cm / L)</button>
     </div>
   </div>
 </header>
 <div class="print-only px-2 pt-2">
-  <div style="font-family:Rajdhani;font-size:22px;font-weight:700">TORRES SOUND PRO — Projeto de caixa</div>
+  <div style="font-family:Rajdhani;font-size:22px;font-weight:700"><span data-i="s2">TORRES SOUND PRO — Projeto de caixa</span></div>
   <div id="printHead" style="font-size:12px;color:#444"></div>
 </div>
 
@@ -157,11 +161,11 @@
     <!-- 1 falantes -->
     <div class="card p-4">
       <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2"><span class="stepn">1</span><h2 class="font-disp text-lg font-bold">Alto-falante</h2></div>
-        <button id="btnNew" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140] text-[var(--acc2)]">+ Cadastrar Novo Falante</button>
+        <div class="flex items-center gap-2"><span class="stepn">1</span><h2 class="font-disp text-lg font-bold"><span data-i="s3">Alto-falante</span></h2></div>
+        <button id="btnNew" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140] text-[var(--acc2)]"><span data-i="s4">+ Cadastrar Novo Falante</span></button>
       </div>
       <div class="relative mb-2">
-        <input id="spkSearch" type="search" class="inp" style="font-family:Inter,sans-serif;padding-left:30px" placeholder="Pesquisar marca ou modelo (ex: tornado, 15, bicho)" autocomplete="off">
+        <input id="spkSearch" type="search" class="inp" style="font-family:Inter,sans-serif;padding-left:30px" placeholder="Pesquisar marca ou modelo (ex: tornado, 15, bicho)" data-ip="s5" autocomplete="off">
         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--mut)] text-sm">⌕</span>
       </div>
       <select id="spkSel" class="inp" style="font-family:Inter,sans-serif"></select>
@@ -171,89 +175,89 @@
 
     <!-- 2 quantidade e estilo -->
     <div class="card p-4 space-y-3">
-      <div class="flex items-center gap-2"><span class="stepn">2</span><h2 class="font-disp text-lg font-bold">Quantidade &amp; estilo de som</h2></div>
+      <div class="flex items-center gap-2"><span class="stepn">2</span><h2 class="font-disp text-lg font-bold"><span data-i="s6">Quantidade &amp; estilo de som</span></h2></div>
       <div>
-        <div class="lbl mb-1">Quantidade</div>
-        <div class="seg" data-key="n" data-num="1"><button data-v="1">1 Falante</button><button data-v="2">2 Falantes</button></div>
+        <div class="lbl mb-1"><span data-i="s7">Quantidade</span></div>
+        <div class="seg" data-key="n" data-num="1"><button data-v="1"><span data-i="s8">1 Falante</span></button><button data-v="2"><span data-i="s9">2 Falantes</span></button></div>
       </div>
       <div id="chamberBox">
-        <div class="lbl mb-1">Câmara (2 falantes)</div>
-        <div class="seg" data-key="chamber"><button data-v="shared">Câmara única compartilhada</button><button data-v="divided">Individuais (divididas ao meio)</button></div>
+        <div class="lbl mb-1"><span data-i="s10">Câmara (2 falantes)</span></div>
+        <div class="seg" data-key="chamber"><button data-v="shared"><span data-i="s11">Câmara única compartilhada</span></button><button data-v="divided"><span data-i="s12">Individuais (divididas ao meio)</span></button></div>
       </div>
       <div>
-        <div class="lbl mb-1">Objetivo acústico</div>
+        <div class="lbl mb-1"><span data-i="s13">Objetivo acústico</span></div>
         <div id="styleBtns" class="grid grid-cols-2 gap-2"></div>
       </div>
       <div id="styleWarn"></div>
       <div class="flex items-end gap-2">
         <div class="flex-1">
-          <div class="lbl mb-1">Sintonia desejada (Hz) — ajuste fino</div>
+          <div class="lbl mb-1"><span data-i="s14">Sintonia desejada (Hz) — ajuste fino</span></div>
           <input id="fb" type="text" inputmode="decimal" step="any" autocomplete="off" min="20" max="140" class="inp">
         </div>
-        <button id="fbReset" class="text-xs px-3 py-2 rounded-lg bg-[#1f2630] text-[var(--mut)] hover:text-white">↺ Sugerida</button>
+        <button id="fbReset" class="text-xs px-3 py-2 rounded-lg bg-[#1f2630] text-[var(--mut)] hover:text-white"><span data-i="s15">↺ Sugerida</span></button>
       </div>
     </div>
 
     <!-- 3 geometria -->
     <div class="card p-4 space-y-3">
-      <div class="flex items-center gap-2"><span class="stepn">3</span><h2 class="font-disp text-lg font-bold">Geometria da caixa &amp; madeira</h2></div>
+      <div class="flex items-center gap-2"><span class="stepn">3</span><h2 class="font-disp text-lg font-bold"><span data-i="s16">Geometria da caixa &amp; madeira</span></h2></div>
       <div>
-        <div class="lbl mb-1">Modo de dimensionamento</div>
-        <div class="seg" data-key="sizeMode"><button data-v="auto">Modo Automático (Recomendado)</button><button data-v="manual">Modo Manual (Avançado)</button></div>
+        <div class="lbl mb-1"><span data-i="s17">Modo de dimensionamento</span></div>
+        <div class="seg" data-key="sizeMode"><button data-v="auto"><span data-i="s18">Modo Automático (Recomendado)</span></button><button data-v="manual"><span data-i="s19">Modo Manual (Avançado)</span></button></div>
       </div>
       <div>
-        <div class="lbl mb-1">Formato</div>
-        <div class="seg" data-key="shape"><button data-v="rect">Retangular padrão</button><button data-v="incl">Traseira inclinada</button></div>
+        <div class="lbl mb-1"><span data-i="s20">Formato</span></div>
+        <div class="seg" data-key="shape"><button data-v="rect"><span data-i="s21">Retangular padrão</span></button><button data-v="incl"><span data-i="s22">Traseira inclinada</span></button></div>
       </div>
       <div id="maxBox" class="space-y-1.5">
-        <div class="lbl">Espaço Máximo Disponível na Mala (Opcional — Largura/Altura/Profundidade máx.)</div>
+        <div class="lbl"><span data-i="s23">Espaço Máximo Disponível na Mala (Opcional — Largura/Altura/Profundidade máx.)</span></div>
         <div class="grid grid-cols-3 gap-2">
-          <label><div class="text-[11px] text-[var(--mut)] mb-1">Largura máx. (cm)</div><input id="maxW" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
-          <label><div class="text-[11px] text-[var(--mut)] mb-1">Altura máx. (cm)</div><input id="maxH" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
-          <label><div class="text-[11px] text-[var(--mut)] mb-1">Profund. máx. (cm)</div><input id="maxD" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
+          <label><div class="text-[11px] text-[var(--mut)] mb-1"><span data-i="s24">Largura máx.</span> <span data-unit="len">(cm)</span></div><input id="maxW" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite" data-ip="s27" data-ip="s27" data-ip="s27"></label>
+          <label><div class="text-[11px] text-[var(--mut)] mb-1"><span data-i="s25">Altura máx.</span> <span data-unit="len">(cm)</span></div><input id="maxH" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
+          <label><div class="text-[11px] text-[var(--mut)] mb-1"><span data-i="s26">Profund. máx.</span> <span data-unit="len">(cm)</span></div><input id="maxD" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" placeholder="sem limite"></label>
         </div>
         <div id="autoMsg"></div>
       </div>
       <div id="manualBox" class="grid grid-cols-3 gap-2">
-        <label><div class="lbl mb-1">Largura (cm)</div><input id="W" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
-        <label><div class="lbl mb-1">Altura (cm)</div><input id="H" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
-        <label id="Dbox"><div class="lbl mb-1">Profund. (cm)</div><input id="D" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
-        <label id="DbBox"><div class="lbl mb-1">Prof. inferior</div><input id="Db" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
-        <label id="DtBox"><div class="lbl mb-1">Prof. superior</div><input id="Dt" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label><div class="lbl mb-1"><span data-i="s28">Largura</span> <span data-unit="len">(cm)</span></div><input id="W" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label><div class="lbl mb-1"><span data-i="s29">Altura</span> <span data-unit="len">(cm)</span></div><input id="H" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="Dbox"><div class="lbl mb-1"><span data-i="s30">Profund.</span> <span data-unit="len">(cm)</span></div><input id="D" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="DbBox"><div class="lbl mb-1"><span data-i="s31">Prof. inferior</span></div><input id="Db" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
+        <label id="DtBox"><div class="lbl mb-1"><span data-i="s32">Prof. superior</span></div><input id="Dt" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp"></label>
       </div>
       <div>
-        <div class="lbl mb-1">Espessura do MDF</div>
+        <div class="lbl mb-1"><span data-i="s33">Espessura do MDF</span></div>
         <div class="seg" data-key="t" data-num="1"><button data-v="15">15 mm</button><button data-v="16">16 mm</button><button data-v="18">18 mm</button><button data-v="20">20 mm</button></div>
       </div>
       <label class="flex items-center gap-2 text-sm cursor-pointer select-none">
-        <input id="braces" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> Quebra-cantos internos a 45° (7×7 cm, verticais)
+        <input id="braces" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> <span id="braceTxt">Quebra-cantos internos a 45° (7×7 cm, verticais)</span>
       </label>
       <div class="sub p-3 flex items-center justify-between gap-3 flex-wrap">
-        <div class="text-xs"><div class="lbl">Volume ideal do falante (T/S)</div><div id="tsTarget" class="mono text-[var(--acc2)] mt-0.5"></div></div>
-        <button id="btnFitTS" class="text-xs font-bold px-3 py-2 rounded-lg bg-[var(--acc)] text-[#140800]">Ajustar Caixa ao Volume Ideal (T/S)</button>
+        <div class="text-xs"><div class="lbl"><span data-i="s34">Volume ideal do falante (T/S)</span></div><div id="tsTarget" class="mono text-[var(--acc2)] mt-0.5"></div></div>
+        <button id="btnFitTS" class="text-xs font-bold px-3 py-2 rounded-lg bg-[var(--acc)] text-[#140800]"><span data-i="s35">Ajustar Caixa ao Volume Ideal (T/S)</span></button>
       </div>
     </div>
 
     <!-- 4 duto -->
     <div class="card p-4 space-y-3">
-      <div class="flex items-center gap-2"><span class="stepn">4</span><h2 class="font-disp text-lg font-bold">Tipo de duto</h2></div>
+      <div class="flex items-center gap-2"><span class="stepn">4</span><h2 class="font-disp text-lg font-bold"><span data-i="s36">Tipo de duto</span></h2></div>
       <div class="grid grid-cols-2 gap-2" id="ductBtns"></div>
       <div id="ductSlot" class="space-y-2">
         <div class="flex items-center gap-3">
-          <label class="flex items-center gap-2 text-sm cursor-pointer"><input id="slotAuto" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> Largura automática</label>
-          <input id="slotW" type="text" inputmode="decimal" step="any" autocomplete="off" min="1" class="inp !w-28" title="Largura da abertura do duto (cm)">
-          <span class="text-xs text-[var(--mut)]">cm de abertura</span>
+          <label class="flex items-center gap-2 text-sm cursor-pointer"><input id="slotAuto" type="checkbox" class="w-4 h-4 accent-[#ff6a1a]"> <span data-i="s37">Largura automática</span></label>
+          <input id="slotW" type="text" inputmode="decimal" step="any" autocomplete="off" min="1" class="inp !w-28" title="Largura da abertura do duto (cm)" data-it="s38">
+          <span class="text-xs text-[var(--mut)]"><span data-unit="lenRaw">cm</span> <span data-i="s39">de abertura</span></span>
         </div>
         <div id="slotHint" class="text-xs text-[var(--mut)]"></div>
         <div id="tNote" class="text-xs text-[var(--acc2)]"></div>
       </div>
       <div id="ductRound" class="grid grid-cols-2 gap-2">
-        <div><div class="lbl mb-1">Quantidade de tubos</div><div class="seg" data-key="roundN" data-num="1"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
-        <div><div class="lbl mb-1">Diâmetro</div><div class="seg" data-key="roundD" data-num="1"><button data-v="3">3"</button><button data-v="4">4"</button><button data-v="6">6"</button></div></div>
+        <div><div class="lbl mb-1"><span data-i="s40">Quantidade de tubos</span></div><div class="seg" data-key="roundN" data-num="1"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+        <div><div class="lbl mb-1"><span data-i="s41">Diâmetro</span></div><div class="seg" data-key="roundD" data-num="1"><button data-v="3">3"</button><button data-v="4">4"</button><button data-v="6">6"</button></div></div>
       </div>
       <div id="ductTri" class="grid grid-cols-2 gap-2">
-        <div><div class="lbl mb-1">Cantos</div><div class="seg" data-key="triN" data-num="1"><button data-v="2">2 cantos</button><button data-v="4">4 cantos</button></div></div>
-        <label><div class="lbl mb-1">Cateto (cm)</div><input id="triA" type="text" inputmode="decimal" step="any" autocomplete="off" min="3" class="inp"></label>
+        <div><div class="lbl mb-1"><span data-i="s42">Cantos</span></div><div class="seg" data-key="triN" data-num="1"><button data-v="2"><span data-i="s43">2 cantos</span></button><button data-v="4"><span data-i="s44">4 cantos</span></button></div></div>
+        <label><div class="lbl mb-1"><span data-i="s45">Cateto</span> <span data-unit="len">(cm)</span></div><input id="triA" type="text" inputmode="decimal" step="any" autocomplete="off" min="3" class="inp"></label>
       </div>
       <div id="ductPerCh" class="text-xs text-[var(--mut)]"></div>
     </div>
@@ -264,14 +268,14 @@
     <div class="space-y-4">
       <div class="card p-4" id="resultsCard">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="font-disp text-lg font-bold">Resultados em tempo real</h2>
+          <h2 class="font-disp text-lg font-bold"><span data-i="s46">Resultados em tempo real</span></h2>
           <span id="spkTag" class="text-xs mono text-[var(--mut)]"></span>
         </div>
         <div id="err"></div>
         <div id="kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         <div id="dsp" class="mt-3"></div>
         <details class="mt-3 sub p-3" open>
-          <summary class="cursor-pointer text-sm font-semibold">Balanço de volume</summary>
+          <summary class="cursor-pointer text-sm font-semibold"><span data-i="s47">Balanço de volume</span></summary>
           <div id="breakdown" class="mt-2"></div>
         </details>
         <div id="warns" class="mt-3 space-y-2"></div>
@@ -280,36 +284,36 @@
       </div>
     <div class="card p-4" id="drawCard">
         <div class="flex items-center justify-between mb-3 flex-wrap gap-2 draw-head">
-          <h2 class="font-disp text-lg font-bold">Desenhos técnicos</h2>
-          <div class="tabs flex gap-1 no-print" id="dmodeTabs"><button data-v="3d">3D Montagem</button><button data-v="2d">Vistas 2D</button></div>
+          <h2 class="font-disp text-lg font-bold"><span data-i="s48">Desenhos técnicos</span></h2>
+          <div class="tabs flex gap-1 no-print" id="dmodeTabs"><button data-v="3d"><span data-i="s49">3D Montagem</span></button><button data-v="2d"><span data-i="s50">Vistas 2D</span></button></div>
         </div>
         <div id="pane3d">
           <div class="flex flex-wrap gap-1.5 mb-2 no-print" id="stepBtns"></div>
           <div id="stepCap" class="text-sm mb-2 no-print"></div>
           <div id="v3dWrap" class="relative rounded-xl overflow-hidden" style="background:#fff;border:1px solid #d1d5db">
             <div id="v3d" style="height:min(80vw,500px)"></div>
-            <div id="v3dMsg" class="absolute inset-0 items-center justify-center text-center text-sm p-6" style="display:flex;color:#4b5563">A carregar o motor 3D…</div>
-            <button id="v3dReset" class="absolute top-2 right-2 text-xs font-semibold px-2.5 py-1.5 rounded-lg no-print" style="background:#fff;border:1px solid #d1d5db;color:#111">↺ Vista 3/4</button>
-            <div class="absolute bottom-2 left-2 text-[11px] no-print" style="color:#6b7280">Arraste para rodar · pinça/roda para zoom</div>
+            <div id="v3dMsg" class="absolute inset-0 items-center justify-center text-center text-sm p-6" style="display:flex;color:#4b5563"><span data-i="s51">A carregar o motor 3D…</span></div>
+            <button id="v3dReset" class="absolute top-2 right-2 text-xs font-semibold px-2.5 py-1.5 rounded-lg no-print" style="background:#fff;border:1px solid #d1d5db;color:#111"><span data-i="s52">↺ Vista 3/4</span></button>
+            <div class="absolute bottom-2 left-2 text-[11px] no-print" style="color:#6b7280"><span data-i="s53">Arraste para rodar · pinça/roda para zoom</span></div>
           </div>
           <div id="sheet" class="hidden rounded-xl p-3" style="background:#fff;border:1px solid #d1d5db;color:#111"></div>
         </div>
         <div id="pane2d" class="hidden">
           <div class="tabs flex gap-1 no-print mb-2" id="viewTabs">
-            <button data-v="front">Frontal</button><button data-v="top">Superior (corte)</button><button data-v="side">Lateral</button><button data-v="all">Todas</button>
+            <button data-v="front"><span data-i="s54">Frontal</span></button><button data-v="top"><span data-i="s55">Superior (corte)</span></button><button data-v="side"><span data-i="s56">Lateral</span></button><button data-v="all"><span data-i="s57">Todas</span></button>
           </div>
           <div id="views" class="space-y-4"></div>
-          <div class="text-[11px] text-[var(--mut)] mt-2">Cotas em cm. Perfil do cesto/ímã é ilustrativo. Furos da corneta/ST são indicativos — marcar com o driver real.</div>
+          <div id="drawNote" class="text-[11px] text-[var(--mut)] mt-2">Cotas em cm. Perfil do cesto/ímã é ilustrativo.</div>
         </div>
     </div>
 
     <div class="card p-4" id="planCard">
       <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
-        <h2 class="font-disp text-lg font-bold">Plano de corte</h2>
+        <h2 class="font-disp text-lg font-bold"><span data-i="s58">Plano de corte</span></h2>
         <div class="flex gap-2 no-print">
-          <button id="btnCopy" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140]">Copiar plano</button>
-          <button id="btnDXF" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140] text-[var(--acc2)]">⚙️ Exportar DXF (CNC)</button>
-          <button id="btnPrint" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--acc)] text-[#140800]">Baixar Projeto PDF (7 Páginas)</button>
+          <button id="btnCopy" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140]"><span data-i="s59">Copiar plano</span></button>
+          <button id="btnDXF" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1f2630] hover:bg-[#283140] text-[var(--acc2)]"><span data-i="s60">⚙️ Exportar DXF (CNC)</span></button>
+          <button id="btnPrint" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--acc)] text-[#140800]"><span data-i="s61">Baixar Projeto PDF (7 Páginas)</span></button>
         </div>
       </div>
       <div class="overflow-x-auto"><table class="plan" id="plan"></table></div>
@@ -320,35 +324,35 @@
 </main>
 
 <footer class="max-w-3xl mx-auto px-5 mt-4 pt-5 border-t border-[var(--line)] text-center text-[11.5px] leading-relaxed text-[var(--mut)] space-y-2.5" style="padding-bottom:calc(28px + env(safe-area-inset-bottom))">
-  <p>🔒 <b class="text-[#c7ced8]">Privacidade:</b> Todos os teus projetos e altifalantes cadastrados ficam guardados exclusivamente na memória do teu telemóvel. Não recolhemos nem vendemos dados pessoais.</p>
-  <p>⚠️ <b class="text-[#c7ced8]">Aviso Técnico:</b> Os cálculos acústicos e planos de corte são estimativas de apoio. Confira sempre as medidas antes do corte e respeite os limites mecânicos do equipamento.</p>
-  <p>✉️ <b class="text-[#c7ced8]">Contacto &amp; Parcerias:</b> <a href="mailto:contact@vanthrabit.com" class="text-[var(--acc2)] underline underline-offset-2">contact@vanthrabit.com</a></p>
-  <p class="pt-1 text-[11px]">© 2026 Torres Sound PRO · by <span class="font-semibold text-[#c7ced8]">Vanthrabit</span>. Todos os direitos reservados.</p>
+  <p>🔒 <span data-ih="s62"><b class="text-[#c7ced8]">Privacidade:</b> Todos os teus projetos e altifalantes cadastrados ficam guardados exclusivamente na memória do teu telemóvel. Não recolhemos nem vendemos dados pessoais.</span></p>
+  <p>⚠️ <span data-ih="s63"><b class="text-[#c7ced8]">Aviso Técnico:</b> Os cálculos acústicos e planos de corte são estimativas de apoio. Confira sempre as medidas antes do corte e respeite os limites mecânicos do equipamento.</span></p>
+  <p>✉️ <span data-ih="s64"><b class="text-[#c7ced8]">Contacto &amp; Parcerias:</b></span> <a href="mailto:contact@vanthrabit.com" class="text-[var(--acc2)] underline underline-offset-2">contact@vanthrabit.com</a></p>
+  <p class="pt-1 text-[11px]">© 2026 Torres Sound PRO · by <span class="font-semibold text-[#c7ced8]">Vanthrabit</span><span data-i="s65">. Todos os direitos reservados.</span></p>
 </footer>
 
 <!-- Modal cadastro -->
 <div class="modal" id="modal">
   <div class="card p-5 w-full max-w-lg">
     <div class="flex items-center justify-between mb-3">
-      <h3 class="font-disp text-xl font-bold">Cadastrar novo falante</h3>
+      <h3 class="font-disp text-xl font-bold"><span data-i="s66">Cadastrar novo falante</span></h3>
       <button id="mClose" class="text-[var(--mut)] text-xl leading-none px-2">×</button>
     </div>
     <form id="fNew" class="grid grid-cols-2 gap-3">
-      <label><div class="lbl mb-1">Marca</div><input name="brand" class="inp" required></label>
-      <label><div class="lbl mb-1">Modelo</div><input name="model" class="inp" required></label>
-      <label><div class="lbl mb-1">Polegadas</div>
+      <label><div class="lbl mb-1"><span data-i="s67">Marca</span></div><input name="brand" class="inp" required></label>
+      <label><div class="lbl mb-1"><span data-i="s68">Modelo</span></div><input name="model" class="inp" required></label>
+      <label><div class="lbl mb-1"><span data-i="s69">Polegadas</span></div>
         <select name="inch" class="inp"><option>8</option><option>10</option><option selected>12</option><option>15</option><option>18</option></select></label>
-      <label><div class="lbl mb-1">Furo de corte (cm)</div><input name="cut" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
-      <label><div class="lbl mb-1">Volume do ímã (L)</div><input name="mag" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1"><span data-i="s70">Furo de corte</span> <span data-unit="len">(cm)</span></div><input name="cut" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1"><span data-i="s71">Volume do ímã</span> <span data-unit="vol">(L)</span></div><input name="mag" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
       <label><div class="lbl mb-1">Fs (Hz)</div><input name="fs" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
-      <label><div class="lbl mb-1">Vas (L)</div><input name="vas" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
+      <label><div class="lbl mb-1">Vas <span data-unit="vol">(L)</span></div><input name="vas" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
       <label><div class="lbl mb-1">Qts</div><input name="qts" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
       <label><div class="lbl mb-1">Xmax (mm)</div><input name="xmax" type="text" inputmode="decimal" step="any" autocomplete="off" class="inp" required></label>
-      <div class="col-span-2 text-xs text-[var(--mut)]">Use os parâmetros Thiele-Small da folha de dados do fabricante. O volume do ímã é o volume que o motor/cesto ocupa dentro da caixa.</div>
+      <div class="col-span-2 text-xs text-[var(--mut)]"><span data-i="s72">Use os parâmetros Thiele-Small da folha de dados do fabricante. O volume do ímã é o volume que o motor/cesto ocupa dentro da caixa.</span></div>
       <div id="fErr" class="col-span-2 text-xs text-red-400"></div>
       <div class="col-span-2 flex justify-end gap-2">
-        <button type="button" id="mCancel" class="px-4 py-2 rounded-lg bg-[#1f2630] text-sm">Cancelar</button>
-        <button class="px-4 py-2 rounded-lg bg-[var(--acc)] text-[#140800] text-sm font-bold">Salvar falante</button>
+        <button type="button" id="mCancel" class="px-4 py-2 rounded-lg bg-[#1f2630] text-sm"><span data-i="s73">Cancelar</span></button>
+        <button class="px-4 py-2 rounded-lg bg-[var(--acc)] text-[#140800] text-sm font-bold"><span data-i="s74">Salvar falante</span></button>
       </div>
     </form>
   </div>
@@ -356,6 +360,33 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ===================== IDIOMA & UNIDADES (PT · EN · ES / métrico · imperial) ===================== */
+const __lsGet=(k)=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const __lsSet=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+const __nav=(navigator.language||'pt').toLowerCase();
+let LANG=__lsGet('tsp_lang')||(__nav.startsWith('en')?'en':__nav.startsWith('es')?'es':'pt');
+if(!['pt','en','es'].includes(LANG)) LANG='pt';
+if(!__lsGet('tsp_lang')) __lsSet('tsp_lang',LANG);
+let UNITS=__lsGet('tsp_units')||(/^en-(us|lr)|^my/.test(__nav)?'imperial':'metric');
+// texto nos 3 idiomas: L3(pt, en, es)
+const L3=(pt,en,es)=>LANG==='en'?en:LANG==='es'?es:pt;
+const IMP=()=>UNITS==='imperial';
+const LOCALE=()=>({pt:'pt-BR',en:'en-US',es:'es-ES'})[LANG]||'pt-BR';
+const nf=(x,d)=>{ const p=Math.pow(10,d); return (Math.round((+x||0)*p)/p).toLocaleString(LOCALE(),{minimumFractionDigits:d,maximumFractionDigits:d}); };
+const uL=()=>IMP()?'in':'cm', uV=()=>IMP()?'ft³':'L', uA=()=>IMP()?'in²':'cm²';
+const lenN=(cm,d)=>IMP()?nf(cm/2.54,d==null?2:d):nf(cm,d==null?1:d);          // comprimento (só número)
+const lenU=(cm,d)=>lenN(cm,d)+' '+uL();                                         // comprimento + unidade
+const volN=(l,d)=>IMP()?nf(l/28.3168,d==null?2:d):nf(l,d==null?1:d);           // volume (só número)
+const volU=(l,d)=>volN(l,d)+' '+uV();
+const areaU=cm2=>IMP()?nf(cm2/6.4516,1)+' in²':Math.round(cm2).toLocaleString(LOCALE())+' cm²';
+const sqU=m2=>IMP()?nf(m2*10.7639,1)+' ft²':nf(m2,2)+' m²';
+const mmU=mm=>IMP()?nf(mm/25.4,2)+' in':nf(mm,1)+' mm';
+const MDF_IN={15:'5/8"',16:'5/8"',18:'3/4"',20:'13/16"'};
+const mdfU=mm=>IMP()?`${MDF_IN[mm]||nf(mm/25.4,2)+'"'} (${mm} mm)`:`${mm} mm`;
+const toCm=v=>IMP()?v*2.54:v;                       // valor digitado -> cm
+const fromCm=cm=>IMP()?Math.round(cm/2.54*100)/100:Math.round(cm*10)/10;   // cm -> valor no campo
+const toL=v=>IMP()?v*28.3168:v, fromL=l=>IMP()?Math.round(l/28.3168*100)/100:l;
+window.I18={L3,lenU,lenN,volU,volN,nf,uL,uV,mmU,mdfU,get LANG(){return LANG;},get IMP(){return IMP();}};
 /* ===================== DADOS ===================== */
 const BRANDS=['JBL / Selenium','Pioneer','Eros','Taramps / 7Driver','Beyma','Bomber','Ground Zero'];
 // st: 'ok' = parâmetros de fonte (manual/ficha/base de dados) · 'user' = valores fornecidos pelo utilizador, não confirmados · 'pend' = sem dados T/S
@@ -438,10 +469,10 @@ const $=id=>document.getElementById(id);
 // Lê números com vírgula ou ponto ("8,5", "0.7", " 12 ") — teclado decimal do iPhone em PT usa vírgula
 function lerNumero(val){ const n=parseFloat(String(val==null?'':val).trim().replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; }
 const num=lerNumero;
-const fmtIn=v=>String(v).replace('.',',');
+const fmtIn=v=>LANG==='en'?String(v):String(v).replace('.',',');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const f1=x=>(Math.round(x*10)/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
-const f0=x=>Math.round(x).toLocaleString('pt-BR');
+const f1=x=>nf(x,1);
+const f0=x=>Math.round(x).toLocaleString(LOCALE());
 custom.forEach(c=>{ if(DEFAULT_SPK.some(d=>d.id===c.id)) c.id='c'+c.id; });
 const allSpk=()=>DEFAULT_SPK.concat(custom);
 const getSpk=id=>allSpk().find(s=>s.id===id)||DEFAULT_SPK[0];
@@ -452,7 +483,7 @@ function calc(s){
   const spk=getSpk(s.spkId), st=STYLES[s.style];
   const t=s.t/10, W=num(s.W), H=num(s.H), incl=s.shape==='incl';
   const Db=incl?num(s.Db):num(s.D), Dt=incl?num(s.Dt):num(s.D);
-  if(W<=0||H<=0||Db<=0||Dt<=0) return {err:'Preencha todas as medidas externas.'};
+  if(W<=0||H<=0||Db<=0||Dt<=0) return {err:L3('Preencha todas as medidas externas.','Fill in all external dimensions.','Completa todas las medidas externas.')};
   const th=Math.atan((Db-Dt)/H), tn=Math.tan(th), cs=Math.cos(th);
   const Wi=W-2*t, Hi=H-2*t;
   const dBot=Db-t*tn-t-t/cs, dTop=Dt+t*tn-t-t/cs;     // profundidade interna na base e no topo
@@ -465,7 +496,7 @@ function calc(s){
   const useT=s.duct==='L'&&two&&!divided;
   const fb=Math.max(15,num(s.fb));
   const sd=SD[spk.inch]||480;
-  if(Wi<=5||Hi<=5||dMin<=5||Wch<=5) return {err:'Medidas internas inválidas — a caixa ficou pequena demais para a espessura/câmaras escolhidas.'};
+  if(Wi<=5||Hi<=5||dMin<=5||Wch<=5) return {err:L3('Medidas internas inválidas — a caixa ficou pequena demais para a espessura/câmaras escolhidas.','Invalid internal dimensions — the box is too small for the chosen thickness/chambers.','Medidas internas inválidas — la caja quedó demasiado pequeña para el espesor/cámaras elegidos.')};
 
   const grossAll=Wi*Hi*dAvg;
   const trioVol=0;
@@ -522,7 +553,7 @@ function calc(s){
   const braceN=lay.braces.length/nCh;
   const braceCh=braceN*24.5*Hi;
   const pre=grossCh-magCh-braceCh;
-  if(pre<=1000) return {err:'Volume disponível insuficiente depois de descontar ímã e reforços.'};
+  if(pre<=1000) return {err:L3('Volume disponível insuficiente depois de descontar ímã e reforços.','Not enough volume left after deducting driver displacement and braces.','Volumen disponible insuficiente tras descontar imán y refuerzos.')};
 
   function geom(L){
     const g={disp:0,bent:false,pA:0,pB:0};
@@ -540,7 +571,7 @@ function calc(s){
   let L=30,ok=true;
   const Lcap=P.maxL*3+150;
   for(let i=0;i<150;i++){ const V=pre-geom(L).disp; if(V<=0){ok=false;break;} L=Math.min(Lcap,L+0.5*(Lfor(V)-L)); if(L>=Lcap){ok=false;break;} }
-  if(pre-geom(P.maxL).disp<=0) return {err:'O duto ocupa todo o volume — reduza a área do duto ou aumente a caixa.'};
+  if(pre-geom(P.maxL).disp<=0) return {err:L3('O duto ocupa todo o volume — reduza a área do duto ou aumente a caixa.','The port takes up the whole volume — reduce port area or enlarge the box.','El ducto ocupa todo el volumen — reduce el área del ducto o agranda la caja.')};
   const Lreq=(ok&&isFinite(L))?L:Infinity;
   function fitL(x){
     x=Math.max(P.minL,x);
@@ -555,21 +586,47 @@ function calc(s){
   let triAreaFit=true;
   // ---- avisos
   const warns=[];
-  if(s.style==='sub'&&spk.fs>50) warns.push(['red',`⚠ Proteção: o ${spk.brand} ${spk.model} tem Fs de ${spk.fs} Hz (acima de 50 Hz). Sintonia de subgrave abaixo da Fs deixa o cone sem controlo — use subsônico (HPF) obrigatório, potência moderada, ou escolha "Grave Misto".`]);
-  if(fbReal<0.8*spk.fs) warns.push(['',`Sintonia real (${f1(fbReal)} Hz) bem abaixo da Fs (${spk.fs} Hz): excursão alta abaixo de Fb (Xmax ${spk.xmax} mm). Não dispense o HPF.`]);
+  const dName=L3('"Grave Misto"','"Balanced Bass"','"Grave Mixto"');
+  if(s.style==='sub'&&spk.fs>50) warns.push(['red',L3(
+    `⚠ Proteção: o ${spk.brand} ${spk.model} tem Fs de ${spk.fs} Hz (acima de 50 Hz). Sintonia de subgrave abaixo da Fs deixa o cone sem controlo — use subsônico (HPF) obrigatório, potência moderada, ou escolha ${dName}.`,
+    `⚠ Protection: the ${spk.brand} ${spk.model} has an Fs of ${spk.fs} Hz (above 50 Hz). Deep-sub tuning below Fs leaves the cone uncontrolled — a subsonic filter (HPF) is mandatory, keep power moderate, or choose ${dName}.`,
+    `⚠ Protección: el ${spk.brand} ${spk.model} tiene una Fs de ${spk.fs} Hz (más de 50 Hz). Sintonizar subgrave por debajo de la Fs deja el cono sin control — usa filtro subsónico (HPF) obligatorio, potencia moderada, o elige ${dName}.`)]);
+  if(fbReal<0.8*spk.fs) warns.push(['',L3(
+    `Sintonia real (${f1(fbReal)} Hz) bem abaixo da Fs (${spk.fs} Hz): excursão alta abaixo de Fb (Xmax ${mmU(spk.xmax)}). Não dispense o HPF.`,
+    `Actual tuning (${f1(fbReal)} Hz) well below Fs (${spk.fs} Hz): high excursion below Fb (Xmax ${mmU(spk.xmax)}). Do not skip the HPF.`,
+    `Sintonía real (${f1(fbReal)} Hz) muy por debajo de la Fs (${spk.fs} Hz): alta excursión por debajo de Fb (Xmax ${mmU(spk.xmax)}). No omitas el HPF.`)]);
   if(Lreq>P.maxL+0.5){
-    const tip=s.duct==='reto'?'Troque para duto em "L" ou a':'A';
-    warns.push(['red',`O duto precisaria de ${isFinite(Lreq)?f1(Lreq)+' cm':'um comprimento impossível (o próprio duto consome o volume)'}, mas só cabem ${f1(P.maxL)} cm. A sintonia real sobe para ${f1(fbReal)} Hz. ${tip}umente a profundidade/largura ou reduza a área do duto.`]);
+    const need=isFinite(Lreq)?lenU(Lreq):L3('um comprimento impossível (o próprio duto consome o volume)','an impossible length (the port itself eats the volume)','una longitud imposible (el propio ducto consume el volumen)');
+    const tip=s.duct==='reto'?L3('Troque para duto em "L" ou a','Switch to an "L" slot port or i','Cambia a ducto en "L" o a'):L3('A','I','A');
+    warns.push(['red',L3(
+      `O duto precisaria de ${need}, mas só cabem ${lenU(P.maxL)}. A sintonia real sobe para ${f1(fbReal)} Hz. ${tip}umente a profundidade/largura ou reduza a área do duto.`,
+      `The port would need ${need}, but only ${lenU(P.maxL)} fits. Actual tuning rises to ${f1(fbReal)} Hz. ${tip}ncrease depth/width or reduce the port area.`,
+      `El ducto necesitaría ${need}, pero solo caben ${lenU(P.maxL)}. La sintonía real sube a ${f1(fbReal)} Hz. ${tip}umenta la profundidad/ancho o reduce el área del ducto.`)]);
   }
-  if(Lact<10) warns.push(['red',`⚠ Duto curto: ${f1(Lact)} cm (menos de 10 cm). A caixa está com litragem excessiva para ${f1(fb)} Hz com esta área de duto${Lreq<P.minL?' (o cálculo pedia até menos que a espessura do MDF)':''}. Reduza a profundidade/largura da caixa — ou use "Ajustar Caixa ao Volume Ideal (T/S)".`]);
-  if(Lact>P.straightMax+0.01&&P.bentMin&&Math.abs(Lact-Lreq)>0.6&&Lreq<=P.maxL) warns.push(['',`Comprimento ajustado de ${f1(Lreq)} para ${f1(Lact)} cm para a dobra caber fisicamente.`]);
-  fitW.forEach((f,i)=>{ if(f.w<flange||f.h<flange) warns.push(['red',`Falante ${i+1}: a aba (≈${f1(flange)} cm) não cabe no espaço livre do painel (${f1(f.w)} × ${f1(f.h)} cm). Aumente largura/altura ou mude o duto.`]); });
+  if(Lact<10) warns.push(['red',L3(
+    `⚠ Duto curto: ${lenU(Lact)} (menos de ${lenU(10)}). A caixa está com litragem excessiva para ${f1(fb)} Hz com esta área de duto${Lreq<P.minL?' (o cálculo pedia até menos que a espessura do MDF)':''}. Reduza a profundidade/largura da caixa — ou use "Ajustar Caixa ao Volume Ideal (T/S)".`,
+    `⚠ Short port: ${lenU(Lact)} (less than ${lenU(10)}). The box has too much volume for ${f1(fb)} Hz with this port area${Lreq<P.minL?' (the math even asked for less than the MDF thickness)':''}. Reduce box depth/width — or use "Fit Box to Ideal Volume (T/S)".`,
+    `⚠ Ducto corto: ${lenU(Lact)} (menos de ${lenU(10)}). La caja tiene volumen excesivo para ${f1(fb)} Hz con esta área de ducto${Lreq<P.minL?' (el cálculo pedía incluso menos que el espesor del MDF)':''}. Reduce la profundidad/ancho de la caja — o usa "Ajustar Caja al Volumen Ideal (T/S)".`)]);
+  if(Lact>P.straightMax+0.01&&P.bentMin&&Math.abs(Lact-Lreq)>0.6&&Lreq<=P.maxL) warns.push(['',L3(
+    `Comprimento ajustado de ${lenU(Lreq)} para ${lenU(Lact)} para a dobra caber fisicamente.`,
+    `Length adjusted from ${lenU(Lreq)} to ${lenU(Lact)} so the bend physically fits.`,
+    `Longitud ajustada de ${lenU(Lreq)} a ${lenU(Lact)} para que el codo quepa físicamente.`)]);
+  fitW.forEach((f,i)=>{ if(f.w<flange||f.h<flange) warns.push(['red',L3(
+    `Falante ${i+1}: a aba (≈${lenU(flange)}) não cabe no espaço livre do painel (${lenN(f.w)} × ${lenU(f.h)}). Aumente largura/altura ou mude o duto.`,
+    `Speaker ${i+1}: the flange (≈${lenU(flange)}) does not fit the free baffle space (${lenN(f.w)} × ${lenU(f.h)}). Increase width/height or change the port.`,
+    `Altavoz ${i+1}: la brida (≈${lenU(flange)}) no cabe en el espacio libre del panel (${lenN(f.w)} × ${lenU(f.h)}). Aumenta ancho/alto o cambia el ducto.`)]); });
   const pct=P.A/(sd*spkCh)*100;
-  if(pct<15) warns.push(['',`Área do duto = ${f0(pct)}% da área do cone (Sd ≈ ${sd} cm²/falante). Abaixo de ~15% há risco de ruído de ar (chiado) em alta potência.`]);
-  if(spk.qts>0.6) warns.push(['',`Qts ${spk.qts} é alto para caixa dutada: rende melhor em volumes grandes e sintonias baixas, ou em caixa selada. Confirme com teste.`]);
-  if(s.style==='medio'&&spk.xmax<6&&fbReal<60) warns.push(['','Falante de médio (Xmax curto) com sintonia baixa: risco de bater a bobina.']);
-  if(incl&&slotType) warns.push(['','Caixa inclinada: o comprimento do duto foi calculado pela profundidade interna menor. Confirme a sintonia com gerador de tom depois de montada.']);
-  if(useT) warns.push(['','2 falantes em câmara única: duto central em "T" (divide-se em dois ramos de metade da largura junto ao fundo).']);
+  if(pct<15) warns.push(['',L3(
+    `Área do duto = ${f0(pct)}% da área do cone (Sd ≈ ${areaU(sd)}/falante). Abaixo de ~15% há risco de ruído de ar (chiado) em alta potência.`,
+    `Port area = ${f0(pct)}% of cone area (Sd ≈ ${areaU(sd)}/speaker). Below ~15% there is a risk of port noise (chuffing) at high power.`,
+    `Área del ducto = ${f0(pct)}% del área del cono (Sd ≈ ${areaU(sd)}/altavoz). Por debajo de ~15% hay riesgo de ruido de aire (soplido) a alta potencia.`)]);
+  if(spk.qts>0.6) warns.push(['',L3(
+    `Qts ${spk.qts} é alto para caixa dutada: rende melhor em volumes grandes e sintonias baixas, ou em caixa selada. Confirme com teste.`,
+    `Qts ${spk.qts} is high for a ported enclosure: works best in large volumes and low tuning, or in a sealed box. Confirm by testing.`,
+    `Qts ${spk.qts} es alto para caja ventilada: rinde mejor en volúmenes grandes y sintonías bajas, o en caja sellada. Confírmalo con pruebas.`)]);
+  if(s.style==='medio'&&spk.xmax<6&&fbReal<60) warns.push(['',L3('Falante de médio (Xmax curto) com sintonia baixa: risco de bater a bobina.','Midrange driver (short Xmax) with low tuning: risk of voice-coil bottoming.','Altavoz de medios (Xmax corto) con sintonía baja: riesgo de golpear la bobina.')]);
+  if(incl&&slotType) warns.push(['',L3('Caixa inclinada: o comprimento do duto foi calculado pela profundidade interna menor. Confirme a sintonia com gerador de tom depois de montada.','Slanted box: port length was calculated from the shallower internal depth. Confirm the tuning with a tone generator after assembly.','Caja inclinada: la longitud del ducto se calculó con la profundidad interna menor. Confirma la sintonía con un generador de tonos después de montarla.')]);
+  if(useT) warns.push(['',L3('2 falantes em câmara única: duto central em "T" (divide-se em dois ramos de metade da largura junto ao fundo).','2 speakers in a single chamber: center "T" slot port (splits into two half-width branches along the back).','2 altavoces en cámara única: ducto central en "T" (se divide en dos ramales de la mitad del ancho junto al fondo).')]);
 
   // ---- referência T/S
   const Vref=15*spk.vas*Math.pow(spk.qts,2.87), Fref=0.42*spk.fs*Math.pow(spk.qts,-0.9);
@@ -578,30 +635,35 @@ function calc(s){
   const hpf=Math.max(18,Math.round(fbReal*st.hpfK));
   let lpf=st.lpf;
 
-  // ---- plano de corte
+  // ---- plano de corte (key = tipo de peça; name/obs no idioma atual)
   const parts=[]; const add=(o)=>parts.push(o);
-  const r1=x=>Math.round(x*10)/10;
-  add({name:'Lateral',q:2,a:H,b:Db,bTxt:incl?`${f1(Db)} base / ${f1(Dt)} topo`:null,m2:2*H*(Db+Dt)/2/1e4,obs:incl?`Trapézio · traseira a ${f1(Math.abs(th*180/Math.PI))}° da vertical`:'Peça inteira (altura total)'});
+  const deg=f1(Math.abs(th*180/Math.PI));
+  const BT=(b,tp)=>L3(`${lenN(b)} base / ${lenN(tp)} topo`,`${lenN(b)} bottom / ${lenN(tp)} top`,`${lenN(b)} base / ${lenN(tp)} arriba`);
+  add({key:'side',name:L3('Lateral','Side panel','Lateral'),q:2,a:H,b:Db,bTxt:incl?BT(Db,Dt):null,m2:2*H*(Db+Dt)/2/1e4,obs:incl?L3(`Trapézio · traseira a ${deg}° da vertical`,`Trapezoid · back at ${deg}° from vertical`,`Trapecio · trasera a ${deg}° de la vertical`):L3('Peça inteira (altura total)','Full piece (full height)','Pieza entera (altura total)')});
   const baseD=Math.max(Db,Db-t*tn), topD=Math.max(Dt,Dt+t*tn);
-  add({name:'Base',q:1,a:W-2*t,b:baseD,m2:(W-2*t)*baseD/1e4,obs:incl?`Entre laterais · chanfro traseiro ${f1(Math.abs(th*180/Math.PI))}° (face menor ${f1(Math.min(Db,Db-t*tn))})`:'Entre laterais'});
-  add({name:'Tampo (teto)',q:1,a:W-2*t,b:topD,m2:(W-2*t)*topD/1e4,obs:incl?`Entre laterais · chanfro traseiro ${f1(Math.abs(th*180/Math.PI))}° (face menor ${f1(Math.min(Dt,Dt+t*tn))})`:'Entre laterais'});
+  const bev=(sm)=>L3(`Entre laterais · chanfro traseiro ${deg}° (face menor ${lenN(sm)})`,`Between sides · rear bevel ${deg}° (short face ${lenN(sm)})`,`Entre laterales · bisel trasero ${deg}° (cara menor ${lenN(sm)})`);
+  const betweenSides=L3('Entre laterais','Between sides','Entre laterales');
+  add({key:'base',name:L3('Base','Bottom','Base'),q:1,a:W-2*t,b:baseD,m2:(W-2*t)*baseD/1e4,obs:incl?bev(Math.min(Db,Db-t*tn)):betweenSides});
+  add({key:'top',name:L3('Tampo (teto)','Top','Tapa superior'),q:1,a:W-2*t,b:topD,m2:(W-2*t)*topD/1e4,obs:incl?bev(Math.min(Dt,Dt+t*tn)):betweenSides});
   // frente (descontando aberturas do duto régua)
   const opens=lay.slots.map(sl=>sl.side==='L'?[sl.xs,sl.xs+sl.w+t]:sl.side==='R'?[sl.xs-t,sl.xs+sl.w]:[sl.xs-t,sl.xs+sl.w+t]).sort((a,b)=>a[0]-b[0]);
   const baffles=[]; let cur=t;
   opens.forEach(o=>{ if(o[0]-cur>0.05) baffles.push([cur,o[0]]); cur=Math.max(cur,o[1]); });
   if(W-t-cur>0.05) baffles.push([cur,W-t]);
-  baffles.forEach((bf,i)=>add({name:baffles.length>1?`Frente (painel dos falantes) ${i+1}/${baffles.length}`:'Frente (painel dos falantes)',q:1,a:bf[1]-bf[0],b:H-2*t,m2:(bf[1]-bf[0])*(H-2*t)/1e4,obs:'Entre base e tampo'+(slotType?' · já descontada a abertura do duto':'')+(s.duct==='tri'?` · cortar triângulos ${f1(P.a)}×${f1(P.a)} nos cantos do duto`:'')+(s.duct==='round'?` · furos Ø ${f1(P.d+0.6)} p/ tubos`:'')}));
-  add({name:'Fundo (traseira)',q:1,a:W-2*t,b:Hi/cs,m2:(W-2*t)*Hi/cs/1e4,obs:incl?`Entre base e tampo · pontas chanfradas ${f1(Math.abs(th*180/Math.PI))}°`:'Entre base e tampo'});
-  if(divided) add({name:'Divisória central',q:1,a:Hi,b:dBot,bTxt:incl?`${f1(dBot)} base / ${f1(dTop)} topo`:null,m2:Hi*dAvg/1e4,obs:'Separa as 2 câmaras · totalmente vedada'});
+  const fName=L3('Frente (painel dos falantes)','Front baffle','Frente (panel de altavoces)');
+  baffles.forEach((bf,i)=>add({key:'front',name:baffles.length>1?`${fName} ${i+1}/${baffles.length}`:fName,q:1,a:bf[1]-bf[0],b:H-2*t,m2:(bf[1]-bf[0])*(H-2*t)/1e4,
+    obs:L3('Entre base e tampo','Between bottom and top','Entre base y tapa')+(slotType?L3(' · já descontada a abertura do duto',' · port opening already deducted',' · abertura del ducto ya descontada'):'')+(s.duct==='tri'?L3(` · cortar triângulos ${lenN(P.a)}×${lenN(P.a)} nos cantos do duto`,` · cut ${lenN(P.a)}×${lenN(P.a)} triangles at the port corners`,` · cortar triángulos ${lenN(P.a)}×${lenN(P.a)} en las esquinas del ducto`):'')+(s.duct==='round'?L3(` · furos Ø ${lenN(P.d+0.6)} p/ tubos`,` · Ø ${lenN(P.d+0.6)} holes for tubes`,` · agujeros Ø ${lenN(P.d+0.6)} para tubos`):'')}));
+  add({key:'back',name:L3('Fundo (traseira)','Back panel','Fondo (trasera)'),q:1,a:W-2*t,b:Hi/cs,m2:(W-2*t)*Hi/cs/1e4,obs:incl?L3(`Entre base e tampo · pontas chanfradas ${deg}°`,`Between bottom and top · ends beveled ${deg}°`,`Entre base y tapa · puntas biseladas ${deg}°`):L3('Entre base e tampo','Between bottom and top','Entre base y tapa')});
+  if(divided) add({key:'div',name:L3('Divisória central','Center divider','Divisor central'),q:1,a:Hi,b:dBot,bTxt:incl?BT(dBot,dTop):null,m2:Hi*dAvg/1e4,obs:L3('Separa as 2 câmaras · totalmente vedada','Separates the 2 chambers · fully sealed','Separa las 2 cámaras · totalmente sellado')});
   if(slotType){
     const qa=nCh*(useT?2:1);
-    add({name:'Duto — parede lateral',q:qa,a:Hi,b:g.pA,m2:qa*Hi*g.pA/1e4,obs:`Do rosto da frente para trás · abertura ${f1(P.w)} cm`});
-    if(g.bent) add({name:'Duto — parede do fundo (dobra 90°)',q:qa,a:Hi/cs,b:g.pB,m2:qa*Hi/cs*g.pB/1e4,obs:`Paralela ao fundo, a ${f1(useT?P.w/2:P.w)} cm dele${useT?' · ramo do "T"':''}`});
+    add({key:'ductA',name:L3('Duto — parede lateral','Port — side wall','Ducto — pared lateral'),q:qa,a:Hi,b:g.pA,m2:qa*Hi*g.pA/1e4,obs:L3(`Do rosto da frente para trás · abertura ${lenU(P.w)}`,`From the front face backwards · opening ${lenU(P.w)}`,`Desde la cara frontal hacia atrás · abertura ${lenU(P.w)}`)});
+    if(g.bent) add({key:'ductB',name:L3('Duto — parede do fundo (dobra 90°)','Port — back wall (90° bend)','Ducto — pared del fondo (codo 90°)'),q:qa,a:Hi/cs,b:g.pB,m2:qa*Hi/cs*g.pB/1e4,obs:L3(`Paralela ao fundo, a ${lenU(useT?P.w/2:P.w)} dele${useT?' · ramo do "T"':''}`,`Parallel to the back, ${lenU(useT?P.w/2:P.w)} from it${useT?' · "T" branch':''}`,`Paralela al fondo, a ${lenU(useT?P.w/2:P.w)} de él${useT?' · ramal de la "T"':''}`)});
   }
-  if(s.duct==='tri') add({name:'Duto triangular — tampa 45°',q:P.nP*nCh,a:Lact-t,b:P.a*Math.SQRT2+2*t,m2:P.nP*nCh*(Lact-t)*(P.a*Math.SQRT2+2*t)/1e4,obs:`Bordas chanfradas a 45° · cateto ${f1(P.a)} cm`});
+  if(s.duct==='tri') add({key:'tri',name:L3('Duto triangular — tampa 45°','Triangular port — 45° cover','Ducto triangular — tapa 45°'),q:P.nP*nCh,a:Lact-t,b:P.a*Math.SQRT2+2*t,m2:P.nP*nCh*(Lact-t)*(P.a*Math.SQRT2+2*t)/1e4,obs:L3(`Bordas chanfradas a 45° · cateto ${lenU(P.a)}`,`Edges beveled at 45° · leg ${lenU(P.a)}`,`Bordes biselados a 45° · cateto ${lenU(P.a)}`)});
   const extras=[];
-  if(s.duct==='round') extras.push({name:`Tubo PVC Ø${s.roundD}" (int. ${f1(P.d)} cm)`,q:P.nP*nCh,a:Lact,b:null,obs:'Comprimento total, rente à frente'});
-  if(lay.braces.length) extras.push({name:'Quebra-canto triangular 7×7 (45°)',q:lay.braces.length,a:Hi,b:null,obs:'Sarrafo/sobras de MDF · vertical'});
+  if(s.duct==='round') extras.push({key:'tube',name:L3(`Tubo PVC Ø${s.roundD}" (int. ${lenU(P.d)})`,`PVC tube Ø${s.roundD}" (ID ${lenU(P.d)})`,`Tubo PVC Ø${s.roundD}" (int. ${lenU(P.d)})`),q:P.nP*nCh,a:Lact,b:null,obs:L3('Comprimento total, rente à frente','Total length, flush with the front','Longitud total, a ras del frente')});
+  if(lay.braces.length) extras.push({key:'brace',name:L3(`Quebra-canto triangular ${lenN(7)}×${lenN(7)} (45°)`,`Triangular corner brace ${lenN(7)}×${lenN(7)} (45°)`,`Refuerzo triangular ${lenN(7)}×${lenN(7)} (45°)`),q:lay.braces.length,a:Hi,b:null,obs:L3('Sarrafo/sobras de MDF · vertical','Wood strip/MDF offcuts · vertical','Listón/retazos de MDF · vertical')});
   const m2=parts.reduce((a,p)=>a+p.m2,0);
 
   return {baffles,spk,st,t,W,H,Db,Dt,incl,th,tn,cs,Wi,Hi,dBot,dTop,dAvg,dMin,trio,trioW,Wb,two,divided,nCh,Wch,spkCh,slotType,useT,fb,P,g,Lreq,Lact,Vnet,fbReal,grossAll,trioVol,divVol,magCh,braceN,braceCh,lay,warns,pct,sd,Vref,Fref,hpf,lpf,parts,extras,m2,flange};
@@ -621,7 +683,7 @@ function frontView(R){
   lay.slots.forEach(sl=>{ s+=rect(sl.xs,t,sl.w,Hi,'s-air'); s+=rect(sl.xs,t,sl.w,Hi,'s-duct');
     const px=sl.side==='L'?[sl.xs+sl.w]:sl.side==='R'?[sl.xs-t]:[sl.xs-t,sl.xs+sl.w];
     px.forEach(x=>s+=rect(x,t,t,Hi,'s-wood'));
-    s+=`<text x="${sl.xs+sl.w/2}" y="${t+Hi/2}" class="s-labA" font-size="${fs*.9}" text-anchor="middle" transform="rotate(-90 ${sl.xs+sl.w/2} ${t+Hi/2})">DUTO ${f1(sl.w)} cm</text>`; });
+    s+=`<text x="${sl.xs+sl.w/2}" y="${t+Hi/2}" class="s-labA" font-size="${fs*.9}" text-anchor="middle" transform="rotate(-90 ${sl.xs+sl.w/2} ${t+Hi/2})">${L3('DUTO','PORT','DUCTO')} ${lenU(sl.w)}</text>`; });
   // divisórias ocultas
   if(R.divided){const x=t+R.Wch; s+=`<line x1="${x+t/2}" y1="${t}" x2="${x+t/2}" y2="${t+Hi}" class="s-hid"/>`;}
   // tubos
@@ -635,12 +697,12 @@ function frontView(R){
   lay.spk.forEach((p,i)=>{ s+=`<circle cx="${p.cx}" cy="${p.cy}" r="${R.flange/2}" class="s-flange"/><circle cx="${p.cx}" cy="${p.cy}" r="${spk.cut/2}" class="s-hole"/>`;
     s+=`<circle cx="${p.cx}" cy="${p.cy}" r="${spk.cut*0.12}" fill="none" stroke="#3a4250"/>`;
     s+=`<line x1="${p.cx-spk.cut/2}" y1="${p.cy}" x2="${p.cx+spk.cut/2}" y2="${p.cy}" class="s-hid"/>`;
-    s+=`<text x="${p.cx}" y="${p.cy-fs*.5}" class="s-lab" font-size="${fs}" text-anchor="middle">Ø ${f1(spk.cut)}</text>`;
-    s+=`<text x="${p.cx}" y="${p.cy+fs*1.4}" class="s-txt" font-size="${fs*.7}" text-anchor="middle">cx ${f1(p.cx)} · cy ${f1(p.cy)}</text>`; });
-  s+=dimH(0,W,H+fs*1.8,`${f1(W)} cm`,fs,false);
-  s+=dimV(0,H,W+fs*1.8,`${f1(H)} cm`,fs,false);
-  s+=dimH(t,W-t,-fs*1,`interno ${f1(R.Wi)}`,fs*.8);
-  const p=fs*4; return svg(-p*0.5,-p*0.7,W+p*1.4,H+p*1.5,s,'Vista frontal');
+    s+=`<text x="${p.cx}" y="${p.cy-fs*.5}" class="s-lab" font-size="${fs}" text-anchor="middle">Ø ${lenN(spk.cut)}</text>`;
+    s+=`<text x="${p.cx}" y="${p.cy+fs*1.4}" class="s-txt" font-size="${fs*.7}" text-anchor="middle">cx ${lenN(p.cx)} · cy ${lenN(p.cy)}</text>`; });
+  s+=dimH(0,W,H+fs*1.8,lenU(W),fs,false);
+  s+=dimV(0,H,W+fs*1.8,lenU(H),fs,false);
+  s+=dimH(t,W-t,-fs*1,`${L3('interno','internal','interno')} ${lenN(R.Wi)}`,fs*.8);
+  const p=fs*4; return svg(-p*0.5,-p*0.7,W+p*1.4,H+p*1.5,s,L3('Vista frontal','Front view','Vista frontal'));
 }
 
 function topView(R){
@@ -648,7 +710,7 @@ function topView(R){
   const yB=t+dAvg; // face interna do fundo (meia altura)
   s+=rect(0,0,W,Dm,'s-wood'); s+=rect(t,t,R.Wi,dAvg,'s-air');
   if(R.incl){ s+=`<line x1="0" y1="${R.Db}" x2="${W}" y2="${R.Db}" class="s-hid"/><line x1="0" y1="${R.Dt}" x2="${W}" y2="${R.Dt}" class="s-hid"/>`;
-    s+=`<text x="${W+fs*.3}" y="${R.Db+fs*.3}" class="s-txt" font-size="${fs*.7}">base ${f1(R.Db)}</text><text x="${W+fs*.3}" y="${R.Dt+fs*.3}" class="s-txt" font-size="${fs*.7}">topo ${f1(R.Dt)}</text>`; }
+    s+=`<text x="${W+fs*.3}" y="${R.Db+fs*.3}" class="s-txt" font-size="${fs*.7}">${L3('base','bottom','base')} ${lenN(R.Db)}</text><text x="${W+fs*.3}" y="${R.Dt+fs*.3}" class="s-txt" font-size="${fs*.7}">${L3('topo','top','arriba')} ${lenN(R.Dt)}</text>`; }
   // abertura do duto na frente
   lay.slots.forEach(sl=>{ s+=rect(sl.xs,0,sl.w,t,'s-air'); });
   if(R.divided){ s+=rect(t+R.Wch,t,t,dAvg,'s-wood'); }
@@ -678,12 +740,12 @@ function topView(R){
     } }); }
   if(P.type==='round') lay.rounds.forEach(r=>{ const D=P.d+0.6; s+=rect(r.cx-D/2,0,D,Lact,'s-ductHid'); });
   if(P.type==='tri') lay.chambers.forEach(ch=>{ s+=rect(ch.x0,0,P.a,Lact,'s-ductHid')+rect(ch.x0+ch.w-P.a,0,P.a,Lact,'s-ductHid'); });
-  s+=`<text x="${W/2}" y="${-fs*0.6}" class="s-lab" font-size="${fs}" text-anchor="middle">▲ FRENTE</text>`;
-  s+=dimH(0,W,Dm+fs*1.8,`${f1(W)} cm`,fs,false);
-  s+=dimV(0,Dm,-fs*1.4,`${f1(Dm)} ${R.incl?'(meia altura)':'cm'}`,fs);
-  s+=dimV(t,t+dAvg,W+fs*(R.incl?5.2:1.6),`int. ${f1(dAvg)}`,fs*.8,false);
-  s+=`<text x="${W/2}" y="${Dm+fs*4.1}" class="s-labA" font-size="${fs*.85}" text-anchor="middle">Duto: ${f1(Lact)} cm de percurso${g.bent?' (com dobra 90°)':''}</text>`;
-  const p=fs*4; return svg(-p*0.75,-p*0.6,W+p*(R.incl?2.6:1.5),Dm+p*1.7,s,'Vista superior — corte a meia altura');
+  s+=`<text x="${W/2}" y="${-fs*0.6}" class="s-lab" font-size="${fs}" text-anchor="middle">▲ ${L3('FRENTE','FRONT','FRENTE')}</text>`;
+  s+=dimH(0,W,Dm+fs*1.8,lenU(W),fs,false);
+  s+=dimV(0,Dm,-fs*1.4,R.incl?`${lenN(Dm)} ${L3('(meia altura)','(mid-height)','(media altura)')}`:lenU(Dm),fs);
+  s+=dimV(t,t+dAvg,W+fs*(R.incl?5.2:1.6),`int. ${lenN(dAvg)}`,fs*.8,false);
+  s+=`<text x="${W/2}" y="${Dm+fs*4.1}" class="s-labA" font-size="${fs*.85}" text-anchor="middle">${L3(`Duto: ${lenU(Lact)} de percurso${g.bent?' (com dobra 90°)':''}`,`Port: ${lenU(Lact)} path length${g.bent?' (with 90° bend)':''}`,`Ducto: ${lenU(Lact)} de recorrido${g.bent?' (con codo 90°)':''}`)}</text>`;
+  const p=fs*4; return svg(-p*0.75,-p*0.6,W+p*(R.incl?2.6:1.5),Dm+p*1.7,s,L3('Vista superior — corte a meia altura','Top view — section at mid-height','Vista superior — corte a media altura'));
 }
 
 function sideView(R){
@@ -698,110 +760,131 @@ function sideView(R){
     s+=`<polygon points="${t},${cy-c/2} ${t},${cy+c/2} ${t+dep-md},${cy+mw/2} ${t+dep-md},${cy-mw/2}" class="s-spkHid"/>`;
     s+=rect(t+dep-md,cy-mw/2,md,mw,'s-spkHid'); s+=rect(0,cy-c/2,t,c,'s-air'); });
   if(R.incl){ const deg=Math.abs(th*180/Math.PI); s+=`<text x="${(Db+Dt)/2+fs*0.6}" y="${H/2}" class="s-labA" font-size="${fs}">${f1(deg)}°</text>`; }
-  s+=`<text x="${-fs*0.4}" y="${-fs*0.9}" class="s-lab" font-size="${fs*.9}">◀ FRENTE</text>`;
-  s+=dimH(0,Dt,-fs*0.3,`${f1(Dt)}`,fs);
-  s+=dimH(0,Db,H+fs*1.8,`${f1(Db)} cm`,fs,false);
-  s+=dimV(0,H,-fs*1.4,`${f1(H)} cm`,fs);
-  const p=fs*4; return svg(-p*0.8,-p*0.6,D+p*1.5,H+p*1.4,s,'Vista lateral'+(R.incl?' — traseira inclinada':''));
+  s+=`<text x="${-fs*0.4}" y="${-fs*0.9}" class="s-lab" font-size="${fs*.9}">◀ ${L3('FRENTE','FRONT','FRENTE')}</text>`;
+  s+=dimH(0,Dt,-fs*0.3,lenN(Dt),fs);
+  s+=dimH(0,Db,H+fs*1.8,lenU(Db),fs,false);
+  s+=dimV(0,H,-fs*1.4,lenU(H),fs);
+  const p=fs*4; return svg(-p*0.8,-p*0.6,D+p*1.5,H+p*1.4,s,L3('Vista lateral','Side view','Vista lateral')+(R.incl?L3(' — traseira inclinada',' — slanted back',' — trasera inclinada'):''));
 }
 
 /* ===================== UI ===================== */
-const STEP_T=[
- ['Base no chão','Coloque a base sobre a bancada. Cotas de largura e profundidade.'],
- ['Fundo + laterais','Cole o fundo sobre a base e encaixe as duas laterais. Cotada a altura interna.'],
- ['Duto e divisórias','Monte as paredes internas do duto (régua, tubos ou triângulos) e as divisórias.'],
- ['Quebra-cantos 45°','Cole os reforços triangulares 7×7 cm nas arestas internas.'],
- ['Painel frontal','Painel dos falantes com os furos vazados e o recorte do duto.'],
- ['Tampo — caixa fechada','Feche com o tampo. Medidas externas totais e cortes de DSP.'],
-];
+const STEP_T=[];
+function buildStepT(){
+  STEP_T.length=0;
+  STEP_T.push(
+   [L3('Base no chão','Bottom panel on the floor','Base en el suelo'),L3('Coloque a base sobre a bancada. Cotas de largura e profundidade.','Place the bottom panel on the workbench. Width and depth dimensions.','Coloca la base sobre el banco. Cotas de ancho y profundidad.')],
+   [L3('Fundo + laterais','Back + side panels','Fondo + laterales'),L3('Cole o fundo sobre a base e encaixe as duas laterais. Cotada a altura interna.','Glue the back onto the bottom and fit both side panels. Internal height dimensioned.','Pega el fondo sobre la base y encaja los dos laterales. Cotada la altura interna.')],
+   [L3('Duto e divisórias','Port & dividers','Ducto y divisores'),L3('Monte as paredes internas do duto (régua, tubos ou triângulos) e as divisórias.','Build the internal port walls (slot, tubes or triangles) and the dividers.','Monta las paredes internas del ducto (ranura, tubos o triángulos) y los divisores.')],
+   [L3('Quebra-cantos 45°','45° corner braces','Refuerzos de esquina 45°'),L3(`Cole os reforços triangulares ${lenN(7)}×${lenU(7)} nas arestas internas.`,`Glue the ${lenN(7)}×${lenU(7)} triangular braces on the internal edges.`,`Pega los refuerzos triangulares de ${lenN(7)}×${lenU(7)} en las aristas internas.`)],
+   [L3('Painel frontal','Front baffle','Panel frontal'),L3('Painel dos falantes com os furos vazados e o recorte do duto.','Speaker baffle with the through-holes and the port cut-out.','Panel de altavoces con los agujeros pasantes y el recorte del ducto.')],
+   [L3('Tampo — caixa fechada','Top — closed box','Tapa — caja cerrada'),L3('Feche com o tampo. Medidas externas totais e cortes de DSP.','Close it with the top. Overall external dimensions and DSP crossover points.','Cierra con la tapa. Medidas externas totales y cortes de DSP.')]);
+}
+buildStepT();
 window.STEP_T=STEP_T;
+const stName=k=>({sub:L3('Subgrave Profundo','Deep Sub-Bass','Subgrave Profundo'),misto:L3('Grave Misto','Balanced Bass','Grave Mixto'),pancadao:L3('Pancadão / Trio','SPL / Loud Bass','Pancadão / SPL'),medio:L3('Médio-Grave / Voz','Mid-Bass / Vocals','Medio-Grave / Voz')})[k]||k;
+const ductName=k=>({L:L3('Duto Régua em "L"','Slot Port "L"','Ducto Laberinto "L"'),reto:L3('Duto Régua reto','Straight Slot Port','Ducto Ranura recto'),round:L3('Redondo','Round Port','Redondo'),tri:L3('Triangular','Triangular','Triangular')})[k]||k;
+const ductSub=k=>({L:L3('Labirinto · dobra 90°','Folded · 90° bend','Laberinto · codo 90°'),reto:L3('Sem dobra','No bend','Sin codo'),round:L3('Tubos PVC','PVC tubes','Tubos PVC'),tri:L3('Nos cantos','In the corners','En las esquinas')})[k]||'';
 function renderStepBtns(){
   const el=$('stepBtns'); el.innerHTML='';
   [1,2,3,4,5,6,'all'].forEach(v=>{ const b=document.createElement('button'); b.className='stepb'+(String(S.step3d)===String(v)?' on':'');
-    b.textContent=v==='all'?'Ver Todos os Passos (Folha PDF)':'Passo '+v; b.dataset.v=v; el.appendChild(b); });
+    b.textContent=v==='all'?L3('Ver Todos os Passos (Folha PDF)','View All Steps (PDF Sheet)','Ver Todos los Pasos (Hoja PDF)'):L3('Passo ','Step ','Paso ')+v; b.dataset.v=v; el.appendChild(b); });
 }
 function save(){LS.set('tsp_state',S)}
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-function spkMatch(s,q){ if(!q) return true; const t=norm(`${s.brand} ${s.model} ${s.inch}" ${s.inch}pol`); return norm(q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)); }
-function optLabel(s){ return `${esc(s.model)} ${s.inch}"`+(s.st==='pend'?' — sem dados T/S':s.st==='user'?' ⚠':''); }
+function spkMatch(s,q){ if(!q) return true; const t=norm(`${s.brand} ${s.model} ${s.inch}" ${s.inch}pol ${s.inch}in`); return norm(q).split(/\s+/).filter(Boolean).every(w=>t.includes(w)); }
+function optLabel(s){ return `${esc(s.model)} ${s.inch}"`+(s.st==='pend'?L3(' — sem dados T/S',' — no T/S data',' — sin datos T/S'):s.st==='user'?' ⚠':''); }
 function renderSpk(){
   const sel=$('spkSel'), q=($('spkSearch')||{}).value||''; let o='', n=0, nPend=0;
   const cur=getSpk(S.spkId);
   const curVisible=spkMatch(cur,q);
-  if(!curVisible) o+=`<optgroup label="Selecionado"><option value="${cur.id}">${esc(cur.brand)} ${optLabel(cur)}</option></optgroup>`;
+  if(!curVisible) o+=`<optgroup label="${L3('Selecionado','Selected','Seleccionado')}"><option value="${cur.id}">${esc(cur.brand)} ${optLabel(cur)}</option></optgroup>`;
   BRANDS.forEach(b=>{ const ms=ALL_DEFAULT.filter(s=>s.brand===b&&spkMatch(s,q)); if(!ms.length) return;
     o+=`<optgroup label="${esc(b)}">`+ms.map(s=>{ if(s.st==='pend'){ nPend++; return `<option value="${s.id}" disabled>${optLabel(s)}</option>`; } n++; return `<option value="${s.id}">${optLabel(s)}</option>`; }).join('')+'</optgroup>'; });
   const cs=custom.filter(s=>spkMatch(s,q));
-  if(cs.length){ n+=cs.length; o+='<optgroup label="★ Meus falantes">'+cs.map(s=>`<option value="${s.id}">${esc(s.brand)} ${esc(s.model)} ${s.inch}"</option>`).join('')+'</optgroup>'; }
+  if(cs.length){ n+=cs.length; o+=`<optgroup label="${L3('★ Meus falantes','★ My speakers','★ Mis altavoces')}">`+cs.map(s=>`<option value="${s.id}">${esc(s.brand)} ${esc(s.model)} ${s.inch}"</option>`).join('')+'</optgroup>'; }
   sel.innerHTML=o; sel.value=cur.id;
-  $('spkCount').textContent=q?`${n} modelo(s) encontrado(s)${nPend?` · ${nPend} sem dados T/S`:''}${!n&&!nPend?' — tente outra palavra':''}`:`${DEFAULT_SPK.length} modelos no catálogo · ${custom.length} teu(s)`;
+  $('spkCount').textContent=q?L3(`${n} modelo(s) encontrado(s)${!n?' — tente outra palavra':''}`,`${n} model(s) found${!n?' — try another word':''}`,`${n} modelo(s) encontrado(s)${!n?' — prueba otra palabra':''}`)
+    :L3(`${DEFAULT_SPK.length} modelos no catálogo · ${custom.length} teu(s)`,`${DEFAULT_SPK.length} models in catalog · ${custom.length} yours`,`${DEFAULT_SPK.length} modelos en el catálogo · ${custom.length} tuyo(s)`);
   const sp=cur, isC=custom.some(c=>c.id===sp.id), est=sp.est||[];
   const e=k=>est.includes(k)?'≈ ':'';
-  const badge=isC?'<span class="text-[11px] text-[var(--acc2)]">★ cadastrado por ti</span>'
-    :sp.st==='ok'?`<span class="text-[11px] text-green-400">✓ Fonte: ${esc(sp.src)}</span>`
-    :'<span class="text-[11px] text-yellow-400">⚠ Valores não confirmados em fonte oficial — confere no manual</span>';
+  const srcTxt=String(sp.src||'').replace('Manual oficial',L3('Manual oficial','Official manual','Manual oficial')).replace('versão',L3('versão','version','versión'));
+  const badge=isC?`<span class="text-[11px] text-[var(--acc2)]">${L3('★ cadastrado por ti','★ added by you','★ registrado por ti')}</span>`
+    :sp.st==='ok'?`<span class="text-[11px] text-green-400">✓ ${L3('Fonte','Source','Fuente')}: ${esc(srcTxt)}</span>`
+    :`<span class="text-[11px] text-yellow-400">${L3('⚠ Valores não confirmados em fonte oficial — confere no manual','⚠ Values not confirmed by an official source — check the manual','⚠ Valores no confirmados en fuente oficial — revisa el manual')}</span>`;
+  const estNames={cut:L3('furo','cutout','agujero'),mag:L3('volume deslocado','displacement','volumen desplazado'),xmax:'Xmax'};
   $('spkInfo').innerHTML=`<div class="spk on cursor-default"><div class="flex items-start justify-between gap-2"><div><div class="text-sm font-bold">${esc(sp.brand)} ${esc(sp.model)} ${sp.inch}"</div>
-    <div class="text-[11px] text-[var(--mut)]">furo ${e('cut')}${f1(sp.cut)} cm · volume deslocado ${e('mag')}${f1(sp.mag)} L</div></div>
-    ${isC?`<button data-del="${sp.id}" class="text-xs px-2 py-1 rounded-md bg-[#2a1515] text-red-300">Excluir</button>`:'<span class="text-[10px] text-[var(--mut)] mono">padrão</span>'}</div>
-    <div class="mono text-[12px] mt-1 text-[#c7ced8]">Fs ${fmtIn(sp.fs)} Hz · Vas ${fmtIn(sp.vas)} L · Qts ${fmtIn(sp.qts)} · Xmax ${e('xmax')}${fmtIn(sp.xmax)} mm</div>
-    <div class="mt-1">${badge}</div>${est.length?`<div class="text-[11px] text-[var(--mut)] mt-0.5">≈ ${est.map(k=>({cut:'furo',mag:'volume deslocado',xmax:'Xmax'}[k])).join(', ')} estimado(s) pelo tamanho — mede/confere antes de cortar.</div>`:''}</div>`;
+    <div class="text-[11px] text-[var(--mut)]">${L3('furo','cutout','agujero')} ${e('cut')}${lenU(sp.cut)} · ${L3('volume deslocado','displacement','volumen desplazado')} ${e('mag')}${volU(sp.mag)}</div></div>
+    ${isC?`<button data-del="${sp.id}" class="text-xs px-2 py-1 rounded-md bg-[#2a1515] text-red-300">${L3('Excluir','Delete','Eliminar')}</button>`:`<span class="text-[10px] text-[var(--mut)] mono">${L3('padrão','default','estándar')}</span>`}</div>
+    <div class="mono text-[12px] mt-1 text-[#c7ced8]">Fs ${nf(sp.fs,1)} Hz · Vas ${volU(sp.vas)} · Qts ${nf(sp.qts,2)} · Xmax ${e('xmax')}${mmU(sp.xmax)}</div>
+    <div class="mt-1">${badge}</div>${est.length?`<div class="text-[11px] text-[var(--mut)] mt-0.5">≈ ${est.map(k=>estNames[k]).join(', ')} ${L3('estimado(s) pelo tamanho — mede/confere antes de cortar.','estimated from size — measure/check before cutting.','estimado(s) por el tamaño — mide/revisa antes de cortar.')}</div>`:''}</div>`;
 }
 $('spkSearch').addEventListener('input',()=>renderSpk());
 $('spkSel').addEventListener('change',e=>{ S.spkId=e.target.value; S.slotAuto=true; refreshFb(); renderAll(); });
 $('spkInfo').addEventListener('click',e=>{ const id=e.target.dataset&&e.target.dataset.del; if(!id) return;
-  custom=custom.filter(c=>c.id!==id); LS.set('tsp_custom',custom); if(S.spkId===id) S.spkId=DEFAULT_SPK[0].id; refreshFb(); renderAll(); toast('Falante excluído.'); });
+  custom=custom.filter(c=>c.id!==id); LS.set('tsp_custom',custom); if(S.spkId===id) S.spkId=DEFAULT_SPK[0].id; refreshFb(); renderAll(); toast(L3('Falante excluído.','Speaker deleted.','Altavoz eliminado.')); });
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function refreshFb(){ if(!S.fbManual){ S.fb=suggestFb(getSpk(S.spkId).fs,STYLES[S.style]); } }
 function renderStyles(){
   const sp=getSpk(S.spkId); const el=$('styleBtns'); el.innerHTML='';
   Object.entries(STYLES).forEach(([k,st])=>{
     const b=document.createElement('button'); b.className='stl'+(S.style===k?' on':'');
-    b.innerHTML=`<div class="flex items-center justify-between"><span class="font-disp font-bold text-[15px]">${st.icon} ${st.name}</span></div>
+    b.innerHTML=`<div class="flex items-center justify-between"><span class="font-disp font-bold text-[15px]">${st.icon} ${stName(k)}</span></div>
       <div class="text-[11px] text-[var(--mut)]">${st.min}–${st.max} Hz</div>
       <div class="mono text-sm mt-1 text-[var(--acc2)]">→ ${suggestFb(sp.fs,st)} Hz</div>`;
     b.onclick=()=>{S.style=k;S.fbManual=false;refreshFb();renderAll();};
     el.appendChild(b);
   });
   const w=$('styleWarn');
-  w.innerHTML=(S.style==='sub'&&sp.fs>50)?`<div class="warn red">⚠ Aviso de proteção: Fs de ${sp.fs} Hz é alta para subgrave profundo. Use subsônico (HPF) e cuidado com a potência.</div>`:'';
+  w.innerHTML=(S.style==='sub'&&sp.fs>50)?`<div class="warn red">${L3(`⚠ Aviso de proteção: Fs de ${sp.fs} Hz é alta para subgrave profundo. Use subsônico (HPF) e cuidado com a potência.`,`⚠ Protection notice: an Fs of ${sp.fs} Hz is high for deep sub-bass. Use a subsonic filter (HPF) and be careful with power.`,`⚠ Aviso de protección: una Fs de ${sp.fs} Hz es alta para subgrave profundo. Usa filtro subsónico (HPF) y cuidado con la potencia.`)}</div>`:'';
 }
 function renderDucts(){
   const el=$('ductBtns'); el.innerHTML='';
-  Object.entries(DUCTS).forEach(([k,d])=>{ const b=document.createElement('button'); b.className='stl'+(S.duct===k?' on':'');
-    b.innerHTML=`<div class="font-disp font-bold">${d.name}</div><div class="text-[11px] text-[var(--mut)]">${d.sub}</div>`;
+  Object.keys(DUCTS).forEach(k=>{ const b=document.createElement('button'); b.className='stl'+(S.duct===k?' on':'');
+    b.innerHTML=`<div class="font-disp font-bold">${ductName(k)}</div><div class="text-[11px] text-[var(--mut)]">${ductSub(k)}</div>`;
     b.onclick=()=>{S.duct=k;renderAll();}; el.appendChild(b); });
 }
+const LEN_FIELDS=['W','H','D','Db','Dt','slotW','triA'];
 function syncControls(){
   document.querySelectorAll('.seg').forEach(sg=>{ const k=sg.dataset.key; sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[k])===b.dataset.v)); });
-  ['W','H','D','Db','Dt','slotW','triA'].forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=fmtIn(S[k]); });
+  document.querySelectorAll('.seg[data-key="t"] button').forEach(b=>b.textContent=mdfU(+b.dataset.v));
+  LEN_FIELDS.forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=fmtIn(fromCm(S[k])); });
   if(document.activeElement!==$('fb')) $('fb').value=fmtIn(S.fb);
   $('braces').checked=!!S.braces; $('slotAuto').checked=!!S.slotAuto; $('slotW').disabled=!!S.slotAuto; $('slotW').style.opacity=S.slotAuto?.5:1;
   $('chamberBox').style.display=S.n===2?'':'none';
   const incl=S.shape==='incl'; $('Dbox').style.display=incl?'none':''; $('DbBox').style.display=incl?'':'none'; $('DtBox').style.display=incl?'':'none';
   { const auto=S.sizeMode!=='manual';
     $('maxBox').style.display=auto?'':'none'; $('manualBox').style.display=auto?'none':'';
-    ['maxW','maxH','maxD'].forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=S[k]?fmtIn(S[k]):''; });
+    ['maxW','maxH','maxD'].forEach(k=>{ if(document.activeElement!==$(k)) $(k).value=num(S[k])>0?fmtIn(fromCm(num(S[k]))):''; });
     const m=S.autoMsg; $('autoMsg').innerHTML=auto&&m?`<div class="warn ${m.cls}" style="${m.cls==='ok'?'color:#86efac':''}">${m.txt}</div>`:'';
     $('btnFitTS').style.display=auto?'none':''; }
   $('ductSlot').style.display=(S.duct==='L'||S.duct==='reto')?'':'none';
   $('ductRound').style.display=S.duct==='round'?'':'none';
   $('ductTri').style.display=S.duct==='tri'?'':'none';
   { const sp=getSpk(S.spkId), per=SLOTW[sp.inch]||5.5, m=(S.n===2&&S.chamber==='shared')?2:1;
-    $('slotHint').textContent=`Recomendado p/ ${sp.inch}": ${String(per).replace('.',',')} cm por falante${m>1?` → ${String(per*m).replace('.',',')} cm (2 falantes na mesma câmara)`:''} — evita sopro/turbulência.`;
+    $('slotHint').textContent=L3(`Recomendado p/ ${sp.inch}": ${lenU(per)} por falante${m>1?` → ${lenU(per*m)} (2 falantes na mesma câmara)`:''} — evita sopro/turbulência.`,
+      `Recommended for ${sp.inch}": ${lenU(per)} per speaker${m>1?` → ${lenU(per*m)} (2 speakers in the same chamber)`:''} — avoids port noise/turbulence.`,
+      `Recomendado para ${sp.inch}": ${lenU(per)} por altavoz${m>1?` → ${lenU(per*m)} (2 altavoces en la misma cámara)`:''} — evita soplido/turbulencia.`);
     const vr=idealVol(sp,S.style);
-    $('tsTarget').textContent=`${vr*S.n} L líquidos${S.n>1?` (${vr} L × 2)`:''} · ${STYLES[S.style].name} · T/S (QB3) ajustado à faixa de ${sp.inch}"`; }
-  $('tNote').textContent=(S.duct==='L'&&S.n===2&&S.chamber==='shared')?'2 falantes em câmara única → duto central dividido em "T".':'';
-  $('ductPerCh').textContent=(S.n===2&&S.chamber==='divided')?'Câmaras individuais: cada câmara recebe o seu próprio duto com estas configurações.':'';
+    $('tsTarget').textContent=L3(`${volU(vr*S.n)} líquidos${S.n>1?` (${volU(vr)} × 2)`:''} · ${stName(S.style)} · T/S (QB3) ajustado à faixa de ${sp.inch}"`,
+      `${volU(vr*S.n)} net${S.n>1?` (${volU(vr)} × 2)`:''} · ${stName(S.style)} · T/S (QB3) adjusted to the ${sp.inch}" range`,
+      `${volU(vr*S.n)} netos${S.n>1?` (${volU(vr)} × 2)`:''} · ${stName(S.style)} · T/S (QB3) ajustado al rango de ${sp.inch}"`); }
+  $('tNote').textContent=(S.duct==='L'&&S.n===2&&S.chamber==='shared')?L3('2 falantes em câmara única → duto central dividido em "T".','2 speakers in a single chamber → center port split into a "T".','2 altavoces en cámara única → ducto central dividido en "T".'):'';
+  $('ductPerCh').textContent=(S.n===2&&S.chamber==='divided')?L3('Câmaras individuais: cada câmara recebe o seu próprio duto com estas configurações.','Separate chambers: each chamber gets its own port with these settings.','Cámaras individuales: cada cámara recibe su propio ducto con esta configuración.'):'';
   document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   document.querySelectorAll('#dmodeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.dmode));
   $('pane3d').classList.toggle('hidden',S.dmode!=='3d'); $('pane2d').classList.toggle('hidden',S.dmode!=='2d');
   renderStepBtns();
   const all=S.step3d==='all';
   $('v3dWrap').classList.toggle('hidden',all); $('sheet').classList.toggle('hidden',!all);
-  $('stepCap').innerHTML=all?'<span class="text-[var(--mut)]">Folha com os 6 passos — pronta para imprimir / salvar PDF.</span>':`<b class="text-[var(--acc2)]">Passo ${S.step3d} — ${STEP_T[S.step3d-1][0]}.</b> <span class="text-[var(--mut)]">${STEP_T[S.step3d-1][1]}</span>`;
+  $('stepCap').innerHTML=all?`<span class="text-[var(--mut)]">${L3('Folha com os 6 passos — pronta para imprimir / salvar PDF.','Sheet with all 6 steps — ready to print / save as PDF.','Hoja con los 6 pasos — lista para imprimir / guardar PDF.')}</span>`:`<b class="text-[var(--acc2)]">${L3('Passo','Step','Paso')} ${S.step3d} — ${STEP_T[S.step3d-1][0]}.</b> <span class="text-[var(--mut)]">${STEP_T[S.step3d-1][1]}</span>`;
+  document.querySelectorAll('[data-unit]').forEach(el=>{ const u=el.dataset.unit; el.textContent=u==='len'?`(${uL()})`:u==='vol'?`(${uV()})`:u==='lenRaw'?uL():''; });
+  $('braceTxt').textContent=L3(`Quebra-cantos internos a 45° (${lenN(7)}×${lenU(7)}, verticais)`,`Internal 45° corner braces (${lenN(7)}×${lenU(7)}, vertical)`,`Refuerzos internos de esquina a 45° (${lenN(7)}×${lenU(7)}, verticales)`);
+  $('drawNote').textContent=L3(`Cotas em ${uL()}. Perfil do cesto/ímã é ilustrativo.`,`Dimensions in ${uL()}. Basket/magnet profile is illustrative.`,`Cotas en ${uL()}. El perfil de la canasta/imán es ilustrativo.`);
 }
 function kpi(label,v,u,sub){return `<div class="kpi"><div class="lbl">${label}</div><div class="mt-1"><span class="v">${v}</span><span class="u">${u}</span></div>${sub?`<div class="text-[11px] text-[var(--mut)] mt-1">${sub}</div>`:''}</div>`}
 let LAST=null;
+const SHEET=()=>IMP()?{w:2.4384,h:1.2192,lbl:'4×8 ft'}:{w:2.75,h:1.85,lbl:'2,75×1,85 m'};
+function dimsLine(R){ return `${lenN(R.W)}×${lenN(R.H)}×${R.incl?lenN(R.Db)+'/'+lenN(R.Dt):lenN(R.Db)} ${uL()}`; }
 function renderResults(){
   const R=calc(S); LAST=R;
   $('err').innerHTML=R.err?`<div class="warn red mb-2">${R.err}</div>`:'';
@@ -810,49 +893,52 @@ function renderResults(){
   const netTot=R.Vnet*R.nCh/1000, per=R.Vnet/R.spkCh/1000;
   const dev=R.fbReal-R.fb;
   $('kpis').innerHTML=
-    kpi('Volume líquido',f1(netTot),'L',`${f1(per)} L por falante`)+
-    kpi('Sintonia real',f1(R.fbReal),'Hz',Math.abs(dev)<0.6?'✓ igual à desejada':`desejada ${f1(R.fb)} Hz (${dev>0?'+':''}${f1(dev)})`)+
-    kpi('Comprimento duto',f1(R.Lact),'cm',`${R.g.bent?'com dobra 90° · ':''}área ${f0(R.P.A)} cm²${R.nCh>1?' /câmara':''}`)+
-    kpi('Área duto / cone',f0(R.pct),'%',`Sd ≈ ${R.sd} cm²/falante`);
-  const trioDsp='';
-  $('dsp').innerHTML=`<div class="lbl mb-1">Cortes DSP sugeridos · Butterworth 24 dB/8ª (ponto de partida)</div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="sub p-2"><div class="lbl">HPF (subsônico)</div><div class="mono text-lg text-[var(--acc2)]">${R.hpf} Hz</div></div>
-    <div class="sub p-2"><div class="lbl">LPF ${R.st.name.split(' ')[0]}</div><div class="mono text-lg text-[var(--acc2)]">${f0(R.lpf)} Hz</div></div>${trioDsp}</div>`;
+    kpi(L3('Volume líquido','Net volume','Volumen neto'),volN(netTot),uV(),L3(`${volU(per)} por falante`,`${volU(per)} per speaker`,`${volU(per)} por altavoz`))+
+    kpi(L3('Sintonia real (Fb)','Tuning frequency (Fb)','Sintonía real (Fb)'),f1(R.fbReal),'Hz',Math.abs(dev)<0.6?L3('✓ igual à desejada','✓ matches target','✓ igual a la deseada'):L3(`desejada ${f1(R.fb)} Hz`,`target ${f1(R.fb)} Hz`,`deseada ${f1(R.fb)} Hz`)+` (${dev>0?'+':''}${f1(dev)})`)+
+    kpi(L3('Comprimento duto','Port length','Longitud del ducto'),lenN(R.Lact),uL(),`${R.g.bent?L3('com dobra 90° · ','with 90° bend · ','con codo 90° · '):''}${L3('área','area','área')} ${areaU(R.P.A)}${R.nCh>1?L3(' /câmara',' /chamber',' /cámara'):''}`)+
+    kpi(L3('Área duto / cone','Port / cone area','Área ducto / cono'),f0(R.pct),'%',`Sd ≈ ${areaU(R.sd)}/${L3('falante','speaker','altavoz')}`);
+  $('dsp').innerHTML=`<div class="lbl mb-1">${L3('Cortes DSP sugeridos · Butterworth 24 dB/8ª (ponto de partida)','Suggested DSP crossover · Butterworth 24 dB/oct (starting point)','Cortes DSP sugeridos · Butterworth 24 dB/oct (punto de partida)')}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="sub p-2"><div class="lbl">${L3('HPF (subsônico)','HPF (subsonic)','HPF (subsónico)')}</div><div class="mono text-lg text-[var(--acc2)]">${R.hpf} Hz</div></div>
+    <div class="sub p-2"><div class="lbl">LPF</div><div class="mono text-lg text-[var(--acc2)]">${f0(R.lpf)} Hz</div></div></div>`;
   const row=(a,b,c='')=>`<div class="flex justify-between text-sm py-0.5 ${c}"><span>${a}</span><span class="mono">${b}</span></div>`;
+  const mut='text-[var(--mut)]';
   $('breakdown').innerHTML=
-    row('Volume interno bruto (caixa toda)',f1(R.grossAll/1000)+' L')+
-    (R.divVol?row('− Divisórias (madeira)',f1(R.divVol/1000)+' L','text-[var(--mut)]'):'')+
-    row(`− Ímã/motor (${S.n}× ${f1(sp.mag)} L)`,f1(R.magCh*R.nCh/1000)+' L','text-[var(--mut)]')+
-    (R.braceN?row(`− Quebra-cantos (${R.braceN*R.nCh}×)`,f1(R.braceCh*R.nCh/1000)+' L','text-[var(--mut)]'):'')+
-    row('− Duto (ar interno + madeira/tubo)',f1(R.g.disp*R.nCh/1000)+' L','text-[var(--mut)]')+
-    `<div class="border-t border-[var(--line)] mt-1 pt-1">${row('<b>Volume líquido livre</b>',`<b>${f1(netTot)} L</b>`)}</div>`+
-    `<div class="text-[11px] text-[var(--mut)] mt-2">Interno: ${f1(R.Wi)} × ${f1(R.Hi)} × ${R.incl?`${f1(R.dBot)}→${f1(R.dTop)}`:f1(R.dAvg)} cm · Referência T/S (alinhamento QB3) para este falante: ≈ ${f0(R.Vref)} L e ${f0(R.Fref)} Hz por falante — guia, não regra.</div>`;
+    row(L3('Volume interno bruto (caixa toda)','Gross internal volume (whole box)','Volumen interno bruto (toda la caja)'),volU(R.grossAll/1000))+
+    (R.divVol?row(L3('− Divisórias (madeira)','− Dividers (wood)','− Divisores (madera)'),volU(R.divVol/1000),mut):'')+
+    row(L3(`− Ímã/motor (${S.n}× ${volU(sp.mag)})`,`− Driver displacement (${S.n}× ${volU(sp.mag)})`,`− Imán/motor (${S.n}× ${volU(sp.mag)})`),volU(R.magCh*R.nCh/1000),mut)+
+    (R.braceN?row(L3(`− Quebra-cantos (${R.braceN*R.nCh}×)`,`− Corner braces (${R.braceN*R.nCh}×)`,`− Refuerzos (${R.braceN*R.nCh}×)`),volU(R.braceCh*R.nCh/1000),mut):'')+
+    row(L3('− Duto (ar interno + madeira/tubo)','− Port (internal air + wood/tube)','− Ducto (aire interno + madera/tubo)'),volU(R.g.disp*R.nCh/1000),mut)+
+    `<div class="border-t border-[var(--line)] mt-1 pt-1">${row(`<b>${L3('Volume líquido livre','Net volume','Volumen neto libre')}</b>`,`<b>${volU(netTot)}</b>`)}</div>`+
+    `<div class="text-[11px] text-[var(--mut)] mt-2">${L3('Interno','Internal','Interno')}: ${lenN(R.Wi)} × ${lenN(R.Hi)} × ${R.incl?`${lenN(R.dBot)}→${lenN(R.dTop)}`:lenN(R.dAvg)} ${uL()} · ${L3(`Referência T/S (alinhamento QB3) para este falante: ≈ ${volU(R.Vref)} e ${f0(R.Fref)} Hz por falante — guia, não regra.`,`T/S reference (QB3 alignment) for this speaker: ≈ ${volU(R.Vref)} and ${f0(R.Fref)} Hz per speaker — a guide, not a rule.`,`Referencia T/S (alineación QB3) para este altavoz: ≈ ${volU(R.Vref)} y ${f0(R.Fref)} Hz por altavoz — guía, no regla.`)}</div>`;
   let risk='';
-  if(S.sizeMode==='manual'){ const iv=idealVol(sp,S.style)*S.n; if(netTot>iv*1.35) risk=`<div class="warn red">⚠ Risco mecânico: o volume líquido (${f1(netTot)} L) está ${f0((netTot/iv-1)*100)}% acima do ideal para ${S.n}× ${esc(sp.brand)} ${esc(sp.model)} (${iv} L). Caixa grande demais deixa o cone sem controlo e aumenta o risco de exceder o Xmax.<div class="mt-2"><button id="btnFixVol" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-500 text-white">Corrigir para Volume Ideal</button></div></div>`; }
-  $('warns').innerHTML=risk+(R.warns.length?R.warns.map(w=>`<div class="warn ${w[0]}">${w[1]}</div>`).join(''):'<div class="warn ok">✓ Sem conflitos geométricos detetados.</div>');
+  if(S.sizeMode==='manual'){ const iv=idealVol(sp,S.style)*S.n; if(netTot>iv*1.35) risk=`<div class="warn red">${L3(
+    `⚠ Risco mecânico: o volume líquido (${volU(netTot)}) está ${f0((netTot/iv-1)*100)}% acima do ideal para ${S.n}× ${esc(sp.brand)} ${esc(sp.model)} (${volU(iv)}). Caixa grande demais deixa o cone sem controlo e aumenta o risco de exceder o Xmax.`,
+    `⚠ Mechanical risk: net volume (${volU(netTot)}) is ${f0((netTot/iv-1)*100)}% above the ideal for ${S.n}× ${esc(sp.brand)} ${esc(sp.model)} (${volU(iv)}). An oversized box leaves the cone uncontrolled and increases the risk of exceeding Xmax.`,
+    `⚠ Riesgo mecánico: el volumen neto (${volU(netTot)}) está ${f0((netTot/iv-1)*100)}% por encima del ideal para ${S.n}× ${esc(sp.brand)} ${esc(sp.model)} (${volU(iv)}). Una caja demasiado grande deja el cono sin control y aumenta el riesgo de exceder el Xmax.`)}<div class="mt-2"><button id="btnFixVol" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-500 text-white">${L3('Corrigir para Volume Ideal','Fix to Ideal Volume','Corregir al Volumen Ideal')}</button></div></div>`; }
+  $('warns').innerHTML=risk+(R.warns.length?R.warns.map(w=>`<div class="warn ${w[0]}">${w[1]}</div>`).join(''):`<div class="warn ok">${L3('✓ Sem conflitos geométricos detetados.','✓ No geometric conflicts detected.','✓ Sin conflictos geométricos detectados.')}</div>`);
   // views
   const V={front:frontView(R),top:topView(R),side:sideView(R)};
   $('views').innerHTML=S.view==='all'?V.front+V.top+V.side:V[S.view];
   window.__R=R; window.__S=S; if(window.TS3D) window.TS3D.update(R,S);
   // plan
-  let h=`<thead><tr><th>Peça</th><th>Qtd</th><th>A (cm)</th><th>B (cm)</th><th class="hidden sm:table-cell">Obs.</th></tr></thead><tbody>`;
-  R.parts.forEach(p=>{ h+=`<tr><td class="font-semibold">${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)] font-normal">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${f1(p.a)}</td><td class="n">${p.bTxt||f1(p.b)}</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
-  R.extras.forEach(p=>{ h+=`<tr class="opacity-80"><td>${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)]">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${f1(p.a)}</td><td class="n">—</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
+  let h=`<thead><tr><th>${L3('Peça','Part','Pieza')}</th><th>${L3('Qtd','Qty','Cant.')}</th><th>A (${uL()})</th><th>B (${uL()})</th><th class="hidden sm:table-cell">${L3('Obs.','Notes','Obs.')}</th></tr></thead><tbody>`;
+  R.parts.forEach(p=>{ h+=`<tr><td class="font-semibold">${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)] font-normal">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${lenN(p.a)}</td><td class="n">${p.bTxt||lenN(p.b)}</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
+  R.extras.forEach(p=>{ h+=`<tr class="opacity-80"><td>${p.name}<div class="sm:hidden text-[11px] text-[var(--mut)]">${p.obs}</div></td><td class="n">${p.q}</td><td class="n">${lenN(p.a)}</td><td class="n">—</td><td class="hidden sm:table-cell text-[12px] text-[var(--mut)]">${p.obs}</td></tr>`; });
   $('plan').innerHTML=h+'</tbody>';
-  const m2p=R.m2*1.15, sheet=2.75*1.85;
-  $('planFoot').innerHTML=kpi('Área MDF líquida',R.m2.toFixed(2).replace('.',','),'m²')+kpi('Com +15% perda',m2p.toFixed(2).replace('.',','),'m²',`MDF ${S.t} mm`)+kpi('Chapas 2,75×1,85',(m2p/sheet).toFixed(2).replace('.',','),'',`≈ ${Math.ceil(m2p/sheet*2)/2} chapa(s) (sem otimizar encaixe)`);
-  $('planNotes').innerHTML=`<div>• Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Medidas já descontam a espessura de ${S.t} mm.</div>
-    <div>• Todas as juntas com cola + parafuso e vedação (cola PU/silicone). Divisórias e duto têm de ficar herméticos.</div>
-    ${R.incl?'<div>• Chanfros: base, tampo e fundo levam bordas a '+f1(Math.abs(R.th*180/Math.PI))+'° para acompanhar a inclinação. A cota B indica a face maior.</div>':''}
-    <div>• Sintonia real é teórica — confirme com gerador de tom/medição de impedância antes de fechar a caixa.</div>`;
-  $('printHead').textContent=`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}" · ${R.st.name} · ${f1(R.W)}×${f1(R.H)}×${R.incl?f1(R.Db)+'/'+f1(R.Dt):f1(R.Db)} cm · MDF ${S.t} mm · Duto ${DUCTS[S.duct].name} · Vol. líquido ${f1(netTot)} L · Fb ${f1(R.fbReal)} Hz`;
+  const m2p=R.m2*1.15, SH=SHEET(), sheet=SH.w*SH.h;
+  $('planFoot').innerHTML=kpi(L3('Área MDF líquida','Net MDF area','Área MDF neta'),sqU(R.m2).split(' ')[0],IMP()?'ft²':'m²')+kpi(L3('Com +15% perda','With +15% waste','Con +15% de pérdida'),sqU(m2p).split(' ')[0],IMP()?'ft²':'m²',`MDF ${mdfU(S.t)}`)+kpi(L3(`Chapas ${SH.lbl}`,`${SH.lbl} sheets`,`Tableros ${SH.lbl}`),nf(m2p/sheet,2),'',L3(`≈ ${Math.ceil(m2p/sheet*2)/2} chapa(s) (sem otimizar encaixe)`,`≈ ${Math.ceil(m2p/sheet*2)/2} sheet(s) (not nesting-optimized)`,`≈ ${Math.ceil(m2p/sheet*2)/2} tablero(s) (sin optimizar encaje)`));
+  $('planNotes').innerHTML=L3(
+   `<div>• Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Medidas já descontam a espessura de ${mdfU(S.t)}.</div><div>• Todas as juntas com cola + parafuso e vedação (cola PU/silicone). Divisórias e duto têm de ficar herméticos.</div>${R.incl?`<div>• Chanfros: base, tampo e fundo levam bordas a ${f1(Math.abs(R.th*180/Math.PI))}° para acompanhar a inclinação. A cota B indica a face maior.</div>`:''}<div>• Sintonia real é teórica — confirme com gerador de tom/medição de impedância antes de fechar a caixa.</div>`,
+   `<div>• Assembly: full-size side panels; bottom and top between the sides; front and back between bottom and top. Dimensions already account for the ${mdfU(S.t)} thickness.</div><div>• Every joint glued + screwed and sealed (PU glue/silicone). Dividers and port must be airtight.</div>${R.incl?`<div>• Bevels: bottom, top and back get edges at ${f1(Math.abs(R.th*180/Math.PI))}° to follow the slant. Dimension B is the larger face.</div>`:''}<div>• Actual tuning is theoretical — confirm with a tone generator/impedance sweep before closing the box.</div>`,
+   `<div>• Montaje: laterales enteros; base y tapa entre laterales; frente y fondo entre base y tapa. Las medidas ya descuentan el espesor de ${mdfU(S.t)}.</div><div>• Todas las juntas con cola + tornillo y sellado (cola PU/silicona). Divisores y ducto deben quedar herméticos.</div>${R.incl?`<div>• Biseles: base, tapa y fondo llevan bordes a ${f1(Math.abs(R.th*180/Math.PI))}° para seguir la inclinación. La cota B indica la cara mayor.</div>`:''}<div>• La sintonía real es teórica — confírmala con generador de tonos/medición de impedancia antes de cerrar la caja.</div>`);
+  $('printHead').textContent=`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}" · ${stName(S.style)} · ${dimsLine(R)} · MDF ${mdfU(S.t)} · ${ductName(S.duct)} · ${L3('Vol. líquido','Net vol.','Vol. neto')} ${volU(netTot)} · Fb ${f1(R.fbReal)} Hz`;
 }
 function renderAll(){ if(S.sizeMode!=='manual'){ try{ autoSize(); }catch(e){ console.error(e); } } save(); renderSpk(); renderStyles(); renderDucts(); syncControls(); renderResults(); }
 
 /* eventos */
 document.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S[sg.dataset.key]=sg.dataset.num?+b.dataset.v:b.dataset.v; renderAll(); }));
-['W','H','D','Db','Dt','slotW','triA'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=num(e.target.value); if(S.sizeMode!=='manual'&&['slotW','triA'].includes(k)) renderAll(); else { save(); renderResults(); } }));
-['maxW','maxH','maxD'].forEach(k=>$(k).addEventListener('input',e=>{ S[k]=String(e.target.value).trim(); renderAll(); }));
+LEN_FIELDS.forEach(k=>$(k).addEventListener('input',e=>{ S[k]=toCm(num(e.target.value)); if(S.sizeMode!=='manual'&&['slotW','triA'].includes(k)) renderAll(); else { save(); renderResults(); } }));
+['maxW','maxH','maxD'].forEach(k=>$(k).addEventListener('input',e=>{ const v=num(e.target.value); S[k]=v>0?toCm(v):''; renderAll(); }));
 $('fb').addEventListener('input',e=>{ S.fb=num(e.target.value); S.fbManual=true; save(); renderResults(); });
 $('fbReset').onclick=()=>{ S.fbManual=false; refreshFb(); renderAll(); };
 /* ===================== DIMENSIONAMENTO INTELIGENTE ===================== */
@@ -876,24 +962,27 @@ function autoSize(){
   let H=Math.ceil(fl+5+2*t+(S.duct==='round'?ROUND_D[S.roundD]+3:0));
   let W=Math.ceil(n*(fl+3)+(slot?(useT?sw+2*t+1:(divided?2:1)*(sw+t+1)):0)+2*t+(divided?t:0));
   const H0=H,W0=W, notes=[];
-  if(H>MH){ H=MH; notes.push('altura reduzida para caber na mala'); }
-  if(W>MW){ W=MW; notes.push('largura limitada pela mala'); }
+  if(H>MH){ H=MH; notes.push(L3('altura reduzida para caber na mala','height reduced to fit the trunk','altura reducida para caber en el maletero')); }
+  if(W>MW){ W=MW; notes.push(L3('largura limitada pela mala','width limited by the trunk','ancho limitado por el maletero')); }
   S.H=H; S.W=W;
   const incl=S.shape==='incl';
   const setD=d=>{ if(incl){ S.Db=d; S.Dt=Math.round(d*0.7*2)/2; } else S.D=d; };
   const setW=w=>{ S.W=w; };
   const dMax=Math.min(MD,150);
   let ok=solveDim(setD,12,dMax,target);
-  if(!ok){ setD(dMax); if(W<Math.min(MW,250)){ ok=solveDim(setW,W,Math.min(MW,250),target); if(!ok) setW(Math.min(MW,250)); if(S.W>W) notes.push('largura aumentada para compensar'); } }
+  if(!ok){ setD(dMax); if(W<Math.min(MW,250)){ ok=solveDim(setW,W,Math.min(MW,250),target); if(!ok) setW(Math.min(MW,250)); if(S.W>W) notes.push(L3('largura aumentada para compensar','width increased to compensate','ancho aumentado para compensar')); } }
   const v=netNow();
   const D=incl?S.Db:S.D;
   const malaTxt=[isFinite(MW)?f1(MW):null,isFinite(MH)?f1(MH):null,isFinite(MD)?f1(MD):null];
   const hasMax=malaTxt.some(x=>x);
   let cls='ok', txt;
-  if(H<fl+2*t){ cls='red'; txt=`⚠ O falante (aba ≈ ${f1(fl)} cm) não cabe na altura máxima de ${f1(MH)} cm.`; }
-  else if(v==null){ cls='red'; txt='⚠ Não foi possível dimensionar com estes limites.'; }
-  else if(!ok&&v<target*0.95){ cls=''; txt=`O espaço da mala limita a caixa a ${f1(S.W)} × ${f1(S.H)} × ${f1(D)} cm → ${f1(v)} L (ideal ${target} L). Vai funcionar, com um pouco menos de grave.`; }
-  else { txt=`✓ Caixa otimizada com ${f1(S.W)} × ${f1(S.H)} × ${f1(D)} cm (${f1(v)} L líquidos · ideal ${target} L)`+(hasMax?` — cabe perfeitamente ${isFinite(MW)&&MW>S.W?`nos ${f1(MW)} cm de largura`:'no espaço'} da tua mala`:'')+(notes.length?` · ${notes.join(', ')}`:'')+'.'; }
+  if(H<fl+2*t){ cls='red'; txt=L3(`⚠ O falante (aba ≈ ${lenU(fl)}) não cabe na altura máxima de ${lenU(MH)}.`,`⚠ The speaker (flange ≈ ${lenU(fl)}) does not fit the max height of ${lenU(MH)}.`,`⚠ El altavoz (brida ≈ ${lenU(fl)}) no cabe en la altura máxima de ${lenU(MH)}.`); }
+  else if(v==null){ cls='red'; txt=L3('⚠ Não foi possível dimensionar com estes limites.','⚠ Could not size the box within these limits.','⚠ No fue posible dimensionar con estos límites.'); }
+  else if(!ok&&v<target*0.95){ cls=''; { const dd=`${lenN(S.W)} × ${lenN(S.H)} × ${lenU(D)}`; txt=L3(`O espaço da mala limita a caixa a ${dd} → ${volU(v)} (ideal ${volU(target)}). Vai funcionar, com um pouco menos de grave.`,`Trunk space limits the box to ${dd} → ${volU(v)} (ideal ${volU(target)}). It will work, with a bit less bass.`,`El espacio del maletero limita la caja a ${dd} → ${volU(v)} (ideal ${volU(target)}). Funcionará, con un poco menos de grave.`); } }
+  else { const dd=`${lenN(S.W)} × ${lenN(S.H)} × ${lenU(D)}`, wfit=isFinite(MW)&&MW>S.W;
+    txt=L3(`✓ Caixa otimizada com ${dd} (${volU(v)} líquidos · ideal ${volU(target)})`+(hasMax?` — cabe perfeitamente ${wfit?`nos ${lenU(MW)} de largura`:'no espaço'} da tua mala`:''),
+      `✓ Box optimized at ${dd} (${volU(v)} net · ideal ${volU(target)})`+(hasMax?` — fits perfectly ${wfit?`in the ${lenU(MW)} width`:'in the space'} of your trunk`:''),
+      `✓ Caja optimizada con ${dd} (${volU(v)} netos · ideal ${volU(target)})`+(hasMax?` — cabe perfectamente ${wfit?`en los ${lenU(MW)} de ancho`:'en el espacio'} de tu maletero`:''))+(notes.length?` · ${notes.join(', ')}`:'')+'.'; }
   S.autoMsg={cls,txt};
 }
 function fitBoxToTS(){
@@ -901,9 +990,9 @@ function fitBoxToTS(){
   const incl=S.shape==='incl', diff=incl?num(S.Db)-num(S.Dt):0, orig=incl?S.Db:S.D, origT=S.Dt;
   const setD=d=>{ if(incl){ S.Db=d; S.Dt=d-diff; } else S.D=d; };
   const ok=solveDim(setD,10+Math.max(0,diff),250,target);
-  if(!ok){ if(incl){ S.Db=orig; S.Dt=origT; } else S.D=orig; renderAll(); toast(`Não dá para chegar a ${target} L só pela profundidade — ajuste largura/altura.`); return; }
+  if(!ok){ if(incl){ S.Db=orig; S.Dt=origT; } else S.D=orig; renderAll(); toast(L3(`Não dá para chegar a ${volU(target)} só pela profundidade — ajuste largura/altura.`,`Can't reach ${volU(target)} with depth alone — adjust width/height.`,`No se llega a ${volU(target)} solo con la profundidad — ajusta ancho/alto.`)); return; }
   // se ficou maior do que o necessário mesmo no mínimo, avisa
-  renderAll(); const R=LAST; if(R&&!R.err) toast(`Profundidade ajustada para ${f1(incl?S.Db:S.D)} cm → ${f1(R.Vnet*R.nCh/1000)} L líquidos (ideal ${target} L).`);
+  renderAll(); const R=LAST; if(R&&!R.err) toast(L3(`Profundidade ajustada para ${lenU(incl?S.Db:S.D)} → ${volU(R.Vnet*R.nCh/1000)} líquidos (ideal ${volU(target)}).`,`Depth adjusted to ${lenU(incl?S.Db:S.D)} → ${volU(R.Vnet*R.nCh/1000)} net (ideal ${volU(target)}).`,`Profundidad ajustada a ${lenU(incl?S.Db:S.D)} → ${volU(R.Vnet*R.nCh/1000)} netos (ideal ${volU(target)}).`));
 }
 $('btnFitTS').onclick=fitBoxToTS;
 $('warns').addEventListener('click',e=>{ if(e.target&&e.target.id==='btnFixVol') fitBoxToTS(); });
@@ -920,11 +1009,12 @@ $('mClose').onclick=$('mCancel').onclick=()=>modal.classList.remove('show');
 $('fNew').addEventListener('submit',e=>{ e.preventDefault(); const fd=new FormData(e.target); const o={};
   ['brand','model'].forEach(k=>o[k]=String(fd.get(k)||'').trim());
   ['inch','cut','mag','fs','vas','qts','xmax'].forEach(k=>o[k]=num(fd.get(k)));
-  if(!o.brand||!o.model){ $('fErr').textContent='Preencha marca e modelo.'; return; }
-  if(['cut','mag','fs','vas','qts','xmax'].some(k=>!(o[k]>0))){ $('fErr').textContent='Todos os parâmetros devem ser maiores que zero.'; return; }
-  if(o.qts>2||o.fs>300||o.cut>60){ $('fErr').textContent='Valores fora do esperado — confira Qts, Fs e furo.'; return; }
+  o.cut=toCm(o.cut); o.mag=toL(o.mag); o.vas=toL(o.vas);
+  if(!o.brand||!o.model){ $('fErr').textContent=L3('Preencha marca e modelo.','Fill in brand and model.','Completa marca y modelo.'); return; }
+  if(['cut','mag','fs','vas','qts','xmax'].some(k=>!(o[k]>0))){ $('fErr').textContent=L3('Todos os parâmetros devem ser maiores que zero.','All parameters must be greater than zero.','Todos los parámetros deben ser mayores que cero.'); return; }
+  if(o.qts>2||o.fs>300||o.cut>60){ $('fErr').textContent=L3('Valores fora do esperado — confira Qts, Fs e furo.','Values out of range — check Qts, Fs and cutout.','Valores fuera de lo esperado — revisa Qts, Fs y agujero.'); return; }
   o.id='c'+Date.now(); custom.push(o); LS.set('tsp_custom',custom); S.spkId=o.id; S.fbManual=false; refreshFb();
-  modal.classList.remove('show'); e.target.reset(); renderAll(); toast('Falante salvo neste navegador.'); });
+  modal.classList.remove('show'); e.target.reset(); renderAll(); toast(L3('Falante salvo neste navegador.','Speaker saved in this browser.','Altavoz guardado en este navegador.')); });
 // print / copy
 function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',4500); }
 function prepPrint(){
@@ -939,47 +1029,65 @@ window.addEventListener('afterprint',unprepPrint);
 const PDF_MAP={'→':'->','≈':'~','⚠':'!','✓':'','✹':'','◉':'','◎':'','♪':'','≥':'>=','≤':'<=','−':'-','↺':'','—':'-','–':'-','“':'"','”':'"','‘':"'",'’':"'",'•':'·','…':'...'};
 function pdfTxt(s){ return String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/[→≈⚠✓✹◉◎♪≥≤−↺—–“”‘’•…]/g,c=>PDF_MAP[c]).replace(/[^\x00-\xFF]/g,'').replace(/\s+/g,' ').trim(); }
 /* ===================== MONTAGEM: peças, instruções e parafusos por passo ===================== */
-const SCREW={15:'3,5 × 40 mm',16:'3,5 × 40 mm',18:'4,0 × 45 mm',20:'4,0 × 50 mm'};
+const SCREW_M={15:'3,5 × 40 mm',16:'3,5 × 40 mm',18:'4,0 × 45 mm',20:'4,0 × 50 mm'};
+const SCREW_I={15:'#6 × 1-1/2"',16:'#6 × 1-1/2"',18:'#8 × 1-3/4"',20:'#8 × 2"'};
+const scrw=(mm,inch)=>IMP()?inch:(LANG==='en'?mm.replace(/,/g,'.'):mm);
 const nS=len=>len>0?Math.ceil(len/12)+1:0;   // 1 parafuso a cada ~12 cm + 1
-function stepOfPart(name){ if(/^Base/.test(name)) return 1; if(/^(Fundo|Lateral)/.test(name)) return 2; if(/^(Divis|Duto|Tubo)/.test(name)) return 3; if(/^Quebra/.test(name)) return 4; if(/^Frente/.test(name)) return 5; if(/^Tampo/.test(name)) return 6; return 3; }
+const STEP_OF={base:1,back:2,side:2,div:3,ductA:3,ductB:3,tri:3,tube:3,brace:4,front:5,top:6};
+function stepOfPart(p){ return STEP_OF[p.key]||3; }
 function assemblyPlan(R){
-  const t=R.t, sc=SCREW[S.t]||'4,0 × 45 mm', g=R.g, P=R.P;
+  const t=R.t, sc=IMP()?(SCREW_I[S.t]||'#8 × 1-3/4"'):scrw(SCREW_M[S.t]||'4,0 × 45 mm'), g=R.g, P=R.P;
   const baseD=Math.max(R.Db,R.Db-t*R.tn), topD=Math.max(R.Dt,R.Dt+t*R.tn), Wi=R.W-2*t;
   const steps=[1,2,3,4,5,6].map(()=>({parts:[],how:[],fix:[],n:0}));
-  R.parts.forEach(p=>steps[stepOfPart(p.name)-1].parts.push(`${p.q}× ${p.name}: ${f1(p.a)} × ${p.bTxt||f1(p.b)} cm`));
-  R.extras.forEach(p=>steps[stepOfPart(p.name)-1].parts.push(`${p.q}× ${p.name}: ${f1(p.a)} cm`));
+  R.parts.forEach(p=>steps[stepOfPart(p)-1].parts.push(`${p.q}× ${p.name}: ${lenN(p.a)} × ${p.bTxt||lenN(p.b)} ${uL()}`));
+  R.extras.forEach(p=>steps[stepOfPart(p)-1].parts.push(`${p.q}× ${p.name}: ${lenU(p.a)}`));
   const nDiv=R.divided?1:0;
   const slotPanels=R.slotType?R.nCh*(R.useT?2:1):0;
+  const SCR=L3('parafusos','screws','tornillos'), UN=L3('un.','pcs','u.');
+  const drill=IMP()?'1/8"':'3 mm';
   // passo 1
-  steps[0].how=['Coloque a base sobre uma superfície plana e limpa.','Marque a lápis a linha das laterais (a '+f1(t)+' cm de cada borda) e a posição do fundo.', 'Confira as diagonais da peça: devem ser iguais (peça no esquadro).'];
-  steps[0].fix=['Ainda não leva parafusos.','Deixe a broca de 3 mm e o escareador prontos.'];
+  steps[0].how=L3(['Coloque a base sobre uma superfície plana e limpa.',`Marque a lápis a linha das laterais (a ${lenU(t)} de cada borda) e a posição do fundo.`,'Confira as diagonais da peça: devem ser iguais (peça no esquadro).'],
+    ['Lay the bottom panel on a flat, clean surface.',`Pencil-mark the side panel lines (${lenU(t)} from each edge) and the back panel position.`,'Check the diagonals: they must be equal (panel square).'],
+    ['Coloca la base sobre una superficie plana y limpia.',`Marca a lápiz la línea de los laterales (a ${lenU(t)} de cada borde) y la posición del fondo.`,'Revisa las diagonales: deben ser iguales (pieza a escuadra).']);
+  steps[0].fix=L3(['Ainda não leva parafusos.',`Deixe a broca de ${drill} e o escareador prontos.`],['No screws yet.',`Have the ${drill} drill bit and countersink ready.`],['Todavía no lleva tornillos.',`Deja lista la broca de ${drill} y el avellanador.`]);
   // passo 2
   const s2=nS(Wi)+2*(nS(baseD)+nS(R.Hi/R.cs)); steps[1].n=s2;
-  steps[1].how=['Passe cola PVA D3 na borda inferior do fundo e apoie-o sobre a base.','Encoste as laterais por fora, segurando com grampos; use o esquadro para garantir 90°.','Faça pré-furo com broca de 3 mm a 1,5 cm da borda para o MDF não rachar.','Limpe o excesso de cola com pano húmido.'];
-  steps[1].fix=[`~${s2} parafusos ${sc}`,`Base→fundo: ${nS(Wi)} un.`,`Cada lateral: ${nS(baseD)} na base + ${nS(R.Hi/R.cs)} no fundo`,'Espaçamento ~12 cm, a 5 cm dos cantos.'];
+  steps[1].how=L3(['Passe cola PVA D3 na borda inferior do fundo e apoie-o sobre a base.','Encoste as laterais por fora, segurando com grampos; use o esquadro para garantir 90°.',`Faça pré-furo com broca de ${drill} a ${lenU(1.5)} da borda para o MDF não rachar.`,'Limpe o excesso de cola com pano húmido.'],
+    ['Apply PVA (D3) wood glue to the lower edge of the back panel and set it on the bottom.','Fit the side panels on the outside, holding them with clamps; use a square to ensure 90°.',`Pre-drill with a ${drill} bit ${lenU(1.5)} from the edge so the MDF doesn't split.`,'Wipe off excess glue with a damp cloth.'],
+    ['Aplica cola PVA D3 en el borde inferior del fondo y apóyalo sobre la base.','Coloca los laterales por fuera, sujetándolos con sargentos; usa la escuadra para garantizar 90°.',`Haz pre-agujero con broca de ${drill} a ${lenU(1.5)} del borde para que el MDF no se raje.`,'Limpia el exceso de cola con un paño húmedo.']);
+  steps[1].fix=[`~${s2} ${SCR} ${sc}`,L3(`Base→fundo: ${nS(Wi)} un.`,`Bottom→back: ${nS(Wi)} pcs`,`Base→fondo: ${nS(Wi)} u.`),L3(`Cada lateral: ${nS(baseD)} na base + ${nS(R.Hi/R.cs)} no fundo`,`Each side: ${nS(baseD)} into the bottom + ${nS(R.Hi/R.cs)} into the back`,`Cada lateral: ${nS(baseD)} en la base + ${nS(R.Hi/R.cs)} en el fondo`),L3(`Espaçamento ~${lenU(12,0)}, a ${lenU(5,0)} dos cantos.`,`Spacing ~${lenU(12,0)}, ${lenU(5,0)} from the corners.`,`Separación ~${lenU(12,0)}, a ${lenU(5,0)} de las esquinas.`)];
   // passo 3
   let s3=0; const how3=[], fix3=[];
-  if(nDiv){ const d=nDiv*(nS(R.dBot)+nS(R.Hi)); s3+=d; how3.push(`Cole ${nDiv>1?'as divisórias':'a divisória'} na posição marcada, no esquadro com a base.`); fix3.push(`Divisória(s): ${d} un. (pela base e pelo fundo)`); }
+  if(nDiv){ const d=nDiv*(nS(R.dBot)+nS(R.Hi)); s3+=d; how3.push(L3('Cole a divisória na posição marcada, no esquadro com a base.','Glue the divider at the marked position, square to the bottom.','Pega el divisor en la posición marcada, a escuadra con la base.')); fix3.push(L3(`Divisória: ${d} un. (pela base e pelo fundo)`,`Divider: ${d} pcs (through bottom and back)`,`Divisor: ${d} u. (por la base y el fondo)`)); }
   if(R.slotType){ const a=slotPanels*nS(g.pA)+(g.bent?slotPanels*nS(g.pB):0); s3+=a;
-    how3.push(`Monte ${slotPanels>1?'as paredes':'a parede'} do duto régua: ${f1(g.pA)} cm a partir da frente${g.bent?` + dobra de ${f1(g.pB)} cm paralela ao fundo`:''}; abertura de ${f1(P.w)} cm.`);
-    fix3.push(`Paredes do duto: ${a} un. (por baixo, através da base)`); }
-  if(P.type==='round'){ how3.push(`Corte ${P.nP*R.nCh} tubo(s) PVC Ø${S.roundD}" com ${f1(R.Lact)} cm; serão colados no furo da frente no passo 5.`); fix3.push('Tubos: sem parafusos — cola PU ou epóxi.'); }
-  if(P.type==='tri'){ const a=P.nP*R.nCh*nS(R.Lact-t); s3+=a; how3.push(`Cole as tampas a 45° nos cantos formando triângulos de cateto ${f1(P.a)} cm.`); fix3.push(`Tampas triangulares: ${a} un. 3,5 × 30 mm`); }
-  how3.push('Vede por dentro todas as juntas com um cordão de silicone/massa — ar a vazar = sintonia errada.');
-  if(!how3.length) how3.push('Sem peças internas nesta configuração.');
-  steps[2].how=how3; steps[2].fix=fix3.length?[`~${s3} parafusos ${sc}`].concat(fix3):['Sem parafusos neste passo.']; steps[2].n=s3;
+    how3.push(L3(`Monte ${slotPanels>1?'as paredes':'a parede'} do duto régua: ${lenU(g.pA)} a partir da frente${g.bent?` + dobra de ${lenU(g.pB)} paralela ao fundo`:''}; abertura de ${lenU(P.w)}.`,
+      `Build the slot port wall${slotPanels>1?'s':''}: ${lenU(g.pA)} from the front${g.bent?` + ${lenU(g.pB)} bend parallel to the back`:''}; opening ${lenU(P.w)}.`,
+      `Monta ${slotPanels>1?'las paredes':'la pared'} del ducto laberinto: ${lenU(g.pA)} desde el frente${g.bent?` + codo de ${lenU(g.pB)} paralelo al fondo`:''}; abertura de ${lenU(P.w)}.`));
+    fix3.push(L3(`Paredes do duto: ${a} un. (por baixo, através da base)`,`Port walls: ${a} pcs (from below, through the bottom)`,`Paredes del ducto: ${a} u. (por debajo, a través de la base)`)); }
+  if(P.type==='round'){ how3.push(L3(`Corte ${P.nP*R.nCh} tubo(s) PVC Ø${S.roundD}" com ${lenU(R.Lact)}; serão colados no furo da frente no passo 5.`,`Cut ${P.nP*R.nCh} PVC tube(s) Ø${S.roundD}" to ${lenU(R.Lact)}; they get glued into the front holes in step 5.`,`Corta ${P.nP*R.nCh} tubo(s) PVC Ø${S.roundD}" a ${lenU(R.Lact)}; se pegan en el agujero del frente en el paso 5.`)); fix3.push(L3('Tubos: sem parafusos — cola PU ou epóxi.','Tubes: no screws — PU glue or epoxy.','Tubos: sin tornillos — cola PU o epoxi.')); }
+  if(P.type==='tri'){ const a=P.nP*R.nCh*nS(R.Lact-t); s3+=a; how3.push(L3(`Cole as tampas a 45° nos cantos formando triângulos de cateto ${lenU(P.a)}.`,`Glue the 45° covers in the corners forming triangles with ${lenU(P.a)} legs.`,`Pega las tapas a 45° en las esquinas formando triángulos de cateto ${lenU(P.a)}.`)); fix3.push(L3(`Tampas triangulares: ${a} un. `,`Triangular covers: ${a} pcs `,`Tapas triangulares: ${a} u. `)+scrw('3,5 × 30 mm','#6 × 1-1/4"')); }
+  how3.push(L3('Vede por dentro todas as juntas com um cordão de silicone/massa — ar a vazar = sintonia errada.','Seal every internal joint with a bead of silicone/sealant — air leaks = wrong tuning.','Sella por dentro todas las juntas con un cordón de silicona/masilla — fugas de aire = sintonía errónea.'));
+  steps[2].how=how3; steps[2].fix=fix3.length?[`~${s3} ${SCR} ${sc}`].concat(fix3):[L3('Sem parafusos neste passo.','No screws in this step.','Sin tornillos en este paso.')]; steps[2].n=s3;
   // passo 4
   const nb=R.braceN*R.nCh; steps[3].n=nb*2;
-  steps[3].how=nb?['Cole os quebra-cantos 7×7 cm nas arestas verticais internas.','Pressione 1 minuto e retire o excesso de cola.','Reforçam a caixa contra vibração e ajudam na vedação dos cantos.']:['Configuração sem quebra-cantos — pule este passo.','Mesmo assim, vede todos os cantos internos com silicone.'];
-  steps[3].fix=nb?[`${nb*2} parafusos 3,5 × 25 mm (2 por reforço)`,'Ou pregos/grampos de pressão enquanto a cola seca.']:['Sem parafusos.'];
+  steps[3].how=nb?L3([`Cole os quebra-cantos ${lenN(7)}×${lenU(7)} nas arestas verticais internas.`,'Pressione 1 minuto e retire o excesso de cola.','Reforçam a caixa contra vibração e ajudam na vedação dos cantos.'],
+      [`Glue the ${lenN(7)}×${lenU(7)} corner braces onto the internal vertical edges.`,'Press for 1 minute and remove excess glue.','They stiffen the box against vibration and help seal the corners.'],
+      [`Pega los refuerzos de ${lenN(7)}×${lenU(7)} en las aristas verticales internas.`,'Presiona 1 minuto y retira el exceso de cola.','Refuerzan la caja contra la vibración y ayudan a sellar las esquinas.'])
+    :L3(['Configuração sem quebra-cantos — pule este passo.','Mesmo assim, vede todos os cantos internos com silicone.'],['No corner braces in this setup — skip this step.','Still, seal all internal corners with silicone.'],['Configuración sin refuerzos — salta este paso.','Aun así, sella todas las esquinas internas con silicona.']);
+  steps[3].fix=nb?[L3(`${nb*2} parafusos ${scrw('3,5 × 25 mm','#6 × 1"')} (2 por reforço)`,`${nb*2} screws ${scrw('3,5 × 25 mm','#6 × 1"')} (2 per brace)`,`${nb*2} tornillos ${scrw('3,5 × 25 mm','#6 × 1"')} (2 por refuerzo)`),L3('Ou pregos/grampos de pressão enquanto a cola seca.','Or brad nails/clamps while the glue dries.','O clavos/sargentos de presión mientras seca la cola.')]:[L3('Sem parafusos.','No screws.','Sin tornillos.')];
   // passo 5
   const s5=2*nS(R.Hi)+nS(Wi)+nDiv*nS(R.Hi)+slotPanels*nS(R.Hi); steps[4].n=s5;
-  steps[4].how=[`Corte o(s) furo(s) do falante com Ø ${f1(R.spk.cut)} cm ANTES de montar a frente.`,'Passe cola nas bordas que tocam a frente e encaixe-a entre base e laterais.',(R.slotType?'Deixe a abertura do duto livre e alinhada com a parede do duto. ':'')+(P.type==='round'?'Cole os tubos PVC rentes à face da frente. ':'')+'Confira o esquadro.','Vede por dentro o contorno da frente.'];
-  steps[4].fix=[`~${s5} parafusos ${sc}`,`Pelas laterais: ${2*nS(R.Hi)} · pela base: ${nS(Wi)}`].concat(nDiv?[`Nas divisórias: ${nDiv*nS(R.Hi)}`]:[]).concat(slotPanels?[`Na parede do duto: ${slotPanels*nS(R.Hi)}`]:[]);
+  steps[4].how=[L3(`Corte o(s) furo(s) do falante com Ø ${lenU(R.spk.cut)} ANTES de montar a frente.`,`Cut the speaker hole(s) at Ø ${lenU(R.spk.cut)} BEFORE fitting the front baffle.`,`Corta el/los agujero(s) del altavoz con Ø ${lenU(R.spk.cut)} ANTES de montar el frente.`),
+    L3('Passe cola nas bordas que tocam a frente e encaixe-a entre base e laterais.','Glue the edges that touch the baffle and fit it between bottom and sides.','Aplica cola en los bordes que tocan el frente y encájalo entre base y laterales.'),
+    (R.slotType?L3('Deixe a abertura do duto livre e alinhada com a parede do duto. ','Keep the port opening clear and aligned with the port wall. ','Deja la abertura del ducto libre y alineada con su pared. '):'')+(P.type==='round'?L3('Cole os tubos PVC rentes à face da frente. ','Glue the PVC tubes flush with the baffle face. ','Pega los tubos PVC a ras de la cara frontal. '):'')+L3('Confira o esquadro.','Check for square.','Revisa la escuadra.'),
+    L3('Vede por dentro o contorno da frente.','Seal the inside perimeter of the baffle.','Sella por dentro el contorno del frente.')];
+  steps[4].fix=[`~${s5} ${SCR} ${sc}`,L3(`Pelas laterais: ${2*nS(R.Hi)} · pela base: ${nS(Wi)}`,`Through the sides: ${2*nS(R.Hi)} · through the bottom: ${nS(Wi)}`,`Por los laterales: ${2*nS(R.Hi)} · por la base: ${nS(Wi)}`)].concat(nDiv?[L3(`Na divisória: ${nDiv*nS(R.Hi)}`,`Into the divider: ${nDiv*nS(R.Hi)}`,`En el divisor: ${nDiv*nS(R.Hi)}`)]:[]).concat(slotPanels?[L3(`Na parede do duto: ${slotPanels*nS(R.Hi)}`,`Into the port wall: ${slotPanels*nS(R.Hi)}`,`En la pared del ducto: ${slotPanels*nS(R.Hi)}`)]:[]);
   // passo 6
   const s6=2*nS(topD)+2*nS(Wi)+nDiv*nS(R.dTop)+slotPanels*(nS(g.pA)+(g.bent?nS(g.pB):0)); steps[5].n=s6;
-  steps[5].how=['Faça a vedação interna final antes de fechar (depois não há acesso).','Cole todas as bordas superiores e assente o tampo.','Pré-fure com broca 3 mm, escareie e aparafuse.','Teste: com o falante montado, não deve haver ar a sair pelas juntas.'];
-  steps[5].fix=[`~${s6} parafusos ${sc}`,`Laterais: ${2*nS(topD)} · frente + fundo: ${2*nS(Wi)}`].concat(nDiv||slotPanels?['Também nas divisórias/paredes do duto.']:[]);
+  steps[5].how=L3(['Faça a vedação interna final antes de fechar (depois não há acesso).','Cole todas as bordas superiores e assente o tampo.',`Pré-fure com broca ${drill}, escareie e aparafuse.`,'Teste: com o falante montado, não deve haver ar a sair pelas juntas.'],
+    ['Do the final internal sealing before closing (no access afterwards).','Glue all top edges and seat the top panel.',`Pre-drill with a ${drill} bit, countersink and screw.`,'Test: with the speaker mounted, no air should escape through the joints.'],
+    ['Haz el sellado interno final antes de cerrar (después no hay acceso).','Pega todos los bordes superiores y asienta la tapa.',`Pre-agujerea con broca de ${drill}, avellana y atornilla.`,'Prueba: con el altavoz montado, no debe salir aire por las juntas.']);
+  steps[5].fix=[`~${s6} ${SCR} ${sc}`,L3(`Laterais: ${2*nS(topD)} · frente + fundo: ${2*nS(Wi)}`,`Sides: ${2*nS(topD)} · front + back: ${2*nS(Wi)}`,`Laterales: ${2*nS(topD)} · frente + fondo: ${2*nS(Wi)}`)].concat(nDiv||slotPanels?[L3('Também nas divisórias/paredes do duto.','Also into the divider/port walls.','También en divisores/paredes del ducto.')]:[]);
   const total=steps.reduce((a,s)=>a+s.n,0);
   return {steps,total,screw:sc};
 }
@@ -1003,10 +1111,10 @@ function cncParts(R){
   const poly=(name,pts)=>{ const q=pts.map(p=>[mm(p[0]),mm(p[1])]); const minx=Math.min(...q.map(p=>p[0])), miny=Math.min(...q.map(p=>p[1]));
     const r=q.map(p=>[p[0]-minx,p[1]-miny]); return {name,w:Math.max(...r.map(p=>p[0])),h:Math.max(...r.map(p=>p[1])),poly:r,holes:[]}; };
   R.parts.forEach(p=>{
-    if(/^Frente/.test(p.name)) return;
+    if(p.key==='front') return;
     for(let k=0;k<p.q;k++){
-      if(/^Lateral/.test(p.name)) out.push(poly(p.name,[[0,0],[R.Db,0],[R.Dt,H],[0,H]]));
-      else if(/^Divis/.test(p.name)) out.push(poly(p.name,[[0,0],[R.dBot,0],[R.dTop,R.Hi],[0,R.Hi]]));
+      if(p.key==='side') out.push(poly(p.name,[[0,0],[R.Db,0],[R.Dt,H],[0,H]]));
+      else if(p.key==='div') out.push(poly(p.name,[[0,0],[R.dBot,0],[R.dTop,R.Hi],[0,R.Hi]]));
       else out.push(rect(p.name,p.b,p.a));
     }
   });
@@ -1020,7 +1128,7 @@ function cncParts(R){
     const pts=frontOutline2D(xa,xb,tris,R.P.a||0,t,H).map(p=>[mm(p[0]-xa),mm(p[1]-t)]);
     const hs=holes.filter(hl=>{ const cx=hl.type==='c'?hl.x:hl.x+hl.w/2; return cx>xa&&cx<xb; })
       .map(hl=>hl.type==='c'?{type:'c',x:mm(hl.x-xa),y:mm(hl.y-t),r:mm(hl.r)}:{type:'r',x:mm(hl.x-xa),y:mm(hl.y-t),w:mm(hl.w),h:mm(hl.h)});
-    out.push({name:arr.length>1?`Frente ${i+1}/${arr.length}`:'Frente',w:mm(xb-xa),h:mm(R.H-2*t),poly:pts,holes:hs});
+    { const fn=L3('Frente','Front','Frente'); out.push({name:arr.length>1?`${fn} ${i+1}/${arr.length}`:fn,w:mm(xb-xa),h:mm(R.H-2*t),poly:pts,holes:hs}); }
   });
   return out;
 }
@@ -1041,151 +1149,172 @@ function nestParts(parts,SW=2750,SH=1850,G=15){
   return {placed,sheets:sheet+1,tooBig,SW,SH};
 }
 function buildDXF(R){
-  const N=v=>(Math.round(v*1000)/1000).toFixed(3);
+  const K=IMP()?1/25.4:1; const N=v=>(Math.round(v*K*1000)/1000).toFixed(3);
   const L=[]; const add=(...a)=>{ for(let i=0;i<a.length;i+=2){ L.push(String(a[i]),String(a[i+1])); } };
   const pl=(layer,pts)=>{ add(0,'POLYLINE',8,layer,66,1,70,1,10,'0.0',20,'0.0',30,'0.0'); pts.forEach(p=>add(0,'VERTEX',8,layer,10,N(p[0]),20,N(p[1]),30,'0.0')); add(0,'SEQEND',8,layer); };
   const ci=(layer,x,y,r)=>add(0,'CIRCLE',8,layer,10,N(x),20,N(y),30,'0.0',40,N(r));
   const tx=(layer,x,y,hgt,s)=>add(0,'TEXT',8,layer,10,N(x),20,N(y),30,'0.0',40,N(hgt),1,s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7E]/g,''));
-  const nest=nestParts(cncParts(R));
-  add(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,9,'$EXTMIN',10,'0.0',20,'0.0',30,'0.0',9,'$EXTMAX',10,N(nest.sheets*(nest.SW+300)),20,N(nest.SH),30,'0.0',0,'ENDSEC');
+  const nest=IMP()?nestParts(cncParts(R),2438.4,1219.2,12.7):nestParts(cncParts(R));
+  add(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,IMP()?1:4,9,'$EXTMIN',10,'0.0',20,'0.0',30,'0.0',9,'$EXTMAX',10,N(nest.sheets*(nest.SW+300)),20,N(nest.SH),30,'0.0',0,'ENDSEC');
   add(0,'SECTION',2,'TABLES');
   add(0,'TABLE',2,'LTYPE',70,1,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,'0.0',0,'ENDTAB');
   add(0,'TABLE',2,'LAYER',70,3);
   [['CORTE',1],['FUROS',5],['CHAPA',8]].forEach(l=>add(0,'LAYER',2,l[0],70,0,62,l[1],6,'CONTINUOUS'));
   add(0,'ENDTAB',0,'ENDSEC');
   add(0,'SECTION',2,'ENTITIES');
-  for(let s=0;s<nest.sheets;s++){ const ox=s*(nest.SW+300); pl('CHAPA',[[ox,0],[ox+nest.SW,0],[ox+nest.SW,nest.SH],[ox,nest.SH]]); tx('CHAPA',ox,nest.SH+20,25,`CHAPA ${s+1}/${nest.sheets} - MDF ${S.t} mm - 2750 x 1850 mm - TORRES SOUND PRO`); }
+  for(let s=0;s<nest.sheets;s++){ const ox=s*(nest.SW+300); pl('CHAPA',[[ox,0],[ox+nest.SW,0],[ox+nest.SW,nest.SH],[ox,nest.SH]]); tx('CHAPA',ox,nest.SH+20,25,`${L3('CHAPA','SHEET','TABLERO')} ${s+1}/${nest.sheets} - MDF ${IMP()?nf(S.t/25.4,2)+' in ('+S.t+' mm)':S.t+' mm'} - ${IMP()?'96 x 48 in (4x8 ft)':'2750 x 1850 mm'} - TORRES SOUND PRO`); }
   nest.placed.forEach(({p,ox,oy})=>{
     pl('CORTE',p.poly.map(q=>[q[0]+ox,q[1]+oy]));
     p.holes.forEach(hl=>{ if(hl.type==='c') ci('FUROS',hl.x+ox,hl.y+oy,hl.r); else pl('FUROS',[[hl.x+ox,hl.y+oy],[hl.x+hl.w+ox,hl.y+oy],[hl.x+hl.w+ox,hl.y+hl.h+oy],[hl.x+ox,hl.y+hl.h+oy]]); });
-    { const lab=`${p.name} ${Math.round(p.w)}x${Math.round(p.h)}`; tx('CHAPA',ox+8,oy+8,Math.max(4,Math.min(22,p.h/8,(p.w-16)/(lab.length*0.8))),lab); }
+    { const lab=IMP()?`${p.name} ${(p.w/25.4).toFixed(2)}x${(p.h/25.4).toFixed(2)} in`:`${p.name} ${Math.round(p.w)}x${Math.round(p.h)}`; tx('CHAPA',ox+8,oy+8,Math.max(4,Math.min(22,p.h/8,(p.w-16)/(lab.length*0.8))),lab); }
   });
   add(0,'ENDSEC',0,'EOF');
   return {text:L.join('\r\n')+'\r\n',nest};
 }
 async function exportDXF(){
-  const R=LAST; if(!R||R.err){ toast('Corrija os erros do projeto antes de exportar.'); return; }
-  let res; try{ res=buildDXF(R); }catch(e){ console.error(e); toast('Erro ao gerar o DXF: '+e.message); return; }
-  const info=`${res.nest.placed.length} peças em ${res.nest.sheets} chapa(s)`+(res.nest.tooBig.length?` · ⚠ maior que a chapa: ${res.nest.tooBig.join(', ')}`:'');
+  const R=LAST; if(!R||R.err){ toast(L3('Corrija os erros do projeto antes de exportar.','Fix the project errors before exporting.','Corrige los errores del proyecto antes de exportar.')); return; }
+  let res; try{ res=buildDXF(R); }catch(e){ console.error(e); toast(L3('Erro ao gerar o DXF: ','Error generating the DXF: ','Error al generar el DXF: ')+e.message); return; }
+  const info=L3(`${res.nest.placed.length} peças em ${res.nest.sheets} chapa(s)`,`${res.nest.placed.length} parts on ${res.nest.sheets} sheet(s)`,`${res.nest.placed.length} piezas en ${res.nest.sheets} tablero(s)`)+(res.nest.tooBig.length?` · ⚠ ${L3('maior que a chapa','larger than the sheet','mayor que el tablero')}: ${res.nest.tooBig.join(', ')}`:'')+(IMP()?' · inches':'');
   const inClaude=!!(window.claude&&window.claude.use);
   if(!inClaude){ // Netlify / navegador normal: descarrega o .dxf direto
     const blob=new Blob([res.text],{type:'application/dxf'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='TorresSound-CNC.dxf';
-    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); toast('DXF pronto ✓ '+info); return; }
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); toast(L3('DXF pronto ✓ ','DXF ready ✓ ','DXF listo ✓ ')+info); return; }
   let dl=null; try{ dl=await window.claude.use('downloads'); }catch(e){}
-  if(!dl){ toast('Download indisponível nesta vista.'); return; }
+  if(!dl){ toast(L3('Download indisponível nesta vista.','Download unavailable in this view.','Descarga no disponible en esta vista.')); return; }
   try{
     let data,name;
     if(window.JSZip){ const z=new JSZip(); z.file('TorresSound-CNC.dxf',res.text); data=await z.generateAsync({type:'blob'}); name='TorresSound-CNC.zip'; }
     else { data=res.text; name='TorresSound-CNC.dxf.txt'; }
-    await dl.save({filename:name,data}); toast('DXF pronto ✓ '+info+' (no app Claude vai dentro de um .zip)');
-  }catch(e){ const c=e&&e.code; toast(c==='declined'?'Download cancelado.':'Não foi possível salvar ('+(c||'erro')+').'); }
+    await dl.save({filename:name,data}); toast(L3('DXF pronto ✓ ','DXF ready ✓ ','DXF listo ✓ ')+info+L3(' (no app Claude vai dentro de um .zip)',' (inside a .zip in the Claude app)',' (en la app Claude va dentro de un .zip)'));
+  }catch(e){ const c=e&&e.code; toast(c==='declined'?L3('Download cancelado.','Download canceled.','Descarga cancelada.'):L3('Não foi possível salvar (','Could not save (','No se pudo guardar (')+(c||'error')+').'); }
 }
 
 async function buildPDF(){
-  const R=LAST; if(!R||R.err){ toast('Corrija os erros do projeto antes de exportar.'); return; }
-  const J=window.jspdf&&window.jspdf.jsPDF; if(!J){ toast('A biblioteca jsPDF não carregou — verifique a ligação e recarregue.'); return; }
-  if(!window.TS3D||window.TS3D.failed){ toast('Motor 3D indisponível — não dá para gerar as imagens dos passos.'); return; }
-  const btn=$('btnPrint'), old=btn.textContent; btn.disabled=true; btn.textContent='A gerar PDF…';
+  const R=LAST; if(!R||R.err){ toast(L3('Corrija os erros do projeto antes de exportar.','Fix the project errors before exporting.','Corrige los errores del proyecto antes de exportar.')); return; }
+  const J=window.jspdf&&window.jspdf.jsPDF; if(!J){ toast(L3('A biblioteca jsPDF não carregou — verifique a ligação e recarregue.','The jsPDF library did not load — check your connection and reload.','La librería jsPDF no cargó — revisa la conexión y recarga.')); return; }
+  if(!window.TS3D||window.TS3D.failed){ toast(L3('Motor 3D indisponível — não dá para gerar as imagens dos passos.','3D engine unavailable — cannot render the step images.','Motor 3D no disponible — no se pueden generar las imágenes de los pasos.')); return; }
+  const btn=$('btnPrint'), old=btn.textContent; btn.disabled=true; btn.textContent=L3('A gerar PDF…','Generating PDF…','Generando PDF…');
   try{
     await new Promise(r=>setTimeout(r,40));
     const imgs=window.TS3D.stepImages(1600,1100,true);
-    if(!imgs||imgs.length!==6) throw new Error('não foi possível renderizar os passos 3D');
-    const doc=new J({orientation:'portrait',unit:'mm',format:'a4'});
-    const M=12, PW=210, CW=186, sp=R.spk;
+    if(!imgs||imgs.length!==6) throw new Error(L3('não foi possível renderizar os passos 3D','could not render the 3D steps','no se pudieron renderizar los pasos 3D'));
+    const doc=new J({orientation:'portrait',unit:'mm',format:IMP()?'letter':'a4'});
+    const PH=IMP()?279.4:297;
+    const M=12, PW=IMP()?215.9:210, CW=PW-24, sp=R.spk, YB=PH-11;
     const net=R.Vnet*R.nCh/1000, per=R.Vnet/R.spkCh/1000;
-    const dimsTxt=`${f1(R.W)} × ${f1(R.H)} × ${R.incl?f1(R.Db)+' (base) / '+f1(R.Dt)+' (topo)':f1(R.Db)} cm`;
+    const dimsTxt=`${lenN(R.W)} × ${lenN(R.H)} × ${R.incl?lenN(R.Db)+L3(' (base) / ',' (bottom) / ',' (base) / ')+lenN(R.Dt)+L3(' (topo)',' (top)',' (arriba)'):lenN(R.Db)} ${uL()}`;
     const T=(x,y,s,o)=>doc.text(pdfTxt(s),x,y,o);
     const font=(sz,b,c)=>{ doc.setFontSize(sz); doc.setFont('helvetica',b?'bold':'normal'); doc.setTextColor(...(c||[20,20,20])); };
     const header=(title,sub)=>{ doc.setFillColor(17,21,27); doc.rect(0,0,PW,22,'F');
       font(19,true,[255,106,26]); T(M,11.5,'TORRES SOUND PRO');
-      font(9,false,[210,214,220]); T(M,17.5,sub); T(PW-M,17.5,new Date().toLocaleDateString('pt-PT'),{align:'right'});
+      font(9,false,[210,214,220]); T(M,17.5,sub); T(PW-M,17.5,new Date().toLocaleDateString(LOCALE()),{align:'right'});
       if(title){ font(9,true,[255,176,32]); T(PW-M,11.5,title,{align:'right'}); } };
     // ---------- PÁGINA 1
-    header('RESUMO & PLANO DE CORTE','Projeto de caixa automotiva');
+    header(L3('RESUMO & PLANO DE CORTE','SUMMARY & CUT LIST','RESUMEN & LISTA DE CORTES'),L3('Projeto de caixa dutada automotiva','Car audio ported enclosure design','Proyecto de caja ventilada automotriz'));
     let y=31;
-    font(11,true); T(M,y,`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}"  ·  ${R.st.name}`); y+=5.5;
+    font(11,true); T(M,y,`${S.n}× ${sp.brand} ${sp.model} ${sp.inch}"  ·  ${stName(S.style)}`); y+=5.5;
     font(9,false,[60,60,60]);
-    const l2=doc.splitTextToSize(pdfTxt(`Caixa ${dimsTxt} (externo) · MDF ${S.t} mm · ${R.incl?'traseira inclinada':'retangular'} · ${R.divided?'2 câmaras individuais':S.n===2?'câmara única':'1 câmara'} · Duto ${DUCTS[S.duct].name}`),CW);
+    const l2=doc.splitTextToSize(pdfTxt(L3(
+      `Caixa ${dimsTxt} (externo) · MDF ${mdfU(S.t)} · ${R.incl?'traseira inclinada':'retangular'} · ${R.divided?'2 câmaras individuais':S.n===2?'câmara única':'1 câmara'} · ${ductName(S.duct)}`,
+      `Box ${dimsTxt} (external) · MDF ${mdfU(S.t)} · ${R.incl?'slanted back':'rectangular'} · ${R.divided?'2 separate chambers':S.n===2?'single chamber':'1 chamber'} · ${ductName(S.duct)}`,
+      `Caja ${dimsTxt} (externo) · MDF ${mdfU(S.t)} · ${R.incl?'trasera inclinada':'rectangular'} · ${R.divided?'2 cámaras individuales':S.n===2?'cámara única':'1 cámara'} · ${ductName(S.duct)}`)),CW);
     doc.text(l2,M,y); y+=l2.length*4.2+3;
-    const kp=[['VOLUME LÍQUIDO',`${f1(net)} L`,`${f1(per)} L por falante`],['SINTONIA REAL',`${f1(R.fbReal)} Hz`,`desejada ${f1(R.fb)} Hz`],['COMPRIMENTO DO DUTO',`${f1(R.Lact)} cm`,`área ${f0(R.P.A)} cm²${R.g.bent?' · dobra 90°':''}`],['DSP (24 dB/8ª)',`HPF ${R.hpf} Hz`,`LPF ${f0(R.lpf)} Hz · Butterworth`]];
+    const kp=[[L3('VOLUME LÍQUIDO','NET VOLUME','VOLUMEN NETO'),volU(net),L3(`${volU(per)} por falante`,`${volU(per)} per speaker`,`${volU(per)} por altavoz`)],
+      [L3('SINTONIA REAL','TUNING FREQUENCY','SINTONÍA REAL'),`${f1(R.fbReal)} Hz`,L3(`desejada ${f1(R.fb)} Hz`,`target ${f1(R.fb)} Hz`,`deseada ${f1(R.fb)} Hz`)],
+      [L3('COMPRIMENTO DO DUTO','PORT LENGTH','LONGITUD DEL DUCTO'),lenU(R.Lact),`${L3('área','area','área')} ${areaU(R.P.A)}${R.g.bent?L3(' · dobra 90°',' · 90° bend',' · codo 90°'):''}`],
+      [L3('DSP (24 dB/8ª)','DSP (24 dB/oct)','DSP (24 dB/oct)'),`HPF ${R.hpf} Hz`,`LPF ${f0(R.lpf)} Hz · Butterworth`]];
     const bw=(CW-3*4)/4;
     kp.forEach((k,i)=>{ const x=M+i*(bw+4); doc.setDrawColor(200); doc.setFillColor(246,247,249); doc.roundedRect(x,y,bw,22,2,2,'FD');
       doc.setFillColor(255,106,26); doc.rect(x,y,1.2,22,'F');
       font(6.8,true,[110,110,110]); T(x+3.5,y+5,k[0]); font(14.5,true,[17,17,17]); T(x+3.5,y+13,k[1]); font(7,false,[90,90,90]); T(x+3.5,y+18.5,k[2]); });
     y+=27;
     // balanço (esq) e avisos (dir)
-    const yb=y; font(10,true); T(M,y,'Balanço de volume'); y+=5;
-    const bl=[['Interno bruto (caixa toda)',R.grossAll]];
-    if(R.divVol) bl.push(['- Divisórias',R.divVol]);
-    bl.push([`- Ímã/motor (${S.n}×)`,R.magCh*R.nCh]);
-    if(R.braceN) bl.push(['- Quebra-cantos',R.braceCh*R.nCh]);
-    bl.push(['- Duto (ar + madeira/tubo)',R.g.disp*R.nCh]);
+    const yb=y; font(10,true); T(M,y,L3('Balanço de volume','Volume breakdown','Balance de volumen')); y+=5;
+    const bl=[[L3('Interno bruto (caixa toda)','Gross internal (whole box)','Interno bruto (toda la caja)'),R.grossAll]];
+    if(R.divVol) bl.push([L3('- Divisórias','- Dividers','- Divisores'),R.divVol]);
+    bl.push([L3(`- Ímã/motor (${S.n}×)`,`- Driver displacement (${S.n}×)`,`- Imán/motor (${S.n}×)`),R.magCh*R.nCh]);
+    if(R.braceN) bl.push([L3('- Quebra-cantos','- Corner braces','- Refuerzos'),R.braceCh*R.nCh]);
+    bl.push([L3('- Duto (ar + madeira/tubo)','- Port (air + wood/tube)','- Ducto (aire + madera/tubo)'),R.g.disp*R.nCh]);
     font(8.5,false,[40,40,40]);
-    bl.forEach(b=>{ T(M,y,b[0]); T(M+86,y,f1(b[1]/1000)+' L',{align:'right'}); y+=4.3; });
-    doc.setDrawColor(150); doc.line(M,y-2.6,M+86,y-2.6); font(9,true); T(M,y+1,'Volume líquido livre'); T(M+86,y+1,f1(net)+' L',{align:'right'}); y+=6;
-    font(7.5,false,[90,90,90]); T(M,y,`Interno ${f1(R.Wi)} × ${f1(R.Hi)} × ${R.incl?f1(R.dBot)+'->'+f1(R.dTop):f1(R.dAvg)} cm · Ref. T/S (QB3): ~${f0(R.Vref)} L/falante`); y+=4;
+    bl.forEach(b=>{ T(M,y,b[0]); T(M+86,y,volU(b[1]/1000),{align:'right'}); y+=4.3; });
+    doc.setDrawColor(150); doc.line(M,y-2.6,M+86,y-2.6); font(9,true); T(M,y+1,L3('Volume líquido livre','Net volume','Volumen neto libre')); T(M+86,y+1,volU(net),{align:'right'}); y+=6;
+    font(7.5,false,[90,90,90]); T(M,y,`${L3('Interno','Internal','Interno')} ${lenN(R.Wi)} × ${lenN(R.Hi)} × ${R.incl?lenN(R.dBot)+'->'+lenN(R.dTop):lenN(R.dAvg)} ${uL()} · ${L3('Ref. T/S (QB3)','T/S ref. (QB3)','Ref. T/S (QB3)')}: ~${volU(R.Vref,IMP()?2:0)}/${L3('falante','speaker','altavoz')}`); y+=4;
     let ya=yb; const ax=M+96, aw=CW-96;
-    font(10,true); T(ax,ya,'Avisos'); ya+=5;
-    const ws=R.warns.length?R.warns:[['ok','Sem conflitos geométricos detetados.']];
+    font(10,true); T(ax,ya,L3('Avisos','Warnings','Avisos')); ya+=5;
+    const ws=R.warns.length?R.warns:[['ok',L3('Sem conflitos geométricos detetados.','No geometric conflicts detected.','Sin conflictos geométricos detectados.')]];
     ws.slice(0,6).forEach(w=>{ const ls=doc.splitTextToSize(pdfTxt(w[1]),aw-4); font(7.6,false,[40,40,40]);
       doc.setFillColor(...(w[0]==='red'?[239,68,68]:w[0]==='ok'?[34,197,94]:[245,176,32])); doc.rect(ax,ya-2.6,1,ls.length*3.4,'F');
       doc.text(ls,ax+2.5,ya); ya+=ls.length*3.4+1.8; });
     y=Math.max(y,ya)+4;
     // tabela do plano de corte
-    font(12,true); T(M,y,'Plano de corte'); font(8,false,[90,90,90]); T(PW-M,y,`medidas em cm · já descontada a espessura do MDF ${S.t} mm`,{align:'right'}); y+=3;
-    const cols=[{k:'Peça',x:M,w:58},{k:'Qtd',x:M+58,w:10},{k:'A',x:M+68,w:16},{k:'B',x:M+84,w:30},{k:'Observações',x:M+114,w:72}];
+    font(12,true); T(M,y,L3('Plano de corte','Cut list','Lista de cortes')); font(8,false,[90,90,90]); T(PW-M,y,L3(`medidas em ${uL()} · já descontada a espessura do MDF ${mdfU(S.t)}`,`dimensions in ${uL()} · ${mdfU(S.t)} MDF thickness already deducted`,`medidas en ${uL()} · ya descontado el espesor del MDF ${mdfU(S.t)}`),{align:'right'}); y+=3;
+    const cols=[{k:L3('Peça','Part','Pieza'),x:M,w:58},{k:L3('Qtd','Qty','Cant.'),x:M+58,w:10},{k:'A',x:M+68,w:16},{k:'B',x:M+84,w:30},{k:L3('Observações','Notes','Observaciones'),x:M+114,w:CW-114}];
     const thead=()=>{ doc.setFillColor(31,38,48); doc.rect(M,y,CW,6.5,'F'); font(7.5,true,[255,255,255]); cols.forEach(c=>T(c.x+1.5,y+4.4,c.k)); y+=6.5; };
     thead();
-    const rows=R.parts.map(p=>[p.name,String(p.q),f1(p.a),p.bTxt||f1(p.b),p.obs]).concat(R.extras.map(p=>[p.name,String(p.q),f1(p.a),'—',p.obs]));
+    const rows=R.parts.map(p=>[p.name,String(p.q),lenN(p.a),p.bTxt||lenN(p.b),p.obs]).concat(R.extras.map(p=>[p.name,String(p.q),lenN(p.a),'—',p.obs]));
     rows.forEach((r,i)=>{
       font(7.6,false,[25,25,25]);
       const cells=r.map((v,j)=>doc.splitTextToSize(pdfTxt(v),cols[j].w-3));
       const hh=Math.max(...cells.map(c=>c.length))*3.3+2.6;
-      if(y+hh>284){ doc.addPage(); y=14; thead(); font(7.6,false,[25,25,25]); }
+      if(y+hh>YB-2){ doc.addPage(); y=14; thead(); font(7.6,false,[25,25,25]); }
       if(i%2===0){ doc.setFillColor(245,246,248); doc.rect(M,y,CW,hh,'F'); }
       cells.forEach((c,j)=>{ font(7.6,j===0,[25,25,25]); doc.text(c,cols[j].x+1.5,y+3.6); });
       doc.setDrawColor(225); doc.line(M,y+hh,M+CW,y+hh); y+=hh;
     });
-    const m2p=R.m2*1.15, sheet=2.75*1.85;
-    if(y+12>286){ doc.addPage(); y=16; }
+    const m2p=R.m2*1.15, SH=SHEET(), sheet=SH.w*SH.h;
+    if(y+12>YB){ doc.addPage(); y=16; }
     y+=6; font(9,true);
-    T(M,y,`Área MDF: ${R.m2.toFixed(2).replace('.',',')} m²   ·   com +15% de perda: ${m2p.toFixed(2).replace('.',',')} m²   ·   chapas 2,75×1,85: ~${(Math.ceil(m2p/sheet*2)/2).toString().replace('.',',')}`);
+    T(M,y,L3(`Área MDF: ${sqU(R.m2)}   ·   com +15% de perda: ${sqU(m2p)}   ·   chapas ${SH.lbl}: ~${nf(Math.ceil(m2p/sheet*2)/2,1)}`,
+             `MDF area: ${sqU(R.m2)}   ·   with +15% waste: ${sqU(m2p)}   ·   ${SH.lbl} sheets: ~${nf(Math.ceil(m2p/sheet*2)/2,1)}`,
+             `Área MDF: ${sqU(R.m2)}   ·   con +15% de pérdida: ${sqU(m2p)}   ·   tableros ${SH.lbl}: ~${nf(Math.ceil(m2p/sheet*2)/2,1)}`));
     y+=5; font(7.5,false,[90,90,90]);
-    doc.text(doc.splitTextToSize('Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Juntas coladas, parafusadas e vedadas. Sintonia teórica — confirme com gerador de tom antes de fechar a caixa.',CW),M,y);
+    doc.text(doc.splitTextToSize(pdfTxt(L3('Montagem: laterais inteiras; base e tampo entre laterais; frente e fundo entre base e tampo. Juntas coladas, parafusadas e vedadas. Sintonia teórica — confirme com gerador de tom antes de fechar a caixa.',
+      'Assembly: full-size side panels; bottom and top between the sides; front and back between bottom and top. Joints glued, screwed and sealed. Tuning is theoretical — confirm with a tone generator before closing the box.',
+      'Montaje: laterales enteros; base y tapa entre laterales; frente y fondo entre base y tapa. Juntas pegadas, atornilladas y selladas. Sintonía teórica — confírmala con generador de tonos antes de cerrar la caja.')),CW),M,y);
     // consumíveis & ferragens
     const AS=assemblyPlan(R);
-    y+=9; if(y+34>286){ doc.addPage(); y=16; }
-    font(10.5,true); T(M,y,'Consumíveis & ferragens recomendadas'); y+=2;
+    y+=9; if(y+34>YB){ doc.addPage(); y=16; }
+    font(10.5,true); T(M,y,L3('Consumíveis & ferragens recomendadas','Recommended consumables & hardware','Consumibles y herrajes recomendados')); y+=2;
     doc.setDrawColor(249,115,22); doc.setLineWidth(0.6); doc.line(M,y,M+CW,y); doc.setLineWidth(0.2); y+=4.5;
-    const cons=[
+    const glue=Math.max(250,Math.ceil(R.m2*180/50)*50), drill=IMP()?'1/8"':'3 mm';
+    const cons=L3([
       `Parafusos para MDF (rosca soberba/chipboard) ${AS.screw}: ~${AS.total} un. (compre ~${Math.ceil(AS.total*1.15/10)*10} com margem)`,
-      `Cola branca PVA D3 (resistente à humidade): ~${Math.max(250,Math.ceil(R.m2*180/50)*50)} g para todas as juntas`,
-      `Vedante interno: silicone neutro ou massa/PU selante — 1 tubo (280 ml) para cantos, divisórias e duto`,
-      `Broca 3 mm para pré-furo + broca escareadora; serra copo/tico-tico para o furo Ø ${f1(R.spk.cut)} cm do falante`,
-      `Grampos/sargentos e esquadro de 90° para alinhar as peças enquanto a cola seca`+(R.braceN?` · ${R.braceN*R.nCh}× quebra-canto 7×7 cm`:'')+(R.P.type==='round'?` · ${R.P.nP*R.nCh}× tubo PVC Ø${S.roundD}" + cola PU/epóxi`:''),
-    ];
+      `Cola branca PVA D3 (resistente à humidade): ~${IMP()?nf(glue/28.35,0)+' oz':glue+' g'} para todas as juntas`,
+      `Vedante interno: silicone neutro ou massa/PU selante — 1 tubo (${IMP()?'10 oz':'280 ml'}) para cantos, divisórias e duto`,
+      `Broca ${drill} para pré-furo + broca escareadora; serra copo/tico-tico para o furo Ø ${lenU(R.spk.cut)} do falante`,
+      `Grampos/sargentos e esquadro de 90° para alinhar as peças enquanto a cola seca`+(R.braceN?` · ${R.braceN*R.nCh}× quebra-canto ${lenN(7)}×${lenU(7)}`:'')+(R.P.type==='round'?` · ${R.P.nP*R.nCh}× tubo PVC Ø${S.roundD}" + cola PU/epóxi`:'')],[
+      `MDF/chipboard screws ${AS.screw}: ~${AS.total} pcs (buy ~${Math.ceil(AS.total*1.15/10)*10} for margin)`,
+      `PVA wood glue, D3 (moisture-resistant): ~${IMP()?nf(glue/28.35,0)+' oz':glue+' g'} for all joints`,
+      `Internal sealant: neutral silicone or PU sealant — 1 tube (${IMP()?'10 oz':'280 ml'}) for corners, dividers and port`,
+      `${drill} pilot drill bit + countersink; hole saw/jigsaw for the Ø ${lenU(R.spk.cut)} speaker cutout`,
+      `Clamps and a 90° square to align the panels while the glue dries`+(R.braceN?` · ${R.braceN*R.nCh}× corner brace ${lenN(7)}×${lenU(7)}`:'')+(R.P.type==='round'?` · ${R.P.nP*R.nCh}× PVC tube Ø${S.roundD}" + PU glue/epoxy`:'')],[
+      `Tornillos para MDF/aglomerado ${AS.screw}: ~${AS.total} u. (compra ~${Math.ceil(AS.total*1.15/10)*10} con margen)`,
+      `Cola blanca PVA D3 (resistente a la humedad): ~${IMP()?nf(glue/28.35,0)+' oz':glue+' g'} para todas las juntas`,
+      `Sellador interno: silicona neutra o masilla/PU — 1 tubo (${IMP()?'10 oz':'280 ml'}) para esquinas, divisores y ducto`,
+      `Broca de ${drill} para pre-agujero + avellanador; sierra de copa/caladora para el agujero Ø ${lenU(R.spk.cut)} del altavoz`,
+      `Sargentos y escuadra de 90° para alinear las piezas mientras seca la cola`+(R.braceN?` · ${R.braceN*R.nCh}× refuerzo ${lenN(7)}×${lenU(7)}`:'')+(R.P.type==='round'?` · ${R.P.nP*R.nCh}× tubo PVC Ø${S.roundD}" + cola PU/epoxi`:'')]);
     font(8.2,false,[35,35,35]);
     cons.forEach(c=>{ const ls=doc.splitTextToSize(pdfTxt('- '+c),CW); doc.text(ls,M,y); y+=ls.length*3.7+0.6; });
     // ---------- PÁGINAS DOS PASSOS
-    const AP=assemblyPlan(R);
+    const AP=AS;
     imgs.forEach((u,i)=>{
       doc.addPage();
       doc.setFillColor(17,21,27); doc.rect(0,0,PW,22,'F');
-      font(18,true,[249,115,22]); const pt=`PASSO ${i+1}`; T(M,14,pt); const tw=doc.getTextWidth(pt);
+      font(18,true,[249,115,22]); const pt=`${L3('PASSO','STEP','PASO')} ${i+1}`; T(M,14,pt); const tw=doc.getTextWidth(pt);
       font(18,true,[255,255,255]); T(M+tw,14,` — ${STEP_T[i][0].toUpperCase()}`);
       font(9,false,[210,214,220]); T(PW-M,14,`${i+1}/6`,{align:'right'});
       let yy=28.5; font(9.5,false,[30,30,30]); T(M,yy,STEP_T[i][1]); yy+=4.6;
       font(7.8,false,[100,100,100]);
-      T(M,yy,`Caixa ${dimsTxt} · MDF ${S.t} mm · ${f1(net)} L · Fb ${f1(R.fbReal)} Hz`);
+      T(M,yy,`${L3('Caixa','Box','Caja')} ${dimsTxt} · MDF ${mdfU(S.t)} · ${volU(net)} · Fb ${f1(R.fbReal)} Hz`);
       // legenda de cores
-      doc.setFillColor(249,115,22); doc.rect(PW-M-62,yy-2.6,3,3,'F'); font(7.5,false,[60,60,60]); T(PW-M-58,yy,'peças deste passo');
-      doc.setFillColor(203,213,225); doc.rect(PW-M-30,yy-2.6,3,3,'F'); T(PW-M-26,yy,'já montadas');
+      doc.setFillColor(249,115,22); doc.rect(PW-M-62,yy-2.6,3,3,'F'); font(7.5,false,[60,60,60]); T(PW-M-58,yy,L3('peças deste passo','parts in this step','piezas de este paso'));
+      doc.setFillColor(203,213,225); doc.rect(PW-M-30,yy-2.6,3,3,'F'); T(PW-M-26,yy,L3('já montadas','already fitted','ya montadas'));
       yy+=3;
-      const w=CW, h=w*1100/1600, x=M, y0=yy;
-      doc.addImage(u,'PNG',x,y0,w,h,undefined,'FAST'); doc.setDrawColor(210); doc.rect(x,y0,w,h);
+      const w=CW, h=Math.min(w*1100/1600,PH-yy-62), x=M+(CW-h*1600/1100)/2, y0=yy, ww=h*1600/1100;
+      doc.addImage(u,'PNG',x,y0,ww,h,undefined,'FAST'); doc.setDrawColor(210); doc.rect(x,y0,ww,h);
       // quadro de 3 blocos
-      const st=AP.steps[i], by=y0+h+5, gap=4, bw=(CW-2*gap)/3, bh=287-by;
-      const blocks=[['1  PEÇAS DESTE PASSO',st.parts.length?st.parts:['Nenhuma peça nova neste passo.']],['2  COMO MONTAR & VEDAR',st.how],['3  PARAFUSOS & FIXAÇÃO',st.fix]];
+      const st=AP.steps[i], by=y0+h+5, gap=4, bw=(CW-2*gap)/3, bh=YB-1-by;
+      const blocks=[[L3('1  PEÇAS DESTE PASSO','1  PARTS IN THIS STEP','1  PIEZAS DE ESTE PASO'),st.parts.length?st.parts:[L3('Nenhuma peça nova neste passo.','No new parts in this step.','Ninguna pieza nueva en este paso.')]],[L3('2  COMO MONTAR & VEDAR','2  HOW TO ASSEMBLE & SEAL','2  CÓMO MONTAR Y SELLAR'),st.how],[L3('3  PARAFUSOS & FIXAÇÃO','3  SCREWS & FASTENING','3  TORNILLOS Y FIJACIÓN'),st.fix]];
       blocks.forEach((bk,k)=>{ const bx=M+k*(bw+gap);
         doc.setDrawColor(210); doc.setFillColor(250,250,250); doc.roundedRect(bx,by,bw,bh,1.5,1.5,'FD');
         doc.setFillColor(249,115,22); doc.roundedRect(bx,by,bw,7,1.5,1.5,'F'); doc.rect(bx,by+4,bw,3,'F');
@@ -1195,28 +1324,48 @@ async function buildPDF(){
       });
     });
     const n=doc.getNumberOfPages();
-    for(let i=1;i<=n;i++){ doc.setPage(i); font(7,false,[140,140,140]); T(M,292,`Torres Sound PRO · by Vanthrabit  —  ${sp.brand} ${sp.model} · ${dimsTxt}`); T(PW-M,292,`página ${i}/${n}`,{align:'right'}); }
+    for(let i=1;i<=n;i++){ doc.setPage(i); font(7,false,[140,140,140]); T(M,PH-5,`Torres Sound PRO · by Vanthrabit  —  ${sp.brand} ${sp.model} · ${dimsTxt}`); T(PW-M,PH-5,`${L3('página','page','página')} ${i}/${n}`,{align:'right'}); }
+    const fname=L3('TorresSound-Projeto.pdf','TorresSound-Project.pdf','TorresSound-Proyecto.pdf');
+    const okMsg=L3(`PDF pronto ✓ (${n} páginas)`,`PDF ready ✓ (${n} pages)`,`PDF listo ✓ (${n} páginas)`);
     const blob=doc.output('blob');
     let dl=null;
     try{ dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null; }catch(e){ dl=null; }
     if(!dl){ // fora do claude.ai (ex.: Netlify): download direto do navegador
-      try{ doc.save('TorresSound-Projeto.pdf'); toast(`PDF pronto ✓ (${n} páginas)`); }
-      catch(e){ toast('Este navegador bloqueou o download do PDF.'); }
+      try{ doc.save(fname); toast(okMsg); }
+      catch(e){ toast(L3('Este navegador bloqueou o download do PDF.','This browser blocked the PDF download.','Este navegador bloqueó la descarga del PDF.')); }
       return; }
-    try{ await dl.save({filename:'TorresSound-Projeto.pdf',data:blob}); toast(`PDF pronto ✓ (${n} páginas)`); }
-    catch(e){ const c=e&&e.code; toast(c==='declined'?'Download cancelado.':c==='rate_limited'?'Já existe um pedido de download aberto — tente de novo.':'Não foi possível salvar o PDF ('+(c||'erro')+').'); }
-  }catch(e){ console.error(e); toast('Erro ao gerar o PDF: '+(e&&e.message||e)); }
+    try{ await dl.save({filename:fname,data:blob}); toast(okMsg); }
+    catch(e){ const c=e&&e.code; toast(c==='declined'?L3('Download cancelado.','Download canceled.','Descarga cancelada.'):c==='rate_limited'?L3('Já existe um pedido de download aberto — tente de novo.','A download request is already open — try again.','Ya hay una descarga abierta — inténtalo de nuevo.'):L3('Não foi possível salvar o PDF (','Could not save the PDF (','No se pudo guardar el PDF (')+(c||'error')+').'); }
+  }catch(e){ console.error(e); toast(L3('Erro ao gerar o PDF: ','Error generating the PDF: ','Error al generar el PDF: ')+(e&&e.message||e)); }
   finally{ btn.disabled=false; btn.textContent=old; }
 }
 $('btnPrint').onclick=buildPDF;
 $('btnDXF').onclick=exportDXF;
 $('btnCopy').onclick=async()=>{ if(!LAST||LAST.err) return; const R=LAST;
-  let txt=`TORRES SOUND PRO — Plano de corte\n${$('printHead').textContent}\n\n`;
-  R.parts.forEach(p=>txt+=`${p.q}× ${p.name}: ${f1(p.a)} × ${p.bTxt||f1(p.b)} cm — ${p.obs}\n`);
-  R.extras.forEach(p=>txt+=`${p.q}× ${p.name}: ${f1(p.a)} cm — ${p.obs}\n`);
-  txt+=`\nÁrea MDF: ${R.m2.toFixed(2)} m² (+15%: ${(R.m2*1.15).toFixed(2)} m²)\nDSP: HPF ${R.hpf} Hz / LPF ${R.lpf} Hz (Butterworth 24 dB/8ª)\n`;
-  try{ await navigator.clipboard.writeText(txt); toast('Plano copiado ✓'); }catch(e){ toast('Não foi possível copiar neste visualizador.'); } };
+  let txt=`TORRES SOUND PRO — ${L3('Plano de corte','Cut list','Lista de cortes')}\n${$('printHead').textContent}\n\n`;
+  R.parts.forEach(p=>txt+=`${p.q}× ${p.name}: ${lenN(p.a)} × ${p.bTxt||lenN(p.b)} ${uL()} — ${p.obs}\n`);
+  R.extras.forEach(p=>txt+=`${p.q}× ${p.name}: ${lenU(p.a)} — ${p.obs}\n`);
+  txt+=`\n${L3('Área MDF','MDF area','Área MDF')}: ${sqU(R.m2)} (+15%: ${sqU(R.m2*1.15)})\nDSP: HPF ${R.hpf} Hz / LPF ${f0(R.lpf)} Hz (Butterworth 24 dB/${L3('8ª','oct','oct')})\n`;
+  try{ await navigator.clipboard.writeText(txt); toast(L3('Plano copiado ✓','Cut list copied ✓','Lista copiada ✓')); }catch(e){ toast(L3('Não foi possível copiar neste visualizador.','Could not copy in this viewer.','No se pudo copiar en este visor.')); } };
 
+
+/* ===================== IDIOMA: textos fixos + troca ao vivo ===================== */
+const I18_STATIC={"s1": ["Projeto de caixas automotivas · Helmholtz · plano de corte", "Car audio enclosure designer · Helmholtz · cut list", "Diseño de cajas automotrices · Helmholtz · lista de cortes"], "s2": ["TORRES SOUND PRO — Projeto de caixa", "TORRES SOUND PRO — Enclosure design", "TORRES SOUND PRO — Proyecto de caja"], "s3": ["Alto-falante", "Subwoofer / Speaker", "Altavoz"], "s4": ["+ Cadastrar Novo Falante", "+ Add New Speaker", "+ Registrar Nuevo Altavoz"], "s5": ["Pesquisar marca ou modelo (ex: tornado, 15, bicho)", "Search brand or model (e.g. tornado, 15, bicho)", "Buscar marca o modelo (ej: tornado, 15, bicho)"], "s6": ["Quantidade &amp; estilo de som", "Quantity &amp; sound style", "Cantidad y estilo de sonido"], "s7": ["Quantidade", "Quantity", "Cantidad"], "s8": ["1 Falante", "1 Speaker", "1 Altavoz"], "s9": ["2 Falantes", "2 Speakers", "2 Altavoces"], "s10": ["Câmara (2 falantes)", "Chamber (2 speakers)", "Cámara (2 altavoces)"], "s11": ["Câmara única compartilhada", "Single shared chamber", "Cámara única compartida"], "s12": ["Individuais (divididas ao meio)", "Separate (split in half)", "Individuales (divididas al medio)"], "s13": ["Objetivo acústico", "Acoustic goal", "Objetivo acústico"], "s14": ["Sintonia desejada (Hz) — ajuste fino", "Target tuning frequency (Hz) — fine-tune", "Sintonía deseada (Hz) — ajuste fino"], "s15": ["↺ Sugerida", "↺ Suggested", "↺ Sugerida"], "s16": ["Geometria da caixa &amp; madeira", "Box geometry &amp; wood", "Geometría de la caja y madera"], "s17": ["Modo de dimensionamento", "Sizing mode", "Modo de dimensionamiento"], "s18": ["Modo Automático (Recomendado)", "Auto Mode (Recommended)", "Modo Automático (Recomendado)"], "s19": ["Modo Manual (Avançado)", "Manual Mode (Advanced)", "Modo Manual (Avanzado)"], "s20": ["Formato", "Shape", "Formato"], "s21": ["Retangular padrão", "Standard rectangular", "Rectangular estándar"], "s22": ["Traseira inclinada", "Slanted back", "Trasera inclinada"], "s23": ["Espaço Máximo Disponível na Mala (Opcional — Largura/Altura/Profundidade máx.)", "Max Available Trunk Space (Optional — max Width/Height/Depth)", "Espacio Máximo Disponible en el Maletero (Opcional — Ancho/Alto/Profundidad máx.)"], "s24": ["Largura máx.", "Max width", "Ancho máx."], "s25": ["Altura máx.", "Max height", "Alto máx."], "s26": ["Profund. máx.", "Max depth", "Profund. máx."], "s27": ["sem limite", "no limit", "sin límite"], "s28": ["Largura", "Width", "Ancho"], "s29": ["Altura", "Height", "Alto"], "s30": ["Profund.", "Depth", "Profund."], "s31": ["Prof. inferior", "Bottom depth", "Prof. inferior"], "s32": ["Prof. superior", "Top depth", "Prof. superior"], "s33": ["Espessura do MDF", "MDF thickness", "Espesor del MDF"], "s34": ["Volume ideal do falante (T/S)", "Ideal speaker volume (T/S)", "Volumen ideal del altavoz (T/S)"], "s35": ["Ajustar Caixa ao Volume Ideal (T/S)", "Fit Box to Ideal Volume (T/S)", "Ajustar Caja al Volumen Ideal (T/S)"], "s36": ["Tipo de duto", "Port type", "Tipo de ducto"], "s37": ["Largura automática", "Auto width", "Ancho automático"], "s38": ["Largura da abertura do duto (cm)", "Port opening width", "Ancho de la abertura del ducto"], "s39": ["de abertura", "opening", "de abertura"], "s40": ["Quantidade de tubos", "Number of tubes", "Cantidad de tubos"], "s41": ["Diâmetro", "Diameter", "Diámetro"], "s42": ["Cantos", "Corners", "Esquinas"], "s43": ["2 cantos", "2 corners", "2 esquinas"], "s44": ["4 cantos", "4 corners", "4 esquinas"], "s45": ["Cateto", "Leg", "Cateto"], "s46": ["Resultados em tempo real", "Real-time results", "Resultados en tiempo real"], "s47": ["Balanço de volume", "Volume breakdown", "Balance de volumen"], "s48": ["Desenhos técnicos", "Technical drawings", "Planos técnicos"], "s49": ["3D Montagem", "3D Assembly", "3D Montaje"], "s50": ["Vistas 2D", "2D Views", "Vistas 2D"], "s51": ["A carregar o motor 3D…", "Loading 3D engine…", "Cargando el motor 3D…"], "s52": ["↺ Vista 3/4", "↺ 3/4 view", "↺ Vista 3/4"], "s53": ["Arraste para rodar · pinça/roda para zoom", "Drag to rotate · pinch/scroll to zoom", "Arrastra para girar · pellizca/rueda para zoom"], "s54": ["Frontal", "Front", "Frontal"], "s55": ["Superior (corte)", "Top (section)", "Superior (corte)"], "s56": ["Lateral", "Side", "Lateral"], "s57": ["Todas", "All", "Todas"], "s58": ["Plano de corte", "Cut List", "Lista de cortes"], "s59": ["Copiar plano", "Copy list", "Copiar lista"], "s60": ["⚙️ Exportar DXF (CNC)", "⚙️ Export DXF (CNC)", "⚙️ Exportar DXF (CNC)"], "s61": ["Baixar Projeto PDF (7 Páginas)", "Download PDF Project (7 Pages)", "Descargar Proyecto PDF (7 Páginas)"], "s62": ["<b class=\"text-[#c7ced8]\">Privacidade:</b> Todos os teus projetos e altifalantes cadastrados ficam guardados exclusivamente na memória do teu telemóvel. Não recolhemos nem vendemos dados pessoais.", "<b class=\"text-[#c7ced8]\">Privacy:</b> All your projects and saved speakers are stored only on your own device. We do not collect or sell personal data.", "<b class=\"text-[#c7ced8]\">Privacidad:</b> Todos tus proyectos y altavoces registrados se guardan solo en la memoria de tu dispositivo. No recopilamos ni vendemos datos personales."], "s63": ["<b class=\"text-[#c7ced8]\">Aviso Técnico:</b> Os cálculos acústicos e planos de corte são estimativas de apoio. Confira sempre as medidas antes do corte e respeite os limites mecânicos do equipamento.", "<b class=\"text-[#c7ced8]\">Technical Notice:</b> Acoustic calculations and cut lists are support estimates. Always double-check dimensions before cutting and respect the mechanical limits of your equipment.", "<b class=\"text-[#c7ced8]\">Aviso Técnico:</b> Los cálculos acústicos y las listas de cortes son estimaciones de apoyo. Revisa siempre las medidas antes de cortar y respeta los límites mecánicos del equipo."], "s64": ["<b class=\"text-[#c7ced8]\">Contacto &amp; Parcerias:</b>", "<b class=\"text-[#c7ced8]\">Contact &amp; Partnerships:</b>", "<b class=\"text-[#c7ced8]\">Contacto y Alianzas:</b>"], "s65": [". Todos os direitos reservados.", ". All rights reserved.", ". Todos los derechos reservados."], "s66": ["Cadastrar novo falante", "Add new speaker", "Registrar nuevo altavoz"], "s67": ["Marca", "Brand", "Marca"], "s68": ["Modelo", "Model", "Modelo"], "s69": ["Polegadas", "Size (inches)", "Pulgadas"], "s70": ["Furo de corte", "Cutout diameter", "Agujero de corte"], "s71": ["Volume do ímã", "Driver displacement", "Volumen del imán"], "s72": ["Use os parâmetros Thiele-Small da folha de dados do fabricante. O volume do ímã é o volume que o motor/cesto ocupa dentro da caixa.", "Use the Thiele-Small parameters from the manufacturer's datasheet. Driver displacement is the volume the motor/basket takes up inside the box.", "Usa los parámetros Thiele-Small de la hoja de datos del fabricante. El volumen del imán es el volumen que el motor/canasta ocupa dentro de la caja."], "s73": ["Cancelar", "Cancel", "Cancelar"], "s74": ["Salvar falante", "Save speaker", "Guardar altavoz"]};
+function applyLang(){
+  document.documentElement.lang=LOCALE();
+  const pick=k=>{ const r=I18_STATIC[k]; return r?L3(r[0],r[1],r[2]):null; };
+  document.querySelectorAll('[data-i]').forEach(el=>{ const v=pick(el.dataset.i); if(v!=null) el.innerHTML=v; });
+  document.querySelectorAll('[data-ih]').forEach(el=>{ const v=pick(el.dataset.ih); if(v!=null) el.innerHTML=v; });
+  document.querySelectorAll('[data-ip]').forEach(el=>{ const v=pick(el.dataset.ip); if(v!=null) el.placeholder=v; });
+  document.querySelectorAll('[data-it]').forEach(el=>{ const v=pick(el.dataset.it); if(v!=null) el.title=v; });
+  $('langSel').value=LANG;
+  $('unitBtn').textContent=IMP()?'Imperial (in / ft³)':L3('Métrico (cm / L)','Metric (cm / L)','Métrico (cm / L)');
+  $('unitBtn').title=L3('Trocar unidades','Switch units','Cambiar unidades');
+  buildStepT();
+}
+$('langSel').addEventListener('change',e=>{ LANG=e.target.value; __lsSet('tsp_lang',LANG); applyLang(); renderAll(); toast(L3('Idioma: Português','Language: English','Idioma: Español')); });
+$('unitBtn').addEventListener('click',()=>{ UNITS=IMP()?'metric':'imperial'; __lsSet('tsp_units',UNITS); applyLang(); renderAll(); toast(IMP()?L3('Unidades: polegadas / pés cúbicos','Units: inches / cubic feet','Unidades: pulgadas / pies cúbicos'):L3('Unidades: centímetros / litros','Units: centimeters / liters','Unidades: centímetros / litros')); });
+applyLang();
 refreshFb(); renderAll();
 </script>
 <script type="module">
@@ -1229,7 +1378,7 @@ try{
   ({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));
 }catch(e){
   THREE=null;
-  msg('Não foi possível carregar o motor 3D (Three.js). Use a aba "Vistas 2D".');
+  msg(I18.L3('Não foi possível carregar o motor 3D (Three.js). Use a aba "Vistas 2D".','Could not load the 3D engine (Three.js). Use the "2D Views" tab.','No se pudo cargar el motor 3D (Three.js). Usa la pestaña "Vistas 2D".'));
   window.TS3D={failed:true,update(){},setStep(){},reset(){}};
 }
 
@@ -1240,7 +1389,7 @@ if(THREE){
   try{
     renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
   }catch(e){
-    msg('Este dispositivo não suporta WebGL. Use a aba "Vistas 2D".');
+    msg(I18.L3('Este dispositivo não suporta WebGL. Use a aba "Vistas 2D".','This device does not support WebGL. Use the "2D Views" tab.','Este dispositivo no soporta WebGL. Usa la pestaña "Vistas 2D".'));
     window.TS3D={failed:true,update(){},setStep(){},reset(){}};
   }
   if(renderer){
@@ -1265,8 +1414,8 @@ if(THREE){
   const DIMM=new THREE.LineBasicMaterial({color:0x4B5563,depthTest:false,transparent:true});
   const ARM=new THREE.MeshBasicMaterial({color:0x374151,depthTest:false,transparent:true});
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-  const fmt=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' cm';
-  const fmt1=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const fmt=x=>I18.lenU(x,I18.IMP?2:1);
+  const fmt1=x=>I18.nf(x,1); const T3=(a,b,c)=>I18.L3(a,b,c);
 
   let lastLiveStep=6, dspSprite=null, sheetDirty=true, SS={}, model=null, R=null, step=6, U=1, fitted=false, timer=null, built=false;
 
@@ -1452,45 +1601,45 @@ if(THREE){
     const baseD=Math.max(Db,Db-t*tn);
     dim(V(t,0,0),V(W-t,0,0),V(0,0,U*4),fmt(W-2*t),1);
     dim(V(W-t,0,0),V(W-t,0,-baseD),V(U*4,0,0),fmt(baseD),1);
-    leader(V(W/2,t,-baseD*0.55),V(W/2,t+U*6,-baseD*0.55),'BASE  MDF '+Math.round(t*10)+' mm',1);
+    leader(V(W/2,t,-baseD*0.55),V(W/2,t+U*6,-baseD*0.55),T3('BASE','BOTTOM','BASE')+'  MDF '+(I18.IMP?I18.nf(t/2.54,2)+'"':Math.round(t*10)+' mm'),1);
 
-    dim(V(0,t,0),V(0,H-t,0),V(-U*4,0,0),'alt. interna '+fmt(Hi),2);
+    dim(V(0,t,0),V(0,H-t,0),V(-U*4,0,0),T3('alt. interna ','internal height ','alt. interna ')+fmt(Hi),2);
     dim(V(W,H,0),V(W,H,-Dt),V(U*4,0,0),fmt(Dt),2);
     if(R.incl) dim(V(W,0,0),V(W,0,-Db),V(U*4,0,0),fmt(Db),2);
-    leader(V(W/2,H*0.55,-(t+(dBot+dTop)/2+t/cs*0.5)),V(W/2,H+U*3,-(t+(dBot+dTop)/2)),'FUNDO  '+fmt(W-2*t)+' × '+fmt(Hi/cs),2);
+    leader(V(W/2,H*0.55,-(t+(dBot+dTop)/2+t/cs*0.5)),V(W/2,H+U*3,-(t+(dBot+dTop)/2)),T3('FUNDO  ','BACK  ','FONDO  ')+fmt(W-2*t)+' × '+fmt(Hi/cs),2);
 
     if(R.slotType&&ductRef){
-      dim(V(ductRef.x,H-t,0),V(ductRef.x,H-t,-g.pA),V(0,U*4,0),(g.bent?'perna 1: ':'parede: ')+fmt(g.pA),3);
+      dim(V(ductRef.x,H-t,0),V(ductRef.x,H-t,-g.pA),V(0,U*4,0),(g.bent?T3('perna 1: ','leg 1: ','tramo 1: '):T3('parede: ','wall: ','pared: '))+fmt(g.pA),3);
       if(g.bent){ const sl=lay.slots[0], w=sl.w, zB=-(g.pA+t), off=V(0,U*4,-U*3);
-        if(sl.side==='L') dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,'perna 2: '+fmt(g.pB),3);
-        else if(sl.side==='R') dim(V(sl.xs-g.pB,H-t,zB),V(sl.xs,H-t,zB),off,'perna 2: '+fmt(g.pB),3);
-        else dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,'ramo "T": '+fmt(g.pB)+' (×2)',3); }
-      leader(V(ductRef.x,H*0.5,-g.pA*0.5),V(ductRef.x+U*9,H+U*6,U*4),`DUTO ${R.useT?'"T"':SS.duct==='L'?'"L"':'RETO'}\npercurso ${fmt(Lact)}\nabertura ${fmt(P.w)}`,3,{firstBold:true});
+        if(sl.side==='L') dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,T3('perna 2: ','leg 2: ','tramo 2: ')+fmt(g.pB),3);
+        else if(sl.side==='R') dim(V(sl.xs-g.pB,H-t,zB),V(sl.xs,H-t,zB),off,T3('perna 2: ','leg 2: ','tramo 2: ')+fmt(g.pB),3);
+        else dim(V(sl.xs+w,H-t,zB),V(sl.xs+w+g.pB,H-t,zB),off,T3('ramo "T": ','"T" branch: ','ramal "T": ')+fmt(g.pB)+' (×2)',3); }
+      leader(V(ductRef.x,H*0.5,-g.pA*0.5),V(ductRef.x+U*9,H+U*6,U*4),`${T3('DUTO','SLOT PORT','DUCTO')} ${R.useT?'"T"':SS.duct==='L'?'"L"':T3('RETO','STRAIGHT','RECTO')}\n${T3('percurso','path','recorrido')} ${fmt(Lact)}\n${T3('abertura','opening','abertura')} ${fmt(P.w)}`,3,{firstBold:true});
     } else if(P.type==='round'&&lay.rounds.length){
       const r=lay.rounds[0], ro=(P.d+0.6)/2;
-      leader(V(r.cx,H-r.cy+ro,-Lact*0.5),V(r.cx-U*6,H+U*4,U*3),`${lay.rounds.length}× TUBO Ø${SS.roundD}"\ncomprimento ${fmt(Lact)}`,3,{firstBold:true});
+      leader(V(r.cx,H-r.cy+ro,-Lact*0.5),V(r.cx-U*6,H+U*4,U*3),`${lay.rounds.length}× ${T3('TUBO','TUBE','TUBO')} Ø${SS.roundD}"\n${T3('comprimento','length','longitud')} ${fmt(Lact)}`,3,{firstBold:true});
     } else if(P.type==='tri'&&lay.tris.length){
-      leader(V(lay.tris[0].x0+P.a*0.6,t+P.a*0.6,-Lact*0.5),V(-U*8,H*0.35,U*5),`DUTO TRIANGULAR\ncateto ${fmt(P.a)}\ncomprimento ${fmt(Lact)}`,3,{firstBold:true});
+      leader(V(lay.tris[0].x0+P.a*0.6,t+P.a*0.6,-Lact*0.5),V(-U*8,H*0.35,U*5),`${T3('DUTO TRIANGULAR','TRIANGULAR PORT','DUCTO TRIANGULAR')}\n${T3('cateto','leg','cateto')} ${fmt(P.a)}\n${T3('comprimento','length','longitud')} ${fmt(Lact)}`,3,{firstBold:true});
     }
-    if(R.divided) leader(V(t+Wch+t/2,H*0.75,-(t+dMin*0.6)),V(t+Wch,H+U*4,-(dMin*0.9)),'DIVISÓRIA CENTRAL',3);
+    if(R.divided) leader(V(t+Wch+t/2,H*0.75,-(t+dMin*0.6)),V(t+Wch,H+U*4,-(dMin*0.9)),T3('DIVISÓRIA CENTRAL','CENTER DIVIDER','DIVISOR CENTRAL'),3);
 
-    if(braceRef) leader(braceRef,braceRef.clone().add(V(U*5,U*5,U*3)),'QUEBRA-CANTO 7×7 cm · 45°',4);
+    if(braceRef) leader(braceRef,braceRef.clone().add(V(U*5,U*5,U*3)),T3('QUEBRA-CANTO ','CORNER BRACE ','REFUERZO ')+I18.lenN(7,I18.IMP?2:0)+'×'+I18.lenU(7,I18.IMP?2:0)+' · 45°',4);
 
     lay.spk.forEach((p,i)=>{ const r=spk.cut/2, k=Math.SQRT1_2, y=H-p.cy;
-      leader(V(p.cx+r*k,y+r*k,0),V(p.cx+r+U*3,y+r+U*3.5,U*4),'DIÂ '+fmt(spk.cut),5); });
-    if(horn) leader(V(horn.x+horn.w,horn.y+horn.h,0),V(horn.x+horn.w+U*4,horn.y+horn.h+U*3,U*4),'CORNETA\n(medir pelo driver)',5,{firstBold:true});
-    if(sts.length) leader(V(sts[1].x+sts[1].r,sts[1].y,0),V(sts[1].x+sts[1].r+U*5,sts[1].y-U*2,U*4),'SUPER TWEETER\nDIÂ '+fmt(sts[1].r*2),5,{firstBold:true});
+      leader(V(p.cx+r*k,y+r*k,0),V(p.cx+r+U*3,y+r+U*3.5,U*4),'Ø '+fmt(spk.cut),5); });
+    if(horn) leader(V(horn.x+horn.w,horn.y+horn.h,0),V(horn.x+horn.w+U*4,horn.y+horn.h+U*3,U*4),T3('CORNETA\n(medir pelo driver)','HORN\n(measure from driver)','CORNETA\n(medir por el driver)'),5,{firstBold:true});
+    if(sts.length) leader(V(sts[1].x+sts[1].r,sts[1].y,0),V(sts[1].x+sts[1].r+U*5,sts[1].y-U*2,U*4),'SUPER TWEETER\nØ '+fmt(sts[1].r*2),5,{firstBold:true});
     if(R.slotType) lay.slots.forEach((sl,i)=>{ if(i>0&&!R.divided) return; dim(V(sl.xs,0,0),V(sl.xs+sl.w,0,0),V(0,-U*3.5,U*1),fmt(sl.w),5); });
     if(P.type==='round'&&lay.rounds.length){ const r=lay.rounds[lay.rounds.length-1], ro=(P.d+0.6)/2;
-      leader(V(r.cx+ro*0.7,H-r.cy-ro*0.7,0),V(r.cx+ro+U*3,-U*3,U*4),'furo tubo DIÂ '+fmt(ro*2),5); }
+      leader(V(r.cx+ro*0.7,H-r.cy-ro*0.7,0),V(r.cx+ro+U*3,-U*3,U*4),T3('furo tubo Ø ','tube hole Ø ','agujero tubo Ø ')+fmt(ro*2),5); }
 
     dim(V(0,0,0),V(W,0,0),V(0,-U*4.5,0),fmt(W),6);
     dim(V(W,0,0),V(W,H,0),V(U*4.5,0,0),fmt(H),6);
     dim(V(0,H,0),V(0,H,-Dt),V(-U*4.5,0,0),fmt(Dt),6);
     if(R.incl){ dim(V(W,0,0),V(W,0,-Db),V(0,-U*4.5,0),fmt(Db),6);
-      leader(V(W,H*0.5,-(Db+Dt)/2),V(W+U*8,H*0.25,-(Db+Dt)/2),'traseira '+fmt1(Math.abs(R.th*180/Math.PI))+'°',6); }
-    let dsp=`DSP · Butterworth 24 dB/8ª\nHPF  ${R.hpf} Hz\nLPF  ${Math.round(R.lpf)} Hz`;
-    dsp+=`\nFb ${fmt1(R.fbReal)} Hz · ${fmt1(R.Vnet*R.nCh/1000)} L`;
+      leader(V(W,H*0.5,-(Db+Dt)/2),V(W+U*8,H*0.25,-(Db+Dt)/2),T3('traseira ','back ','trasera ')+fmt1(Math.abs(R.th*180/Math.PI))+'°',6); }
+    let dsp=`DSP · Butterworth 24 dB/${T3('8ª','oct','oct')}\nHPF  ${R.hpf} Hz\nLPF  ${Math.round(R.lpf)} Hz`;
+    dsp+=`\nFb ${fmt1(R.fbReal)} Hz · ${I18.volU(R.Vnet*R.nCh/1000)}`;
     const G=new THREE.Group(); G.userData.dim=6; dspSprite=label(dsp,V(W+U*9,H*0.9,-D*0.25),{firstBold:true,border:'#ff6a1a',h:1.45,cx:0,cy:1}); G.add(dspSprite); model.add(G);
 
     model.position.set(-W/2,-H/2,D/2);
@@ -1540,9 +1689,9 @@ if(THREE){
     const T=window.STEP_T||[];
     const head=(document.getElementById('printHead')||{}).textContent||'';
     sheetEl.innerHTML=`<div class="sheet-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:8px;flex-wrap:wrap">
-      <div><div style="font:700 18px Rajdhani,Arial;letter-spacing:.05em">TORRES SOUND PRO — SEQUÊNCIA DE MONTAGEM</div>
+      <div><div style="font:700 18px Rajdhani,Arial;letter-spacing:.05em">TORRES SOUND PRO — ${T3('SEQUÊNCIA DE MONTAGEM','ASSEMBLY SEQUENCE','SECUENCIA DE MONTAJE')}</div>
       <div style="font-size:11px;color:#4b5563">${head}</div></div></div>
-      <div class="sheet-grid">${imgs.map((u,i)=>`<div class="sheet-cell"><div class="sheet-cap"><span>PASSO ${i+1}</span> — ${(T[i]||[''])[0].toUpperCase()}</div><div class="sheet-desc">${(T[i]||['',''])[1]}</div><div class="sheet-img"><img src="${u}" alt="Passo ${i+1}"></div><div class="sheet-foot" style="display:none">TORRES SOUND PRO · ${head} · Passo ${i+1}/6</div></div>`).join('')}</div>`;
+      <div class="sheet-grid">${imgs.map((u,i)=>`<div class="sheet-cell"><div class="sheet-cap"><span>${T3('PASSO','STEP','PASO')} ${i+1}</span> — ${(T[i]||[''])[0].toUpperCase()}</div><div class="sheet-desc">${(T[i]||['',''])[1]}</div><div class="sheet-img"><img src="${u}" alt="${T3('Passo','Step','Paso')} ${i+1}"></div><div class="sheet-foot" style="display:none">TORRES SOUND PRO · ${head} · ${T3('Passo','Step','Paso')} ${i+1}/6</div></div>`).join('')}</div>`;
   }
 
   function apply(){
